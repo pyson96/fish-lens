@@ -11,7 +11,7 @@ Data:
 10956 photos, 100 species, 53 families, 66-120 photos/species
 
 Split:
-5-fold StratifiedGroupKFold by aquarium/location group (2503 groups); C chosen by inner 3-fold grouped CV on the training fold only (grid [0.3, 1.0, 3.0, 10.0, 30.0, 100.0])
+5-fold StratifiedGroupKFold by aquarium/location group (2503 groups); C chosen by inner 3-fold grouped CV on the training fold only (grid [0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0])
 
 Results (mean ± std over folds)       split by AQUARIUM      | ref: split by observation
   Top-1 accuracy                      0.872 ± 0.017          | 0.877 ± 0.006

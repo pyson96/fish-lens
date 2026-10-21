@@ -1,0 +1,30 @@
+{
+  "input_name": "image",
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "input_dtype": "float32",
+  "input_layout": "NCHW, RGB channel order",
+  "steps": [
+    "decode image, apply EXIF orientation, convert to RGB",
+    "resize so the SHORTER side is 256 px, keep aspect ratio (bicubic; bilinear is close - see log)",
+    "center crop 224x224",
+    "pixel value / 255.0 -> [0, 1] (ImageNet mean/std normalization is INSIDE the model)"
+  ],
+  "output_name": "probs",
+  "output_shape": [
+    1,
+    100
+  ],
+  "output": "softmax probabilities; index -> labels.json",
+  "verification": {
+    "max_abs_fp32": 5.7220458984375e-06,
+    "top1_fp32": 1.0,
+    "top1_int8": 0.9769736842105263,
+    "top5_int8_contains_top1": 1.0,
+    "top1_bilinear": 0.9967105263157895
+  }
+}

@@ -38,5 +38,21 @@
     "fp16": true,
     "img_per_s": 10.4,
     "peak_GB": 8.1
+  },
+  "convnextv2_huge": {
+    "params_M": 657,
+    "input": 384,
+    "batch": 32,
+    "fp16": true,
+    "img_per_s": 16.9,
+    "peak_GB": 8.1
+  },
+  "swinv2_large": {
+    "params_M": 195,
+    "input": 256,
+    "batch": 64,
+    "fp16": true,
+    "img_per_s": 164.7,
+    "peak_GB": 5.2
   }
 }

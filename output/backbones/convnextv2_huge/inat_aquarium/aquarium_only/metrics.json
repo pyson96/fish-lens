@@ -1,0 +1,35 @@
+{
+  "backbone": "convnextv2_huge",
+  "backbone_label": "ConvNeXt V2 Huge (IN-22k ft, 384)",
+  "embedding_dim": 2816,
+  "dataset": "inat_aquarium",
+  "aquarium_only": true,
+  "preprocess": "crop",
+  "n_images": 6600,
+  "n_species": 100,
+  "silhouette_cosine": 0.08998779952526093,
+  "silhouette_euclidean": 0.05410270765423775,
+  "nearest_centroid_loo_mean": 0.7754545454545455,
+  "pca_2d_explained_variance": 0.1506037712097168,
+  "most_similar_pair": [
+    "Acanthurus dussumieri",
+    "Acanthurus xanthopterus",
+    0.9853246808052063
+  ],
+  "knn": [
+    {
+      "exclusion": "same-observation photos (same individual) excluded",
+      "knn_agreement": 0.7286363636363636,
+      "family_agreement": 0.8754545454545455,
+      "species_ge_0.9": 22,
+      "species_lt_0.5": 14
+    },
+    {
+      "exclusion": "STRICT: all photos from the same aquarium/location group excluded (any species, 1816 groups)",
+      "knn_agreement": 0.7134848484848485,
+      "family_agreement": 0.8666666666666667,
+      "species_ge_0.9": 19,
+      "species_lt_0.5": 19
+    }
+  ]
+}

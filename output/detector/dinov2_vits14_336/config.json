@@ -1,0 +1,13 @@
+{
+  "backbone": "dinov2_vits14",
+  "input_size": 336,
+  "grid": 24,
+  "top_k": 10,
+  "score_threshold": 0.4,
+  "input": "fish_crop.letterbox(photo, 336): aspect kept, ImageNet-mean bars, values in [0, 1]",
+  "output": "boxes [1, K, 4] x0,y0,x1,y1 in letterbox pixels (subtract offset, divide by scale for the photo), scores [1, K]; keep score >= threshold; main box = fish_crop.main_box_index",
+  "teacher": "OWLv2 base patch16 ensemble, score >= 0.3",
+  "train_images": 10693,
+  "val_images": 2496,
+  "epochs": 14
+}

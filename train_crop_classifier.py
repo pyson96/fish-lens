@@ -1,0 +1,329 @@
+"""
+Crop classifier (step 2 of the crop pipeline): evaluate against the full-photo baseline, then train the final head.
+
+Samples
+    iNat      dataset/inat_aquarium_crops (crop_inat.py), group = iNat aquarium/location group
+    coex      dataset/coex_aquarium/frames (extract_frames.py), group = video
+              classes: species / subspecies rank, and genus rank only when no species of that genus is a class;
+              family / order labels (Holocentridae sp., Siluriformes) stay out
+Views     every crop is embedded as the canonical classifier input (fish_crop rule: box + 10%, letterboxed)
+          plus N_AUG jittered views (each side expanded 0-20% independently, random horizontal flip)
+Model     frozen DINOv2 ViT-S/14 -> L2-normalized embedding -> logistic regression (C fixed, balanced)
+
+Evaluation (same 5 StratifiedGroupKFold folds over iNat aquarium groups as linear_probe.py)
+    E0  full photo (Resize 256 / CenterCrop 224, the current model)   -> full photo
+    E1  crop, canonical view only                                      -> crop
+    E2  crop + jittered views                                          -> crop
+    E3  E2 + all coex video crops in every training fold               -> crop (iNat test photos)
+    E4  domain shift: train on all iNat (E0 / E2 setup) -> coex video crops of the species both sources share
+
+Usage:
+    python train_crop_classifier.py            # evaluate + train final head
+    python train_crop_classifier.py --no-eval
+Outputs:
+    output/classifier/dinov2_vits14_crop/{head.pt, labels.json, config.json}
+    output/classifier_crops/{samples.csv, views.npy, eval.json, eval_summary.txt}
+"""
+
+import argparse
+import json
+import random
+import time
+import warnings
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import torch
+import torchvision.transforms as T
+from PIL import Image
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import f1_score, top_k_accuracy_score
+from sklearn.model_selection import StratifiedGroupKFold
+from tqdm import tqdm
+
+import fish_crop as F
+from backbones import IMAGENET_MEAN, IMAGENET_STD, load_backbone
+
+ROOT = Path(__file__).resolve().parent
+KEY = "dinov2_vits14"
+OUT_KEY = "dinov2_vits14_crop"
+WORK = ROOT / "output" / "classifier_crops"
+N_AUG = 4
+JITTER = 0.2
+C = 10.0
+SEED = 42
+NORM = T.Compose([T.ToTensor(), T.Normalize(IMAGENET_MEAN, IMAGENET_STD)])
+
+
+# ----------------------------------------------------------------------------------------------- samples
+
+def coex_samples() -> pd.DataFrame:
+    labels = pd.read_csv(ROOT / "dataset" / "coex_aquarium" / "video_labels.csv", dtype=str, keep_default_na=False)
+    rows = []
+    for session in sorted(labels["session"].unique()):
+        out = ROOT / "output" / "coex_aquarium" / session
+        man = pd.read_csv(out / "manifest.csv", keep_default_na=False, low_memory=False)
+        man = man[(man["selected"].astype(str) == "True") & man["dest"].str.contains("frames")]
+        lab = labels[labels["session"] == session].copy()
+        lab["stem"] = lab["file"].map(lambda f: Path(f).stem)
+        meta = {s: json.loads((out / "cache" / f"{s}.json").read_text(encoding="utf-8")) for s in lab["stem"]}
+        from extract_frames import slug
+        by_vid = {f"{session}_{slug(s)}": (s, r) for s, r in zip(lab["stem"], lab.itertuples())}
+        for r in man.itertuples():
+            stem, lr = by_vid[r.video_id]
+            w, h = meta[stem]["width"], meta[stem]["height"]
+            box = [float(r.x0), float(r.y0), float(r.x1), float(r.y1)]
+            scene = lr.group == "coral"
+            pad = 0.0 if scene else 0.2
+            dx, dy = (box[2] - box[0]) * pad, (box[3] - box[1]) * pad  # extract_frames.pad_box
+            c0, c1 = int(max(0, box[0] - dx)), int(max(0, box[1] - dy))
+            c2, c3 = int(min(w, box[2] + dx)), int(min(h, box[3] + dy))
+            path = ROOT / r.dest.replace("\\", "/")
+            with Image.open(path) as im:
+                sw, sh = im.size
+            s = sw / (c2 - c0)  # saved crops above 1024 px were downscaled
+            rows.append(dict(source="coex", crop_path=path.relative_to(ROOT).as_posix(), species=lr.species,
+                             rank=lr.rank, family=lr.family, group=r.video_id, common_name="",
+                             cx0=(box[0] - c0) * s, cy0=(box[1] - c1) * s, cx1=(box[2] - c0) * s,
+                             cy1=(box[3] - c1) * s, scene=scene))
+    return pd.DataFrame(rows)
+
+
+def build_samples() -> pd.DataFrame:
+    boxes = pd.read_csv(ROOT / "output" / "inat_aquarium" / "crops" / "boxes.csv")
+    meta = pd.read_csv(ROOT / "output" / "inat_aquarium" / "linear_probe" / "metadata_all.csv",
+                       usecols=["image_path", "family", "korean_name"])
+    inat = boxes.merge(meta, on="image_path", how="left", validate="1:1")
+    inat = pd.DataFrame(dict(source="inat", crop_path=inat["crop_path"], image_path=inat["image_path"],
+                             species=inat["species"], rank="species", family=inat["family"],
+                             group="inat_" + inat["place_group"].astype(str), common_name=inat["korean_name"],
+                             cx0=inat["cx0"], cy0=inat["cy0"], cx1=inat["cx1"], cy1=inat["cy1"], scene=False,
+                             no_box=inat["method"] == "none"))
+    coex = coex_samples()
+    keep = coex["rank"].isin(["species", "subspecies"])
+    genus_of_species = set(pd.concat([inat["species"], coex.loc[keep, "species"]]).str.split().str[0])
+    keep |= (coex["rank"] == "genus") & ~coex["species"].str.split().str[0].isin(genus_of_species)
+    dropped = coex.loc[~keep, "species"].value_counts()
+    if len(dropped):
+        print(f"coex labels left out of the classes (rank too coarse / overlaps a species class): {dropped.to_dict()}")
+    df = pd.concat([inat, coex[keep]], ignore_index=True)
+    df["no_box"] = df["no_box"].fillna(False).astype(bool)
+    return df
+
+
+# ----------------------------------------------------------------------------------------------- views
+
+def views_of(img: Image.Image, box, rng: random.Random, n_aug: int):
+    out = [F.classifier_input(img, box)]
+    w, h = img.size
+    bw, bh = box[2] - box[0], box[3] - box[1]
+    for _ in range(n_aug):
+        j = [rng.uniform(0, JITTER) for _ in range(4)]
+        b = [max(0, box[0] - j[0] * bw), max(0, box[1] - j[1] * bh), min(w, box[2] + j[2] * bw), min(h, box[3] + j[3] * bh)]
+        v = F.classifier_input(img, b, pad=0.0)
+        out.append(v.transpose(Image.FLIP_LEFT_RIGHT) if rng.random() < 0.5 else v)
+    return out
+
+
+@torch.inference_mode()
+def embed_views(df: pd.DataFrame, n_aug: int, device) -> np.ndarray:
+    bb = load_backbone(KEY, device)
+    V = 1 + n_aug
+    emb = np.zeros((len(df), V, bb.dim), np.float16)
+    rng = random.Random(SEED)
+    buf, idx = [], []
+
+    def flush():
+        x = torch.stack(buf).to(device)
+        with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=bb.amp):
+            e = bb.model(x).float()
+        e = (e / e.norm(dim=1, keepdim=True)).cpu().numpy()
+        for (i, v), row in zip(idx, e):
+            emb[i, v] = row
+        buf.clear()
+        idx.clear()
+
+    from concurrent.futures import ThreadPoolExecutor
+    pool = ThreadPoolExecutor(4)
+    rows = list(df.itertuples())
+    loaded = pool.map(lambda r: F.load_rgb(ROOT / r.crop_path), rows)
+    for r, img in tqdm(zip(rows, loaded), total=len(rows), desc="embed views"):
+        box = [r.cx0, r.cy0, r.cx1, r.cy1]
+        for v, im in enumerate(views_of(img, box, rng, n_aug)):
+            buf.append(NORM(im))
+            idx.append((r.Index, v))
+        if len(buf) >= 256:
+            flush()
+    if buf:
+        flush()
+    return emb
+
+
+# ----------------------------------------------------------------------------------------------- eval
+
+def fit(X, y):
+    clf = LogisticRegression(C=C, max_iter=3000, class_weight="balanced")
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        clf.fit(X, y)
+    return clf
+
+
+def scores(clf, X, y, n_classes):
+    proba = np.zeros((len(X), n_classes))
+    proba[:, clf.classes_] = clf.predict_proba(X)
+    pred = proba.argmax(1)
+    return dict(top1=float((pred == y).mean()),
+                top5=float(top_k_accuracy_score(y, proba, k=5, labels=np.arange(n_classes))),
+                macro_f1=float(f1_score(y, pred, average="macro", labels=np.unique(y)))), pred
+
+
+def evaluate(df, emb, full_emb):
+    species = sorted(df["species"].unique())
+    cid = {s: i for i, s in enumerate(species)}
+    y = df["species"].map(cid).to_numpy()
+    n = len(species)
+    inat = np.flatnonzero(df["source"] == "inat")
+    coex = np.flatnonzero(df["source"] == "coex")
+    V = emb.shape[1]
+    canon = emb[:, 0].astype(np.float32)
+    allv = lambda idx: (emb[idx].reshape(-1, emb.shape[2]).astype(np.float32), np.repeat(y[idx], V))
+
+    cv = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=SEED)
+    res = {k: [] for k in ("E0_full_photo", "E1_crop", "E2_crop_jitter", "E3_crop_jitter_plus_coex")}
+    t0 = time.time()
+    for k, (tr, te) in enumerate(cv.split(inat, y[inat], df["group"].to_numpy()[inat])):
+        tr, te = inat[tr], inat[te]
+        s0, _ = scores(fit(full_emb[tr], y[tr]), full_emb[te], y[te], n)
+        s1, _ = scores(fit(canon[tr], y[tr]), canon[te], y[te], n)
+        Xa, ya = allv(tr)
+        s2, _ = scores(fit(Xa, ya), canon[te], y[te], n)
+        Xb, yb = allv(np.concatenate([tr, coex]))
+        s3, _ = scores(fit(Xb, yb), canon[te], y[te], n)
+        for key, s in zip(res, (s0, s1, s2, s3)):
+            res[key].append(s)
+        print(f"  fold {k}: " + "  ".join(f"{key.split('_')[0]} top1 {s['top1']:.3f}" for key, s in zip(res, (s0, s1, s2, s3)))
+              + f"  ({time.time() - t0:.0f}s)", flush=True)
+
+    # E4: domain shift to the coex videos for the species both sources share
+    shared = sorted(set(df.loc[inat, "species"]) & set(df.loc[coex, "species"]))
+    te = coex[df.loc[coex, "species"].isin(shared).to_numpy()]
+    m_full = fit(full_emb[inat], y[inat])
+    Xa, ya = allv(inat)
+    m_crop = fit(Xa, ya)
+    e4_full, _ = scores(m_full, canon[te], y[te], n)
+    e4_crop, pred = scores(m_crop, canon[te], y[te], n)
+    per_sp = pd.DataFrame({"species": df.loc[te, "species"].to_numpy(), "ok": pred == y[te]}) \
+        .groupby("species")["ok"].agg(["mean", "size"]).round(3)
+    summary = {k: {m: (float(np.mean([f[m] for f in v])), float(np.std([f[m] for f in v])))
+                   for m in ("top1", "top5", "macro_f1")} for k, v in res.items()}
+    summary["E4_coex_shared_species"] = {
+        "species": shared, "n_crops": int(len(te)),
+        "model_full_photo_on_coex_crops": e4_full, "model_crop_on_coex_crops": e4_crop,
+        "per_species_crop_model": per_sp.reset_index().to_dict("records")}
+    return summary, res
+
+
+# ----------------------------------------------------------------------------------------------- main
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--no-eval", action="store_true")
+    ap.add_argument("--re-embed", action="store_true")
+    a = ap.parse_args()
+    WORK.mkdir(parents=True, exist_ok=True)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    df = build_samples()
+    cache_csv, cache_npy = WORK / "samples.csv", WORK / "views.npy"
+    if not a.re_embed and cache_csv.exists() and cache_npy.exists() and \
+            pd.read_csv(cache_csv)["crop_path"].tolist() == df["crop_path"].tolist():
+        emb = np.load(cache_npy)
+    else:
+        emb = embed_views(df, N_AUG, device)
+        np.save(cache_npy, emb)
+        df.to_csv(cache_csv, index=False, encoding="utf-8")
+    counts = df.groupby("source").agg(crops=("species", "size"), species=("species", "nunique"), groups=("group", "nunique"))
+    print(counts.to_string())
+    print(f"classes: {df['species'].nunique()} | views per crop: {emb.shape[1]} | iNat photos without a box: "
+          f"{df.loc[df['source'] == 'inat', 'no_box'].mean():.1%}")
+
+    if not a.no_eval:
+        # baseline embeddings: the current model's full-photo input, same photo order as linear_probe
+        full = np.load(ROOT / "output" / "inat_aquarium" / "linear_probe" / "embeddings_all.npy").astype(np.float32)
+        full_meta = pd.read_csv(ROOT / "output" / "inat_aquarium" / "linear_probe" / "metadata_all.csv", usecols=["image_path"])
+        inat = df["source"] == "inat"
+        assert full_meta["image_path"].tolist() == df.loc[inat, "image_path"].tolist()
+        full_emb = np.zeros((len(df), full.shape[1]), np.float32)
+        full_emb[inat.to_numpy()] = full / np.linalg.norm(full, axis=1, keepdims=True)
+        summary, folds = evaluate(df, emb, full_emb)
+        (WORK / "eval.json").write_text(json.dumps({"summary": summary, "folds": folds, "C": C, "n_aug": N_AUG,
+                                                    "jitter": JITTER}, indent=2, ensure_ascii=False), encoding="utf-8")
+        lines = ["iNat test photos, 5 folds split by aquarium (mean ± std):",
+                 "  experiment                      top1           top5           macro-F1"]
+        for k, v in summary.items():
+            if k.startswith("E4"):
+                continue
+            lines.append(f"  {k:30s}  " + "  ".join(f"{v[m][0]:.3f} ± {v[m][1]:.3f}" for m in ("top1", "top5", "macro_f1")))
+        e4 = summary["E4_coex_shared_species"]
+        lines += ["", f"E4 coex video crops of the {len(e4['species'])} shared species ({e4['n_crops']} crops), trained on iNat only:",
+                  f"  full-photo model : top1 {e4['model_full_photo_on_coex_crops']['top1']:.3f}  "
+                  f"top5 {e4['model_full_photo_on_coex_crops']['top5']:.3f}",
+                  f"  crop model       : top1 {e4['model_crop_on_coex_crops']['top1']:.3f}  "
+                  f"top5 {e4['model_crop_on_coex_crops']['top5']:.3f}",
+                  *[f"    {r['species']:28s} {r['mean']:.3f} (n={r['size']})" for r in e4["per_species_crop_model"]]]
+        print("\n".join(lines))
+        (WORK / "eval_summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Final heads on everything. The jittered views did not help in any test (iNat crops, coex video crops, crops
+    # from the on-device detector - eval_pipeline.py / train_detector.py), so the crop head uses the canonical view.
+    # Deployed prediction = mean of two heads on the same backbone (eval_pipeline.py: best label-free strategy):
+    #   head.pt       crop head  : classifier_input(photo, detector main box)
+    #   head_full.pt  photo head : the whole photo, Resize 256 / CenterCrop 224 (the previous model's input);
+    #                 coex video species have no clean whole frames (tank-mates in view), their crops stand in
+    #                 as close-up photos
+    species = sorted(df["species"].unique())
+    cid = {s: i for i, s in enumerate(species)}
+    y = df["species"].map(cid).to_numpy()
+    out = ROOT / "output" / "classifier" / OUT_KEY
+    out.mkdir(parents=True, exist_ok=True)
+    full = np.load(ROOT / "output" / "inat_aquarium" / "linear_probe" / "embeddings_all.npy").astype(np.float32)
+    full /= np.linalg.norm(full, axis=1, keepdims=True)
+    full_X = emb[:, 0].astype(np.float32).copy()
+    full_X[(df["source"] == "inat").to_numpy()] = full
+    for name, X in (("head.pt", emb[:, 0].astype(np.float32)), ("head_full.pt", full_X)):
+        clf = fit(X, y)
+        head = torch.nn.Linear(X.shape[1], len(species))
+        with torch.no_grad():
+            head.weight.copy_(torch.from_numpy(clf.coef_).float())
+            head.bias.copy_(torch.from_numpy(clf.intercept_).float())
+        torch.save(head.state_dict(), out / name)
+    first = df.drop_duplicates("species").set_index("species")
+    labels = [{"index": i, "species": s, "family": first.loc[s, "family"] if isinstance(first.loc[s, "family"], str) else "",
+               "common_name": first.loc[s, "common_name"] if isinstance(first.loc[s, "common_name"], str) else "",
+               "train_crops": int((y == i).sum()),
+               "sources": sorted(df.loc[df["species"] == s, "source"].unique().tolist())} for i, s in enumerate(species)]
+    (out / "labels.json").write_text(json.dumps(labels, indent=2, ensure_ascii=False), encoding="utf-8")
+    config = {
+        "backbone": {"key": KEY, "torch_hub": ["facebookresearch/dinov2", KEY]},
+        "embedding_dim": int(X.shape[1]), "num_classes": len(species),
+        "input": {"crop (head.pt)": "fish_crop.classifier_input(photo, box): box expanded by 10% per side (clamped), "
+                                    "letterboxed to 224x224 with the ImageNet-mean color, bicubic; box = detector main "
+                                    "box, or the whole photo",
+                  "photo (head_full.pt)": "whole photo: Resize(256, bicubic) -> CenterCrop(224)"},
+        "prediction": "probabilities = (softmax(head(crop embedding)) + softmax(head_full(photo embedding))) / 2",
+        "embedding_postprocess": "L2-normalize, then head; probabilities = softmax(logits)",
+        "training": {"crops": int(len(df)), "views_used": "canonical only", "C": C,
+                     "class_weight": "balanced", "sources": counts.reset_index().to_dict("records")},
+        "evaluation": json.loads((WORK / "eval.json").read_text(encoding="utf-8"))["summary"]
+        if (WORK / "eval.json").exists() else None,
+        "evaluation_note": "E1-E3 test on label-aware crops (the box was chosen with the label): optimistic. The "
+                           "deployable numbers are in output/detector/dinov2_vits14_336/pipeline_strategies.json",
+    }
+    (out / "config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    print(f"saved {out.relative_to(ROOT).as_posix()}/head.pt + head_full.pt ({len(species)} classes)")
+
+
+if __name__ == "__main__":
+    main()

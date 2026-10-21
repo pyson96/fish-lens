@@ -3,6 +3,16 @@
   "backbone_label": "SigLIP 2 Giant-opt/16",
   "embedding_dim": 1536,
   "n_images": 10956,
+  "c_grid": [
+    0.3,
+    1.0,
+    3.0,
+    10.0,
+    30.0,
+    100.0,
+    300.0,
+    1000.0
+  ],
   "chosen_C": [
     30.0,
     30.0,

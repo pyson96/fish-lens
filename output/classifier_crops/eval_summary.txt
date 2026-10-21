@@ -1,0 +1,18 @@
+iNat test photos, 5 folds split by aquarium (mean ± std):
+  experiment                      top1           top5           macro-F1
+  E0_full_photo                   0.841 ± 0.012  0.948 ± 0.006  0.833 ± 0.011
+  E1_crop                         0.879 ± 0.009  0.960 ± 0.005  0.872 ± 0.008
+  E2_crop_jitter                  0.876 ± 0.011  0.958 ± 0.007  0.870 ± 0.010
+  E3_crop_jitter_plus_coex        0.875 ± 0.010  0.957 ± 0.007  0.869 ± 0.009
+
+E4 coex video crops of the 8 shared species (379 crops), trained on iNat only:
+  full-photo model : top1 0.873  top5 0.976
+  crop model       : top1 0.831  top5 0.982
+    Amphiprion ocellaris         0.717 (n=60)
+    Chaetodon auriga             0.960 (n=50)
+    Chaetodon lunula             0.882 (n=34)
+    Gymnothorax favagineus       0.966 (n=29)
+    Paracanthurus hepatus        0.650 (n=60)
+    Siganus vulpinus             1.000 (n=32)
+    Sphaeramia nematoptera       0.926 (n=54)
+    Zebrasoma flavescens         0.750 (n=60)

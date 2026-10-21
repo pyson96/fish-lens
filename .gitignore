@@ -16,3 +16,22 @@ output/aquarium_species_inat.csv
 
 # Sample photos of unknown license
 /*.png
+output/aquarium_species_inat_full.csv
+*.onnx
+
+# Image copies / frames (iNaturalist photos, aquarium video footage) and regenerable caches of the crop pipeline
+output/detector/data/
+output/coex_aquarium/**/cache/
+output/coex_aquarium/**/thumbs/
+output/**/*.log
+
+# Segmentation renders derived from the unknown-license sample photos above
+output/*_mask*.png
+output/*_contour*.png
+
+# Large (>1MB) regenerable outputs
+output/detector/**/*.pt
+output/inat_aquarium/crops/boxes.csv
+output/classifier_crops/samples.csv
+output/coex_aquarium/**/manifest.csv
+output/coex_aquarium/**/review.html

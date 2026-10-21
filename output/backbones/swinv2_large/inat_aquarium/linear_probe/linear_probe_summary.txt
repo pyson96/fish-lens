@@ -1,0 +1,97 @@
+================================================
+
+Swin V2 Large (IN-22k ft, 256) Linear Probe - Aquarium species (iNaturalist captive)
+
+================================================
+
+Model:
+Swin V2 Large (IN-22k ft, 256) (frozen) -> 1536-d embedding (L2-normalized) -> logistic regression (multinomial, class_weight=balanced)
+
+Data:
+10956 photos, 100 species, 53 families, 66-120 photos/species
+
+Split:
+5-fold StratifiedGroupKFold by aquarium/location group (2503 groups); C chosen by inner 3-fold grouped CV on the training fold only (grid [0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0])
+
+Results (mean ± std over folds)       split by AQUARIUM      | ref: split by observation
+  Top-1 accuracy                      0.855 ± 0.012          | 0.870 ± 0.006
+  Top-5 accuracy                      0.963 ± 0.008          | 0.965 ± 0.002
+  Macro-F1                            0.848 ± 0.013          | 0.867 ± 0.006
+  Balanced accuracy                   0.857 ± 0.015          | 0.871 ± 0.006
+  Family-level top-1                  0.908 ± 0.010          | 0.916 ± 0.008
+
+Chosen C per fold: [30.0, 30.0, 100.0, 100.0, 100.0]
+Share of errors within the same family: 0.368
+Species with F1 >= 0.9: 30, >= 0.8: 76, < 0.6: 1
+
+Worst 15 species (F1, top-1 recall, top-5 recall):
+  0.582  0.611  0.982  Hippocampus erectus [Syngnathidae]
+  0.606  0.534  0.958  Maylandia estherae [Cichlidae]
+  0.606  0.609  0.974  Hippocampus reidi [Syngnathidae]
+  0.656  0.636  0.939  Amphiprion perideraion [Pomacentridae]
+  0.661  0.609  0.899  Trachinotus blochii [Trachinotidae]
+  0.692  0.692  0.983  Hippocampus abdominalis [Syngnathidae]
+  0.708  0.726  0.916  Acanthurus dussumieri [Acanthuridae]
+  0.708  0.667  0.958  Acanthurus xanthopterus [Acanthuridae]
+  0.738  0.713  0.874  Pomacanthus maculosus [Pomacanthidae]
+  0.739  0.701  0.880  Pomacanthus semicirculatus [Pomacanthidae]
+  0.743  0.825  0.974  Arapaima gigas [Arapaimidae]
+  0.743  0.718  0.915  Naso unicornis [Acanthuridae]
+  0.745  0.708  0.917  Pseudobatos productus [Rhinobatidae]
+  0.745  0.729  0.932  Taeniurops meyeni [Dasyatidae]
+  0.747  0.782  0.966  Labidochromis caeruleus [Cichlidae]
+
+Best 10 species (F1):
+  0.991  Pterois volitans [Scorpaenidae]
+  0.983  Diodon holocanthus [Diodontidae]
+  0.980  Centropyge loriculus [Pomacanthidae]
+  0.974  Synchiropus splendidus [Callionymidae]
+  0.966  Symphorichthys spilurus [Lutjanidae]
+  0.966  Chaetodon auriga [Chaetodontidae]
+  0.965  Pygocentrus nattereri [Serrasalmidae]
+  0.961  Aeoliscus strigatus [Centriscidae]
+  0.959  Hoplisoma sterbai [Callichthyidae]
+  0.950  Pterapogon kauderni [Apogonidae]
+
+Top-20 confusions (fraction of true-species test photos predicted as the other species):
+  0.237  Maylandia estherae [Cichlidae] -> Labidochromis caeruleus [Cichlidae]
+  0.235  Hippocampus reidi [Syngnathidae] -> Hippocampus erectus [Syngnathidae]
+  0.230  Hippocampus erectus [Syngnathidae] -> Hippocampus reidi [Syngnathidae]
+  0.175  Acanthurus xanthopterus [Acanthuridae] -> Acanthurus dussumieri [Acanthuridae]
+  0.168  Labidochromis caeruleus [Cichlidae] -> Maylandia estherae [Cichlidae]
+  0.167  Amphiprion perideraion [Pomacentridae] -> Amphiprion frenatus [Pomacentridae]
+  0.158  Acanthurus dussumieri [Acanthuridae] -> Acanthurus xanthopterus [Acanthuridae]
+  0.154  Hippocampus abdominalis [Syngnathidae] -> Hippocampus erectus [Syngnathidae]
+  0.142  Amphiprion clarkii [Pomacentridae] -> Amphiprion ocellaris [Pomacentridae]
+  0.133  Hippocampus erectus [Syngnathidae] -> Hippocampus abdominalis [Syngnathidae]
+  0.128  Hippocampus abdominalis [Syngnathidae] -> Hippocampus reidi [Syngnathidae]
+  0.117  Amphiprion ocellaris [Pomacentridae] -> Amphiprion clarkii [Pomacentridae]
+  0.115  Colossoma macropomum [Serrasalmidae] -> Arapaima gigas [Arapaimidae]
+  0.113  Hippocampus reidi [Syngnathidae] -> Hippocampus abdominalis [Syngnathidae]
+  0.102  Taeniurops meyeni [Dasyatidae] -> Himantura uarnak [Dasyatidae]
+  0.101  Trachinotus blochii [Trachinotidae] -> Gnathanodon speciosus [Carangidae]
+  0.097  Pseudobatos productus [Rhinobatidae] -> Rhina ancylostomus [Rhinidae]
+  0.095  Potamotrygon leopoldi [Potamotrygonidae] -> Potamotrygon motoro [Potamotrygonidae]
+  0.094  Naso unicornis [Acanthuridae] -> Naso vlamingii [Acanthuridae]
+  0.091  Amphiprion perideraion [Pomacentridae] -> Amphiprion ocellaris [Pomacentridae]
+
+Families with >= 3 species (mean F1):
+                n_species  mean_f1
+family                            
+Syngnathidae            4    0.704
+Pomacentridae           8    0.795
+Cichlidae               6    0.810
+Acanthuridae           13    0.810
+Labridae                4    0.844
+Pomacanthidae           6    0.859
+Chaetodontidae          4    0.925
+
+Output:
+  output/backbones/swinv2_large/inat_aquarium/linear_probe/per_species_f1.png
+  output/backbones/swinv2_large/inat_aquarium/linear_probe/confusion_matrix.png
+  output/backbones/swinv2_large/inat_aquarium/linear_probe/per_species_results.csv
+  output/backbones/swinv2_large/inat_aquarium/linear_probe/test_predictions.csv
+  output/backbones/swinv2_large/inat_aquarium/linear_probe/folds_split_by_aquarium.csv
+  output/backbones/swinv2_large/inat_aquarium/linear_probe/folds_split_by_observation.csv
+
+================================================

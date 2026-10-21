@@ -1,0 +1,99 @@
+{
+  "threshold_sweep": [
+    {
+      "thr": 0.15,
+      "main_iou_median": 0.7481858134269714,
+      "main_iou_ge_0_5": 0.826891447368421,
+      "recall": 0.5992569535093885,
+      "precision": 0.32755214050493964
+    },
+    {
+      "thr": 0.2,
+      "main_iou_median": 0.7481858134269714,
+      "main_iou_ge_0_5": 0.8273026315789473,
+      "recall": 0.5952404859925695,
+      "precision": 0.3846603075725131
+    },
+    {
+      "thr": 0.25,
+      "main_iou_median": 0.7480590045452118,
+      "main_iou_ge_0_5": 0.8256578947368421,
+      "recall": 0.5883120795260568,
+      "precision": 0.44619602467443453
+    },
+    {
+      "thr": 0.3,
+      "main_iou_median": 0.7480590045452118,
+      "main_iou_ge_0_5": 0.8240131578947368,
+      "recall": 0.5784717341098504,
+      "precision": 0.5125900880861287
+    },
+    {
+      "thr": 0.35,
+      "main_iou_median": 0.7478408515453339,
+      "main_iou_ge_0_5": 0.8199013157894737,
+      "recall": 0.5642132744251431,
+      "precision": 0.5773142915853282
+    },
+    {
+      "thr": 0.4,
+      "main_iou_median": 0.7468149363994598,
+      "main_iou_ge_0_5": 0.8162006578947368,
+      "recall": 0.5476453459182649,
+      "precision": 0.6436157658720792
+    },
+    {
+      "thr": 0.5,
+      "main_iou_median": 0.7439715564250946,
+      "main_iou_ge_0_5": 0.7861842105263158,
+      "recall": 0.4694246410282157,
+      "precision": 0.7599154746423927
+    }
+  ],
+  "chosen": {
+    "thr": 0.4,
+    "main_iou_median": 0.7468149363994598,
+    "main_iou_ge_0_5": 0.8162006578947368,
+    "recall": 0.5476453459182649,
+    "precision": 0.6436157658720792
+  },
+  "pipeline": {
+    "owlv2_label_aware (training crops) | jitter views": {
+      "top1": 0.8827301878149336,
+      "top5": 0.9647274393037105
+    },
+    "owlv2_label_aware (training crops) | canonical only": {
+      "top1": 0.8854786990380211,
+      "top5": 0.9628950984883188
+    },
+    "owlv2_main_box | jitter views": {
+      "top1": 0.8437929454878608,
+      "top5": 0.9372423270728355
+    },
+    "owlv2_main_box | canonical only": {
+      "top1": 0.847457627118644,
+      "top5": 0.9340357306459002
+    },
+    "student_main_box | jitter views": {
+      "top1": 0.8447091158955565,
+      "top5": 0.9271644525881814
+    },
+    "student_main_box | canonical only": {
+      "top1": 0.8492899679340358,
+      "top5": 0.9289967934035731
+    },
+    "whole_photo_letterbox | jitter views": {
+      "top1": 0.7201099404489235,
+      "top5": 0.8731103985341273
+    },
+    "whole_photo_letterbox | canonical only": {
+      "top1": 0.7306459001374256,
+      "top5": 0.874942739349519
+    },
+    "full_photo_current_model (E0 fold 0)": {
+      "top1": 0.8524965643609711,
+      "top5": 0.950984883188273
+    },
+    "n_photos": 2183
+  }
+}

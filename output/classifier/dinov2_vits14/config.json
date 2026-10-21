@@ -1,0 +1,37 @@
+{
+  "backbone": {
+    "key": "dinov2_vits14",
+    "label": "DINOv2 ViT-S/14",
+    "source": "Meta official weights via torch.hub (self-supervised, LVD-142M)",
+    "torch_hub": [
+      "facebookresearch/dinov2",
+      "dinov2_vits14"
+    ]
+  },
+  "embedding_dim": 384,
+  "num_classes": 100,
+  "preprocessing": "see backbones.load_backbone(key).transforms['crop'] (DINOv2: RGB -> Resize(256, bicubic) -> CenterCrop(224) -> Normalize(ImageNet mean/std))",
+  "embedding_postprocess": "L2-normalize the backbone embedding before the linear head",
+  "head": "logits = head(x); probabilities = softmax(logits)",
+  "training": {
+    "images": 10956,
+    "C": 10.0,
+    "class_weight": "balanced",
+    "solver": "sklearn LogisticRegression (multinomial, lbfgs)",
+    "train_top1": 0.9725264695144213
+  },
+  "expected_accuracy_split_by_aquarium": {
+    "top1": [
+      0.8442659286630816,
+      0.01589401256507963
+    ],
+    "top5": [
+      0.9485632991141097,
+      0.008353197646694906
+    ],
+    "macro_f1": [
+      0.8389279554998076,
+      0.016768079650030382
+    ]
+  }
+}

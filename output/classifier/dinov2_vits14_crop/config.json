@@ -1,0 +1,161 @@
+{
+  "backbone": {
+    "key": "dinov2_vits14",
+    "torch_hub": [
+      "facebookresearch/dinov2",
+      "dinov2_vits14"
+    ]
+  },
+  "embedding_dim": 384,
+  "num_classes": 129,
+  "input": {
+    "crop (head.pt)": "fish_crop.classifier_input(photo, box): box expanded by 10% per side (clamped), letterboxed to 224x224 with the ImageNet-mean color, bicubic; box = detector main box, or the whole photo",
+    "photo (head_full.pt)": "whole photo: Resize(256, bicubic) -> CenterCrop(224)"
+  },
+  "prediction": "probabilities = (softmax(head(crop embedding)) + softmax(head_full(photo embedding))) / 2",
+  "embedding_postprocess": "L2-normalize, then head; probabilities = softmax(logits)",
+  "training": {
+    "crops": 12324,
+    "views_used": "canonical only",
+    "C": 10.0,
+    "class_weight": "balanced",
+    "sources": [
+      {
+        "source": "coex",
+        "crops": 1368,
+        "species": 37,
+        "groups": 40
+      },
+      {
+        "source": "inat",
+        "crops": 10956,
+        "species": 100,
+        "groups": 2503
+      }
+    ]
+  },
+  "evaluation": {
+    "E0_full_photo": {
+      "top1": [
+        0.8413985237437744,
+        0.011872169508340977
+      ],
+      "top5": [
+        0.9481618779953316,
+        0.0058811620539168455
+      ],
+      "macro_f1": [
+        0.8332552238285219,
+        0.010561031131737314
+      ]
+    },
+    "E1_crop": {
+      "top1": [
+        0.8787165866815748,
+        0.008789455953491511
+      ],
+      "top5": [
+        0.9600432498948928,
+        0.004607874553156494
+      ],
+      "macro_f1": [
+        0.8721732126694077,
+        0.007761590240883779
+      ]
+    },
+    "E2_crop_jitter": {
+      "top1": [
+        0.876240303537182,
+        0.011145549831139199
+      ],
+      "top5": [
+        0.9576715006305511,
+        0.007208189330419807
+      ],
+      "macro_f1": [
+        0.8699667429976605,
+        0.010251722041251164
+      ]
+    },
+    "E3_crop_jitter_plus_coex": {
+      "top1": [
+        0.8749920754826441,
+        0.010198189934498858
+      ],
+      "top5": [
+        0.957455529713697,
+        0.007100182421320824
+      ],
+      "macro_f1": [
+        0.8693482515219662,
+        0.009499440488885512
+      ]
+    },
+    "E4_coex_shared_species": {
+      "species": [
+        "Amphiprion ocellaris",
+        "Chaetodon auriga",
+        "Chaetodon lunula",
+        "Gymnothorax favagineus",
+        "Paracanthurus hepatus",
+        "Siganus vulpinus",
+        "Sphaeramia nematoptera",
+        "Zebrasoma flavescens"
+      ],
+      "n_crops": 379,
+      "model_full_photo_on_coex_crops": {
+        "top1": 0.8733509234828496,
+        "top5": 0.9762532981530343,
+        "macro_f1": 0.9305976915593595
+      },
+      "model_crop_on_coex_crops": {
+        "top1": 0.8311345646437994,
+        "top5": 0.9815303430079155,
+        "macro_f1": 0.9065264216831874
+      },
+      "per_species_crop_model": [
+        {
+          "species": "Amphiprion ocellaris",
+          "mean": 0.717,
+          "size": 60
+        },
+        {
+          "species": "Chaetodon auriga",
+          "mean": 0.96,
+          "size": 50
+        },
+        {
+          "species": "Chaetodon lunula",
+          "mean": 0.882,
+          "size": 34
+        },
+        {
+          "species": "Gymnothorax favagineus",
+          "mean": 0.966,
+          "size": 29
+        },
+        {
+          "species": "Paracanthurus hepatus",
+          "mean": 0.65,
+          "size": 60
+        },
+        {
+          "species": "Siganus vulpinus",
+          "mean": 1.0,
+          "size": 32
+        },
+        {
+          "species": "Sphaeramia nematoptera",
+          "mean": 0.926,
+          "size": 54
+        },
+        {
+          "species": "Zebrasoma flavescens",
+          "mean": 0.75,
+          "size": 60
+        }
+      ]
+    }
+  },
+  "evaluation_note": "E1-E3 test on label-aware crops (the box was chosen with the label): optimistic. The deployable numbers are in output/detector/dinov2_vits14_336/pipeline_strategies.json"
+}

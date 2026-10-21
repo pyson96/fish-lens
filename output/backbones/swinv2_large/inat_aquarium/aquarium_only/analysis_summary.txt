@@ -1,0 +1,283 @@
+========================================
+
+Swin V2 Large (IN-22k ft, 256) Fish Feature Analysis
+
+========================================
+
+Dataset:
+iNaturalist captive=true photos (CC0/CC-BY/CC-BY-NC) of aquarium-list fish species with >= 50 captive CC observations
+
+Model:
+Swin V2 Large (IN-22k ft, 256) (frozen; timm swinv2_large_window12to16_192to256.ms_in22k_ft_in1k (ImageNet-22k pretrain + 1k fine-tune, 256 px))
+
+Embedding:
+1536 dimensions
+
+Images:
+
+100 species x 66-66 images (full list: output/backbones/swinv2_large/inat_aquarium/aquarium_only/per_species_stats.csv)
+53 families
+
+Total:
+6600
+
+Silhouette Score:
+0.05  (cosine, 1536-d L2-normalized; euclidean=0.03)
+
+Most Similar Species:
+Acanthurus dussumieri <-> Acanthurus xanthopterus
+
+Cosine Similarity:
+0.98
+
+10-NN Agreement (no training):
+0.709  (same-observation photos (same individual) excluded)
+0.697  (STRICT: all photos from the same aquarium/location group excluded (any species, 1816 groups))
+
+PCA Explained Variance:
+13.2%  (PC1 8.3% + PC2 4.9%)
+
+Output:
+
+output/backbones/swinv2_large/inat_aquarium/aquarium_only/pca.png
+output/backbones/swinv2_large/inat_aquarium/aquarium_only/tsne.png
+output/backbones/swinv2_large/inat_aquarium/aquarium_only/umap.png
+output/backbones/swinv2_large/inat_aquarium/aquarium_only/species_cosine_similarity.png
+
+========================================
+
+Details
+-------
+Device: CUDA
+Preprocessing (crop): RGB -> Resize(284, bicubic) -> CenterCrop(256) -> Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
+Sampling: up to 300 per species (equalized to the smallest class), numpy default_rng(seed=42)
+t-SNE: perplexity=30, metric=cosine, init=pca, random_state=42
+UMAP: {'n_neighbors': 15, 'min_dist': 0.1, 'metric': 'cosine', 'random_state': 42}
+
+Scene filter (CLIP ViT-B-32 laion2b_s34b_b79k, species-agnostic zero-shot):
+scene                           aquarium  market_or_food  other  pond_or_farm
+species                                                                      
+Abudefduf vaigiensis                  67               2      0             1
+Acanthurus dussumieri                 94               0      1             1
+Acanthurus japonicus                  83               0      2             1
+Acanthurus leucosternon              116               0      1             3
+Acanthurus olivaceus                 117               0      1             2
+Acanthurus xanthopterus              116               0      0             4
+Acreichthys tomentosus                87               0      1             1
+Aeoliscus strigatus                  112               0      4             4
+Amphiprion clarkii                   120               0      0             0
+Amphiprion frenatus                  116               0      4             0
+Amphiprion ocellaris                 119               0      0             1
+Amphiprion perideraion                64               0      2             2
+Anableps anableps                     72               2      1            43
+Arapaima gigas                        76               4      2            38
+Astronotus ocellatus                 109               1      0            10
+Canthigaster valentini                83               1      1             3
+Caranx ignobilis                      83               7      4             8
+Carcharhinus melanopterus            117               0      0             3
+Carcharias taurus                    120               0      0             0
+Centropyge loriculus                 100               0      1             1
+Chaetodon auriga                     119               0      1             0
+Chaetodon lunula                     115               0      0             5
+Cheilinus undulatus                  115               2      1             2
+Chiloscyllium punctatum              103               4      2            10
+Choerodon fasciatus                   82               0      3             1
+Chromis viridis                      119               0      1             0
+Chrysiptera parasema                  81               1      1             1
+Cichla ocellaris                      71               2      0            10
+Colossoma macropomum                  76               5      2            37
+Crossocheilus oblongus                81               1      3             4
+Dascyllus trimaculatus                83               0      1             3
+Dawkinsia denisonii                  109               1      2             8
+Diodon holocanthus                   115               2      1             2
+Electrophorus electricus             106               0      6             8
+Epinephelus lanceolatus              106               2      2            10
+Gnathanodon speciosus                115               3      1             1
+Gomphosus varius                      95               0      1             1
+Gorgasia preclara                     87               3      3             2
+Gymnothorax favagineus               108               2      2             7
+Gyrinocheilus aymonieri              104               2      2            11
+Hemiscyllium ocellatum                98               5      5            12
+Hemitaurichthys polylepis            111               0      1             3
+Heniochus acuminatus                 120               0      0             0
+Heteroconger hassi                   108               1      4             7
+Himantura uarnak                      96               1      0            23
+Hippocampus abdominalis              111               0      3             6
+Hippocampus erectus                  111               0      7             2
+Hippocampus reidi                    113               2      3             2
+Holacanthus ciliaris                 119               0      1             0
+Hoplisoma sterbai                     69               0      2             5
+Labidochromis caeruleus              117               0      1             2
+Labroides dimidiatus                 115               0      1             2
+Leporinus fasciatus                  109               0      6             3
+Lutjanus kasmira                      76               0      1             4
+Maylandia estherae                   109               2      0             9
+Megalops atlanticus                  106               0      4            10
+Microcanthus strigatus                73               0      0             2
+Monodactylus argenteus               115               2      1             2
+Naso lituratus                       114               0      1             5
+Naso unicornis                       113               2      1             4
+Naso vlamingii                       118               0      2             0
+Nemateleotris magnifica              117               0      2             1
+Nimbochromis venustus                113               0      0             3
+Osphronemus goramy                    91               4      1            24
+Osteoglossum bicirrhosum              87               3      2            28
+Oxycirrhites typus                   116               0      2             2
+Oxydoras niger                       114               1      4             1
+Pangasianodon hypophthalmus          106               1      1            11
+Paracanthurus hepatus                116               0      1             3
+Paracheirodon innesi                 109               0      1            10
+Phenacogrammus interruptus           111               0      3             6
+Phractocephalus hemioliopterus       103               5      2            10
+Phyllopteryx taeniolatus             110               1      5             4
+Platax teira                         115               4      1             0
+Pomacanthus annularis                 97               0      1             0
+Pomacanthus maculosus                 87               0      0             0
+Pomacanthus paru                     109               0      3             8
+Pomacanthus semicirculatus           116               0      3             1
+Potamotrygon leopoldi                 90               2      2            26
+Potamotrygon motoro                   85               2      1            32
+Pseudobatos productus                 54               3      4            18
+Pterapogon kauderni                  119               0      0             1
+Pterois volitans                     117               1      2             0
+Pterophyllum scalare                 117               1      0             2
+Pygocentrus nattereri                105               0      3            12
+Rhina ancylostomus                   115               0      5             0
+Rhinecanthus aculeatus               113               0      1             6
+Rhinoptera bonasus                   110               1      1             8
+Siganus vulpinus                     119               0      0             1
+Sphaeramia nematoptera               118               0      0             2
+Stegostoma tigrinum                  108               2      4             6
+Symphorichthys spilurus              120               0      0             0
+Synchiropus splendidus               115               0      1             4
+Taeniurops meyeni                    107               2      0            11
+Trachinotus blochii                   67               7      0             2
+Trigonostigma heteromorpha           106               0      1            13
+Zebrasoma flavescens                 118               0      1             1
+Zebrasoma scopas                     104               1      0             1
+Zebrasoma velifer                    117               0      0             3
+Zebrasoma xanthurum                  120               0      0             0
+kept 10956 / excluded 265
+
+Silhouette interpretation (reference only):
+  near 1  -> class features tend to be well separated
+  near 0  -> classes tend to overlap
+  negative -> samples likely mixed into other class regions
+  (Silhouette alone does not decide backbone suitability.)
+
+Per-species statistics (1536-d normalized space):
+output/backbones/swinv2_large/inat_aquarium/aquarium_only/per_species_stats.csv
+
+Species mean-embedding cosine similarity: output/backbones/swinv2_large/inat_aquarium/aquarium_only/species_cosine_similarity.csv
+Top-15 most similar species pairs (mean-embedding cosine):
+  0.978  Acanthurus dussumieri <-> Acanthurus xanthopterus  [Acanthuridae / Acanthuridae]
+  0.970  Amphiprion clarkii <-> Amphiprion ocellaris  [Pomacentridae / Pomacentridae]
+  0.966  Hippocampus erectus <-> Hippocampus reidi  [Syngnathidae / Syngnathidae]
+  0.960  Amphiprion clarkii <-> Amphiprion frenatus  [Pomacentridae / Pomacentridae]
+  0.958  Acanthurus japonicus <-> Acanthurus leucosternon  [Acanthuridae / Acanthuridae]
+  0.956  Amphiprion frenatus <-> Amphiprion ocellaris  [Pomacentridae / Pomacentridae]
+  0.954  Acanthurus dussumieri <-> Naso lituratus  [Acanthuridae / Acanthuridae]
+  0.951  Hippocampus abdominalis <-> Hippocampus reidi  [Syngnathidae / Syngnathidae]
+  0.951  Acanthurus japonicus <-> Naso lituratus  [Acanthuridae / Acanthuridae]
+  0.950  Himantura uarnak <-> Taeniurops meyeni  [Dasyatidae / Dasyatidae]
+  0.950  Naso unicornis <-> Naso vlamingii  [Acanthuridae / Acanthuridae]
+  0.950  Potamotrygon leopoldi <-> Potamotrygon motoro  [Potamotrygonidae / Potamotrygonidae]
+  0.949  Labidochromis caeruleus <-> Maylandia estherae  [Cichlidae / Cichlidae]
+  0.949  Hippocampus abdominalis <-> Hippocampus erectus  [Syngnathidae / Syngnathidae]
+  0.947  Acanthurus xanthopterus <-> Naso unicornis  [Acanthuridae / Acanthuridae]
+
+Least similar pair: Hippocampus reidi <-> Potamotrygon leopoldi (0.149)
+
+10-NN analysis (same-observation photos (same individual) excluded); full matrix: output/backbones/swinv2_large/inat_aquarium/aquarium_only/knn_neighbor_composition_0.csv
+Top-20 confused directions (fraction of query species' neighbors that are the other species):
+  0.389  Hippocampus erectus [Syngnathidae] -> Hippocampus reidi [Syngnathidae]
+  0.315  Acanthurus xanthopterus [Acanthuridae] -> Acanthurus dussumieri [Acanthuridae]
+  0.308  Hippocampus abdominalis [Syngnathidae] -> Hippocampus reidi [Syngnathidae]
+  0.295  Labidochromis caeruleus [Cichlidae] -> Maylandia estherae [Cichlidae]
+  0.271  Maylandia estherae [Cichlidae] -> Labidochromis caeruleus [Cichlidae]
+  0.271  Himantura uarnak [Dasyatidae] -> Taeniurops meyeni [Dasyatidae]
+  0.267  Potamotrygon motoro [Potamotrygonidae] -> Potamotrygon leopoldi [Potamotrygonidae]
+  0.267  Amphiprion clarkii [Pomacentridae] -> Amphiprion ocellaris [Pomacentridae]
+  0.264  Hippocampus reidi [Syngnathidae] -> Hippocampus erectus [Syngnathidae]
+  0.227  Chaetodon lunula [Chaetodontidae] -> Chaetodon auriga [Chaetodontidae]
+  0.214  Hippocampus abdominalis [Syngnathidae] -> Hippocampus erectus [Syngnathidae]
+  0.211  Amphiprion frenatus [Pomacentridae] -> Amphiprion ocellaris [Pomacentridae]
+  0.200  Amphiprion frenatus [Pomacentridae] -> Amphiprion clarkii [Pomacentridae]
+  0.195  Amphiprion perideraion [Pomacentridae] -> Amphiprion frenatus [Pomacentridae]
+  0.191  Amphiprion clarkii [Pomacentridae] -> Amphiprion frenatus [Pomacentridae]
+  0.183  Amphiprion ocellaris [Pomacentridae] -> Amphiprion clarkii [Pomacentridae]
+  0.179  Amphiprion ocellaris [Pomacentridae] -> Amphiprion frenatus [Pomacentridae]
+  0.176  Rhinoptera bonasus [Rhinopteridae] -> Taeniurops meyeni [Dasyatidae]
+  0.176  Hippocampus erectus [Syngnathidae] -> Hippocampus abdominalis [Syngnathidae]
+  0.173  Pomacanthus paru [Pomacanthidae] -> Pomacanthus semicirculatus [Pomacanthidae]
+Worst 15 species by 10-NN majority-vote agreement:
+  0.227  Acanthurus xanthopterus [Acanthuridae]
+  0.348  Gyrinocheilus aymonieri [Gyrinocheilidae]
+  0.364  Naso vlamingii [Acanthuridae]
+  0.364  Acanthurus olivaceus [Acanthuridae]
+  0.364  Naso unicornis [Acanthuridae]
+  0.379  Monodactylus argenteus [Monodactylidae]
+  0.379  Zebrasoma scopas [Acanthuridae]
+  0.394  Zebrasoma xanthurum [Acanthuridae]
+  0.409  Hippocampus erectus [Syngnathidae]
+  0.424  Acanthurus japonicus [Acanthuridae]
+  0.455  Trigonostigma heteromorpha [Danionidae]
+  0.485  Labroides dimidiatus [Labridae]
+  0.485  Amphiprion perideraion [Pomacentridae]
+  0.500  Pomacanthus semicirculatus [Pomacanthidae]
+  0.500  Maylandia estherae [Cichlidae]
+Species with agreement >= 0.9: 15 / 100; >= 0.7: 55; < 0.5: 13
+Family-level agreement (species vote mapped to family): 0.826
+Neighbors in the same family: 0.726
+Share of species-level errors that stay within the same family: 0.402
+10-NN majority-vote agreement (non-parametric, no training): 0.709
+Most overlapping pair (k-NN): Hippocampus erectus <-> Hippocampus reidi (0.389 / 0.264)
+
+10-NN analysis (STRICT: all photos from the same aquarium/location group excluded (any species, 1816 groups)); full matrix: output/backbones/swinv2_large/inat_aquarium/aquarium_only/knn_neighbor_composition_1.csv
+Top-20 confused directions (fraction of query species' neighbors that are the other species):
+  0.391  Hippocampus erectus [Syngnathidae] -> Hippocampus reidi [Syngnathidae]
+  0.315  Hippocampus abdominalis [Syngnathidae] -> Hippocampus reidi [Syngnathidae]
+  0.306  Maylandia estherae [Cichlidae] -> Labidochromis caeruleus [Cichlidae]
+  0.305  Acanthurus xanthopterus [Acanthuridae] -> Acanthurus dussumieri [Acanthuridae]
+  0.300  Labidochromis caeruleus [Cichlidae] -> Maylandia estherae [Cichlidae]
+  0.279  Potamotrygon motoro [Potamotrygonidae] -> Potamotrygon leopoldi [Potamotrygonidae]
+  0.270  Amphiprion clarkii [Pomacentridae] -> Amphiprion ocellaris [Pomacentridae]
+  0.264  Hippocampus reidi [Syngnathidae] -> Hippocampus erectus [Syngnathidae]
+  0.261  Himantura uarnak [Dasyatidae] -> Taeniurops meyeni [Dasyatidae]
+  0.229  Chaetodon lunula [Chaetodontidae] -> Chaetodon auriga [Chaetodontidae]
+  0.224  Amphiprion frenatus [Pomacentridae] -> Amphiprion ocellaris [Pomacentridae]
+  0.217  Hippocampus abdominalis [Syngnathidae] -> Hippocampus erectus [Syngnathidae]
+  0.203  Amphiprion perideraion [Pomacentridae] -> Amphiprion frenatus [Pomacentridae]
+  0.202  Amphiprion frenatus [Pomacentridae] -> Amphiprion clarkii [Pomacentridae]
+  0.194  Caranx ignobilis [Carangidae] -> Trachinotus blochii [Trachinotidae]
+  0.186  Amphiprion clarkii [Pomacentridae] -> Amphiprion frenatus [Pomacentridae]
+  0.183  Amphiprion ocellaris [Pomacentridae] -> Amphiprion clarkii [Pomacentridae]
+  0.179  Amphiprion ocellaris [Pomacentridae] -> Amphiprion frenatus [Pomacentridae]
+  0.177  Hippocampus reidi [Syngnathidae] -> Hippocampus abdominalis [Syngnathidae]
+  0.176  Rhinoptera bonasus [Rhinopteridae] -> Taeniurops meyeni [Dasyatidae]
+Worst 15 species by 10-NN majority-vote agreement:
+  0.242  Acanthurus xanthopterus [Acanthuridae]
+  0.348  Acanthurus olivaceus [Acanthuridae]
+  0.348  Gyrinocheilus aymonieri [Gyrinocheilidae]
+  0.364  Maylandia estherae [Cichlidae]
+  0.364  Naso vlamingii [Acanthuridae]
+  0.364  Zebrasoma scopas [Acanthuridae]
+  0.379  Pomacanthus maculosus [Pomacanthidae]
+  0.379  Monodactylus argenteus [Monodactylidae]
+  0.394  Naso unicornis [Acanthuridae]
+  0.394  Zebrasoma xanthurum [Acanthuridae]
+  0.424  Pomacanthus semicirculatus [Pomacanthidae]
+  0.424  Trigonostigma heteromorpha [Danionidae]
+  0.424  Hippocampus erectus [Syngnathidae]
+  0.439  Acanthurus japonicus [Acanthuridae]
+  0.439  Amphiprion perideraion [Pomacentridae]
+Species with agreement >= 0.9: 15 / 100; >= 0.7: 54; < 0.5: 16
+Family-level agreement (species vote mapped to family): 0.817
+Neighbors in the same family: 0.716
+Share of species-level errors that stay within the same family: 0.394
+10-NN majority-vote agreement (non-parametric, no training): 0.697
+Most overlapping pair (k-NN): Hippocampus erectus <-> Hippocampus reidi (0.391 / 0.264)
+
+Caveat: 2D PCA/t-SNE/UMAP separation does NOT imply high classification accuracy.
+Next step if positive: frozen Swin V2 Large (IN-22k ft, 256) -> 1536-d embedding -> Linear Classifier -> 100 species,
+measure Linear Probe Accuracy / Macro-F1 (with aquarium/location-group-aware train/test split (no aquarium in both train and test)).
