@@ -220,12 +220,13 @@ def onnx_pipeline(det_sess, cls_sess, img, threshold):
 
 
 def write_app_labels(labels):
-    """labels.json for the app (same schema as the previous one): English / Korean names from the previous
-    classifier's labels (iNat species) and dataset/coex_aquarium/video_labels.csv (video species). No Korean name
-    -> the key is left out and the app shows the English name."""
+    """labels.json for the app (same schema as the previous one): English / Korean names from
+    dataset/coex_aquarium/video_labels.csv (video species), which win over the previous classifier's labels (iNat
+    species, and a fallback for blank cells). No Korean name -> the key is left out and the app shows the English name."""
     import pandas as pd
     old = {l["species"]: l for l in json.loads((CLS_DIR / "labels.json").read_text(encoding="utf-8"))}
-    vl = pd.read_csv(ROOT / "dataset" / "coex_aquarium" / "video_labels.csv", dtype=str, keep_default_na=False)
+    vl = pd.concat([pd.read_csv(ROOT / "dataset" / "coex_aquarium" / f, dtype=str, keep_default_na=False)
+                    for f in ("video_labels.csv", "species_info.csv")])
     vl = vl.drop_duplicates("species").set_index("species")
     out = []
     for l in labels:
@@ -236,9 +237,9 @@ def write_app_labels(labels):
             if old[s].get("korean_name"):
                 o["korean_name"], o["korean_name_source"] = old[s]["korean_name"], old[s].get("korean_name_source", "")
         if s in vl.index:
-            o["common_name"] = o["common_name"] or vl.at[s, "common_name"]
-            if "korean_name" not in o and vl.at[s, "korean_name"]:
-                o["korean_name"], o["korean_name_source"] = vl.at[s, "korean_name"], "proposed"
+            o["common_name"] = vl.at[s, "common_name"] or o["common_name"]
+            if vl.at[s, "korean_name"] and vl.at[s, "korean_name"] != o.get("korean_name"):
+                o["korean_name"], o["korean_name_source"] = vl.at[s, "korean_name"], "video_labels"
         o["common_name"] = o["common_name"] or s
         out.append(o)
     (PIPE_OUT / "labels.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -277,7 +278,7 @@ def main_pipeline():
     detector_ref = Detector(bb_ref.model, cpu)
     rng = np.random.default_rng(0)
     pool = sorted((ROOT / "dataset" / "inat_aquarium").rglob("*.jpg"))
-    photos = sorted((ROOT / "dataset" / "coex_aquarium" / "videos").rglob("*.jpg"))  # unlabeled coex photos
+    photos = sorted((ROOT / "dataset" / "coex_aquarium" / "videos").glob("*/*.jpg"))  # unlabeled coex photos (not signs)
     tests = [ROOT / p for p in TEST_IMAGES]
     check = tests + photos + [pool[i] for i in rng.choice(len(pool), N_CHECK, replace=False)]
     st = dict(iou32=[], iou8=[], presence32=0, top1_32=0, top1_8=0, max_abs32=0.0)

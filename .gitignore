@@ -23,6 +23,7 @@ output/aquarium_species_inat_full.csv
 output/detector/data/
 output/coex_aquarium/**/cache/
 output/coex_aquarium/**/thumbs/
+output/coex_aquarium/review_thumbs/
 output/**/*.log
 
 # Segmentation renders derived from the unknown-license sample photos above

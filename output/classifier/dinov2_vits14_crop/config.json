@@ -7,7 +7,7 @@
     ]
   },
   "embedding_dim": 384,
-  "num_classes": 129,
+  "num_classes": 193,
   "input": {
     "crop (head.pt)": "fish_crop.classifier_input(photo, box): box expanded by 10% per side (clamped), letterboxed to 224x224 with the ImageNet-mean color, bicubic; box = detector main box, or the whole photo",
     "photo (head_full.pt)": "whole photo: Resize(256, bicubic) -> CenterCrop(224)"
@@ -15,16 +15,16 @@
   "prediction": "probabilities = (softmax(head(crop embedding)) + softmax(head_full(photo embedding))) / 2",
   "embedding_postprocess": "L2-normalize, then head; probabilities = softmax(logits)",
   "training": {
-    "crops": 12324,
+    "crops": 16416,
     "views_used": "canonical only",
     "C": 10.0,
     "class_weight": "balanced",
     "sources": [
       {
         "source": "coex",
-        "crops": 1368,
-        "species": 37,
-        "groups": 40
+        "crops": 5460,
+        "species": 133,
+        "groups": 152
       },
       {
         "source": "inat",
@@ -79,45 +79,112 @@
     },
     "E3_crop_jitter_plus_coex": {
       "top1": [
-        0.8749920754826441,
-        0.010198189934498858
+        0.8721666631375488,
+        0.012820137461923396
       ],
       "top5": [
-        0.957455529713697,
-        0.007100182421320824
+        0.9543932102790567,
+        0.007908702656146542
       ],
       "macro_f1": [
-        0.8693482515219662,
-        0.009499440488885512
+        0.8697640197444366,
+        0.010758112361212524
       ]
     },
     "E4_coex_shared_species": {
       "species": [
+        "Aeoliscus strigatus",
+        "Amphiprion clarkii",
+        "Amphiprion frenatus",
         "Amphiprion ocellaris",
+        "Amphiprion perideraion",
+        "Arapaima gigas",
+        "Carcharhinus melanopterus",
+        "Carcharias taurus",
         "Chaetodon auriga",
         "Chaetodon lunula",
+        "Cheilinus undulatus",
+        "Chiloscyllium punctatum",
+        "Chromis viridis",
+        "Colossoma macropomum",
+        "Electrophorus electricus",
+        "Epinephelus lanceolatus",
+        "Gnathanodon speciosus",
+        "Gomphosus varius",
+        "Gorgasia preclara",
         "Gymnothorax favagineus",
+        "Hippocampus abdominalis",
+        "Hippocampus erectus",
+        "Labidochromis caeruleus",
+        "Labroides dimidiatus",
+        "Monodactylus argenteus",
+        "Naso unicornis",
+        "Osphronemus gourami",
+        "Pangasianodon hypophthalmus",
         "Paracanthurus hepatus",
+        "Phenacogrammus interruptus",
+        "Phractocephalus hemioliopterus",
+        "Phyllopteryx taeniolatus",
+        "Potamotrygon leopoldi",
+        "Pterapogon kauderni",
+        "Pterophyllum scalare",
+        "Pygocentrus nattereri",
         "Siganus vulpinus",
         "Sphaeramia nematoptera",
+        "Trachinotus blochii",
         "Zebrasoma flavescens"
       ],
-      "n_crops": 379,
+      "n_crops": 1778,
       "model_full_photo_on_coex_crops": {
-        "top1": 0.8733509234828496,
-        "top5": 0.9762532981530343,
-        "macro_f1": 0.9305976915593595
+        "top1": 0.7626546681664792,
+        "top5": 0.9353205849268842,
+        "macro_f1": 0.8170489666330905
       },
       "model_crop_on_coex_crops": {
-        "top1": 0.8311345646437994,
-        "top5": 0.9815303430079155,
-        "macro_f1": 0.9065264216831874
+        "top1": 0.7334083239595051,
+        "top5": 0.9296962879640045,
+        "macro_f1": 0.793440542194277
       },
       "per_species_crop_model": [
         {
+          "species": "Aeoliscus strigatus",
+          "mean": 1.0,
+          "size": 35
+        },
+        {
+          "species": "Amphiprion clarkii",
+          "mean": 1.0,
+          "size": 36
+        },
+        {
+          "species": "Amphiprion frenatus",
+          "mean": 0.933,
+          "size": 30
+        },
+        {
           "species": "Amphiprion ocellaris",
-          "mean": 0.717,
-          "size": 60
+          "mean": 0.464,
+          "size": 209
+        },
+        {
+          "species": "Amphiprion perideraion",
+          "mean": 0.829,
+          "size": 35
+        },
+        {
+          "species": "Arapaima gigas",
+          "mean": 0.571,
+          "size": 21
+        },
+        {
+          "species": "Carcharhinus melanopterus",
+          "mean": 1.0,
+          "size": 20
+        },
+        {
+          "species": "Carcharias taurus",
+          "mean": 0.581,
+          "size": 62
         },
         {
           "species": "Chaetodon auriga",
@@ -130,14 +197,134 @@
           "size": 34
         },
         {
+          "species": "Cheilinus undulatus",
+          "mean": 0.913,
+          "size": 46
+        },
+        {
+          "species": "Chiloscyllium punctatum",
+          "mean": 1.0,
+          "size": 13
+        },
+        {
+          "species": "Chromis viridis",
+          "mean": 0.932,
+          "size": 44
+        },
+        {
+          "species": "Colossoma macropomum",
+          "mean": 0.458,
+          "size": 24
+        },
+        {
+          "species": "Electrophorus electricus",
+          "mean": 1.0,
+          "size": 22
+        },
+        {
+          "species": "Epinephelus lanceolatus",
+          "mean": 0.75,
+          "size": 60
+        },
+        {
+          "species": "Gnathanodon speciosus",
+          "mean": 0.8,
+          "size": 30
+        },
+        {
+          "species": "Gomphosus varius",
+          "mean": 0.867,
+          "size": 30
+        },
+        {
+          "species": "Gorgasia preclara",
+          "mean": 0.279,
+          "size": 43
+        },
+        {
           "species": "Gymnothorax favagineus",
-          "mean": 0.966,
-          "size": 29
+          "mean": 0.97,
+          "size": 33
+        },
+        {
+          "species": "Hippocampus abdominalis",
+          "mean": 0.902,
+          "size": 61
+        },
+        {
+          "species": "Hippocampus erectus",
+          "mean": 0.6,
+          "size": 50
+        },
+        {
+          "species": "Labidochromis caeruleus",
+          "mean": 0.311,
+          "size": 45
+        },
+        {
+          "species": "Labroides dimidiatus",
+          "mean": 1.0,
+          "size": 46
+        },
+        {
+          "species": "Monodactylus argenteus",
+          "mean": 0.667,
+          "size": 108
+        },
+        {
+          "species": "Naso unicornis",
+          "mean": 0.302,
+          "size": 43
+        },
+        {
+          "species": "Osphronemus gourami",
+          "mean": 0.75,
+          "size": 4
+        },
+        {
+          "species": "Pangasianodon hypophthalmus",
+          "mean": 0.553,
+          "size": 38
         },
         {
           "species": "Paracanthurus hepatus",
           "mean": 0.65,
           "size": 60
+        },
+        {
+          "species": "Phenacogrammus interruptus",
+          "mean": 0.902,
+          "size": 51
+        },
+        {
+          "species": "Phractocephalus hemioliopterus",
+          "mean": 0.824,
+          "size": 17
+        },
+        {
+          "species": "Phyllopteryx taeniolatus",
+          "mean": 0.974,
+          "size": 38
+        },
+        {
+          "species": "Potamotrygon leopoldi",
+          "mean": 0.95,
+          "size": 20
+        },
+        {
+          "species": "Pterapogon kauderni",
+          "mean": 0.855,
+          "size": 62
+        },
+        {
+          "species": "Pterophyllum scalare",
+          "mean": 0.76,
+          "size": 25
+        },
+        {
+          "species": "Pygocentrus nattereri",
+          "mean": 0.321,
+          "size": 28
         },
         {
           "species": "Siganus vulpinus",
@@ -146,8 +333,13 @@
         },
         {
           "species": "Sphaeramia nematoptera",
-          "mean": 0.926,
-          "size": 54
+          "mean": 0.941,
+          "size": 68
+        },
+        {
+          "species": "Trachinotus blochii",
+          "mean": 0.756,
+          "size": 45
         },
         {
           "species": "Zebrasoma flavescens",

@@ -1,0 +1,21 @@
+video_id,file,species,group,mode,duration,sampled,static_skipped,detections,clean,tracklets,keep,review,reject,main_share,selected,held,warning
+261023_Aonyx_cinereus,Aonyx cinereus.mp4,Aonyx cinereus,otter,object,17.0,64,0,86,9,10,3,0,7,0.82,7,False,
+261023_Arapaima_gigas,Arapaima gigas.mp4,Arapaima gigas,fish,object,25.1,95,0,330,79,41,4,1,36,0.29,21,False,main cluster only 29% of detections
+261023_Chelodina_longicollis,Chelodina longicollis.mp4,Chelodina longicollis,turtle,object,18.1,68,0,71,61,4,1,0,3,1.0,27,False,
+261023_Colossoma_macropomum,Colossoma macropomum.mp4,Colossoma macropomum,fish,object,17.2,65,0,269,41,47,4,1,42,0.59,24,False,
+261023_Cyphotilapia_frontosa,Cyphotilapia frontosa.mp4,Cyphotilapia frontosa,fish,object,9.3,35,0,78,38,11,1,0,10,0.57,20,False,
+261023_Cyprinus_carpio,Cyprinus carpio (개량종).mp4,Cyprinus carpio hybrid,fish,object,15.5,59,0,579,112,111,14,0,97,0.96,23,False,
+261023_Electrophorus_electricus,Electrophorus electricus.mp4,Electrophorus electricus,eel,object,16.5,62,0,144,39,35,2,0,33,0.57,22,False,
+261023_Emydura_subglobosa,Emydura subglobosa.mp4,Emydura subglobosa,turtle,object,17.7,76,0,78,39,3,1,0,2,1.0,27,False,
+261023_Heteractis_magnifica,Heteractis magnifica.mp4,Heteractis magnifica,anemone,object,18.1,68,0,93,38,5,5,0,0,1.0,27,False,
+261023_Lebbeus_groenlandicus,Lebbeus groenlandicus.mp4,Lebbeus groenlandicus,shrimp,object,9.3,40,0,97,38,12,3,0,9,0.98,20,False,
+261023_Lithobates_catesbeianus,Lithobates catesbeianus.mp4,Lithobates catesbeianus,frog,object,15.7,59,0,57,27,6,5,0,1,1.0,24,False,
+261023_Macrochelys_temminckii,Macrochelys temminckii.mp4,Macrochelys temminckii,turtle,object,15.2,66,0,103,23,12,2,0,10,0.9,20,False,
+261023_Monocentris_japanica,Monocentris japanica.mp4,Monocentris japonica,fish,object,13.9,52,0,72,42,13,2,0,11,1.0,21,False,
+261023_Pangasius_sanitwongsei,Pangasius sanitwongsei.mp4,Pangasius sanitwongsei,fish,object,14.6,55,0,239,30,63,2,0,61,0.49,13,False,
+261023_Phenacogrammus_interruptus,Phenacogrammus interruptus.mp4,Phenacogrammus interruptus,fish,object,7.7,29,0,340,191,69,8,1,60,0.4,20,False,
+261023_Phractocephalus_hemioliopterus,Phractocephalus hemioliopterus.mp4,Phractocephalus hemioliopterus,fish,object,14.5,63,0,280,35,55,4,0,51,0.55,17,False,
+261023_Potamotrygon_leopoldi,Potamotrygon leopoldi.mp4,Potamotrygon leopoldi,ray,object,8.3,32,0,68,32,11,1,0,10,0.87,20,False,
+261023_Pterophyllum_scalare,Pterophyllum scalare.mp4,Pterophyllum scalare,fish,object,16.9,64,0,460,222,114,15,0,99,0.68,25,False,
+261023_Pygocentrus_nattereri,Pygocentrus nattereri.mp4,Pygocentrus nattereri,fish,object,14.5,55,0,206,46,69,0,11,58,0.7,22,True,classifier disagrees with main cluster (p_label 0.19)
+261023_Spheniscus_humboldti,Spheniscus humboldti.mp4,Spheniscus humboldti,penguin,object,24.2,104,0,280,135,53,7,4,42,0.85,36,False,

@@ -20,9 +20,12 @@ Usage:
     python extract_frames.py --apply-review review_decisions_261020.json
 Inputs:
     dataset/coex_aquarium/videos/<session>/*.mp4
-    dataset/coex_aquarium/video_labels.csv     file -> species, rank, group (rows without species are skipped)
+    dataset/coex_aquarium/video_labels.csv     file -> species, rank, group (rows without species are skipped);
+                                               single_species=1: every fish in the video is the label, so no
+                                               other-species removal (quality flags still apply)
 Outputs:
-    dataset/coex_aquarium/frames/<Species>/<video_id>_f<frame>_t<track>.jpg     training crops (auto keep)
+    dataset/coex_aquarium/frames/<Species>/<session>_<Species>[_k]_f<frame>_t<track>.jpg   training crops (auto keep);
+        crops moved by hand to another species folder are labelled by that folder (train_crop_classifier.py)
     dataset/coex_aquarium/review/<Species>/...                                   crops of 'review' tracklets
     dataset/coex_aquarium/review/_rejected/<Species>/...                         crops of 'reject' tracklets
     output/coex_aquarium/<session>/{manifest.csv, tracks.csv, videos.csv, review.html, thumbs/, cache/}
@@ -55,6 +58,19 @@ QUERIES = {
     "jellyfish": ["a photo of a jellyfish"],
     "anemone": ["a photo of a sea anemone"],
     "coral": ["a photo of a fish"],  # scene mode: only used to drop frames a fish dominates
+    "ray": ["a photo of a fish", "a photo of a stingray"],
+    "shrimp": ["a photo of a shrimp"],
+    "turtle": ["a photo of a turtle"],
+    "frog": ["a photo of a frog"],
+    "otter": ["a photo of an otter"],
+    "penguin": ["a photo of a penguin"],
+    "shark": ["a photo of a fish", "a photo of a shark"],
+    "octopus": ["a photo of an octopus"],
+    "crocodile": ["a photo of a crocodile"],
+    "lizard": ["a photo of a lizard"],
+    "salamander": ["a photo of a salamander"],
+    "seal": ["a photo of a seal"],
+    "seahorse": ["a photo of a fish", "a photo of a seahorse", "a photo of a pipefish"],
 }
 SCENE_GROUPS = {"coral"}
 
@@ -82,6 +98,19 @@ def slug(s: str) -> str:
 
 def species_dir(species: str) -> str:
     return slug(species)
+
+
+def crop_prefixes(labels: pd.DataFrame) -> dict:
+    """video_id -> saved-crop prefix <session>_<species folder>[_k]. File stems carry typos and suffixes, so crops
+    are named after the label's folder instead, numbered when a session has several videos of one species."""
+    out, seen = {}, {}
+    # a video whose file stem already is the folder name keeps the unnumbered prefix
+    order = sorted(labels.itertuples(), key=lambda r: slug(Path(r.file).stem) != species_dir(r.species))
+    for r in order:
+        key = (r.session, species_dir(r.species))
+        seen[key] = seen.get(key, 0) + 1
+        out[f"{r.session}_{slug(Path(r.file).stem)}"] = f"{r.session}_{key[1]}" + (f"_{seen[key]}" if seen[key] > 1 else "")
+    return out
 
 
 def iou_matrix(a, b):
@@ -402,6 +431,9 @@ def decide(videos: list[dict], cls_species: list[str], a):
                 t.update(species=v["species"], in_main=False, cluster=-1)
             tracks += T
             continue
+        if v["single"]:
+            # labelled as single-species footage: every tracklet is the label, no intruder clusters
+            lab[good] = 0
         E = np.stack([t["emb"] for t in T])
         mass = {c: w[lab == c].sum() for c in set(lab[good])}
         score = dict(mass)
@@ -426,6 +458,7 @@ def decide(videos: list[dict], cls_species: list[str], a):
     sp_names = list(sp_proto)
     P = np.stack([sp_proto[s] for s in sp_names]) if sp_names else np.zeros((0, 1))
     vid_proto = {v["video_id"]: v.get("main_proto") for v in videos}
+    single = {v["video_id"] for v in videos if v["single"]}
     cls_idx = {s: i for i, s in enumerate(cls_species)}
 
     for t in tracks:
@@ -455,6 +488,8 @@ def decide(videos: list[dict], cls_species: list[str], a):
         if t["n_clean"] == 0:
             verdict = "reject"
             reasons.insert(0, "no_usable_crops")
+        elif t["video"] in single:
+            verdict, reasons = "keep", ["single_species"]
         elif t["in_main"] and t["sim_own"] >= a.keep_sim and not closer_other and not cls_conflict:
             verdict = "keep"
         elif (not t["in_main"] and (t["sim_own"] < a.keep_sim or closer_other or cls_conflict)) \
@@ -475,21 +510,29 @@ def decide(videos: list[dict], cls_species: list[str], a):
         v["df"]["sim_own"], v["df"]["sim_other"], v["df"]["sim_local"] = own.round(3), other.round(3), local.round(3)
         # other videos' species get a small margin (videos shot in the same tank share background, so their
         # prototypes are close anyway); in-video intruder clusters get a larger one
-        v["df"]["crop_ok"] = (own >= a.crop_sim) & (own - other >= a.crop_margin) & (own - local >= a.local_margin)
+        v["df"]["crop_ok"] = True if v["single"] else \
+            (own >= a.crop_sim) & (own - other >= a.crop_margin) & (own - local >= a.local_margin)
     return tracks
 
 
 def write_outputs(videos, tracks, out: Path, a):
     frames_dir, review_dir = DATA / "frames", DATA / "review"
     thumbs = out / "thumbs"
-    for d in (thumbs,):
-        shutil.rmtree(d, ignore_errors=True)
-        d.mkdir(parents=True)
-    # previous auto outputs of these videos are regenerated
+    thumbs.mkdir(parents=True, exist_ok=True)
+    for f in thumbs.glob("*.jpg"):
+        if f.name.rsplit("_t", 1)[0] in {v["video_id"] for v in videos}:
+            f.unlink()
+    # previous auto outputs of these videos are regenerated: by name (current and legacy video-id prefixes) and by
+    # the previous manifest's destinations (crops moved to another species folder by hand)
     vids = {v["video_id"] for v in videos}
+    stale = vids | {v["prefix"] for v in videos}
+    prev = set()
+    if (out / "manifest.csv").exists():
+        m = pd.read_csv(out / "manifest.csv", usecols=["video_id", "dest"], keep_default_na=False, low_memory=False)
+        prev = {ROOT / d for d in m.loc[m["video_id"].isin(vids) & (m["dest"] != ""), "dest"]}
     for d in (frames_dir, review_dir):
         for f in d.rglob("*.jpg") if d.exists() else []:
-            if f.name.rsplit("_f", 1)[0] in vids:
+            if f.name.rsplit("_f", 1)[0] in stale or f in prev:
                 f.unlink()
 
     tmap = {(t["video"], t["track"]): t for t in tracks}
@@ -521,7 +564,7 @@ def write_outputs(videos, tracks, out: Path, a):
         sp_dir = species_dir(sp)
         for r in sel:
             fr = int(df.at[r, "frame"])
-            name = f"{v['video_id']}_f{fr:06d}_t{int(df.at[r, 'track'])}.jpg"
+            name = f"{v['prefix']}_f{fr:06d}_t{int(df.at[r, 'track'])}.jpg"
             p = (review_dir / "_held" if held else frames_dir) / sp_dir / name
             df.at[r, "dest"] = str(p.relative_to(ROOT))
             jobs.setdefault(fr, []).append((r, p, 0.0 if v["scene"] else CROP_PAD))
@@ -537,7 +580,7 @@ def write_outputs(videos, tracks, out: Path, a):
                 base = review_dir if tr["verdict"] == "review" else review_dir / "_rejected"
                 for r in cand[farthest_point(emb[cand], 6)]:
                     fr = int(df.at[r, "frame"])
-                    p = base / sp_dir / f"{v['video_id']}_f{fr:06d}_t{int(t)}.jpg"
+                    p = base / sp_dir / f"{v['prefix']}_f{fr:06d}_t{int(t)}.jpg"
                     df.at[r, "dest"] = str(p.relative_to(ROOT))
                     jobs.setdefault(fr, []).append((r, p, CROP_PAD))
             thumb_rows[int(t)] = list(m[farthest_point(emb[m], 4)])
@@ -567,7 +610,7 @@ def write_outputs(videos, tracks, out: Path, a):
 
         df.insert(0, "video_id", v["video_id"])
         df.insert(1, "species", sp)
-        df.insert(2, "t_sec", (df["frame"] / meta["fps"]).round(2))
+        df.insert(2, "t_sec", (df["frame"].astype(float) / meta["fps"]).round(2))
         manifest.append(df.drop(columns=["edge", "small", "huge"]))
         video_rows.append(dict(
             video_id=v["video_id"], file=meta["file"], species=sp, group=meta["group"], mode="scene" if v["scene"] else "object",
@@ -579,15 +622,23 @@ def write_outputs(videos, tracks, out: Path, a):
 
     man = pd.concat(manifest, ignore_index=True)
     man["human"] = ""
-    man.to_csv(out / "manifest.csv", index=False, encoding="utf-8")
     tdf = pd.DataFrame([{k: v for k, v in t.items() if k not in ("emb", "probs")} for t in tracks])
     if len(tdf):
         tdf["human"] = ""
-    tdf.to_csv(out / "tracks.csv", index=False, encoding="utf-8")
     vdf = pd.DataFrame(video_rows)
+    # --only: the session's other videos keep their rows (and their hand edits)
+    def keep(new, name, col):
+        if not (out / name).exists():
+            return new
+        old = pd.read_csv(out / name, keep_default_na=False, low_memory=False)
+        return pd.concat([old[~old[col].isin(vids)], new], ignore_index=True)
+
+    man, tdf, vdf = keep(man, "manifest.csv", "video_id"), keep(tdf, "tracks.csv", "video"), keep(vdf, "videos.csv", "video_id")
+    man.to_csv(out / "manifest.csv", index=False, encoding="utf-8")
+    tdf.to_csv(out / "tracks.csv", index=False, encoding="utf-8")
     vdf.to_csv(out / "videos.csv", index=False, encoding="utf-8")
     write_html(out, vdf, tdf, man)
-    return vdf, tdf
+    return vdf[vdf["video_id"].isin(vids)], tdf[tdf["video"].isin(vids)] if len(tdf) else tdf
 
 
 def video_warning(v, vt):
@@ -598,7 +649,7 @@ def video_warning(v, vt):
         elif v.get("main_share", 1) < 0.3:
             w.append(f"main cluster only {v['main_share']:.0%} of detections")
         kp = [t["p_label"] for t in vt if t["in_main"] and not np.isnan(t["p_label"])]
-        if kp and np.mean(kp) < 0.2:
+        if kp and np.mean(kp) < 0.2 and not v["single"]:
             w.append(f"classifier disagrees with main cluster (p_label {np.mean(kp):.2f})")
     return "; ".join(w)
 
@@ -792,7 +843,9 @@ def main():
     # session mean and re-normalizing spreads species apart. The mean is over every labelled video.
     loaded = {Path(r.file).stem: load_cache(cache, Path(r.file).stem, a.embed_backbone) for r in labels.itertuples()}
     all_labels = pd.read_csv(DATA / "video_labels.csv", dtype=str, keep_default_na=False)
-    stems = [Path(f).stem for f in all_labels.loc[(all_labels["session"] == a.session) & (all_labels["species"] != ""), "file"]]
+    session_labels = all_labels[(all_labels["session"] == a.session) & (all_labels["species"] != "")]
+    stems = [Path(f).stem for f in session_labels["file"]]
+    prefixes = crop_prefixes(session_labels)
     mean = np.concatenate([(loaded.get(s_) or load_cache(cache, s_, a.embed_backbone))[1] for s_ in stems
                            if (cache / (f"{s_}.{a.embed_backbone}.npy" if a.embed_backbone != CLASSIFIER_KEY
                                         else f"{s_}.npz")).exists()]).mean(0)
@@ -806,8 +859,10 @@ def main():
         df["flags"] = crop_flags(df, scene)
         df["track"] = np.arange(len(df)) if scene else track(
             df["frame"].to_numpy(), df[["x0", "y0", "x1", "y1"]].to_numpy(), emb, meta["step"])
-        videos.append(dict(video_id=f"{a.session}_{slug(stem)}", path=vdir / r.file, species=r.species,
-                           scene=scene, df=df, emb=emb, probs=probs, meta=meta))
+        vid = f"{a.session}_{slug(stem)}"
+        videos.append(dict(video_id=vid, prefix=prefixes[vid], path=vdir / r.file, species=r.species,
+                           scene=scene, single=getattr(r, "single_species", "") == "1",
+                           df=df, emb=emb, probs=probs, meta=meta))
     tracks = decide(videos, cls_species, a)
     vdf, tdf = write_outputs(videos, tracks, out, a)
 

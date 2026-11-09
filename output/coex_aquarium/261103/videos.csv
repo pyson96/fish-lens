@@ -1,0 +1,31 @@
+video_id,file,species,group,mode,duration,sampled,static_skipped,detections,clean,tracklets,keep,review,reject,main_share,selected,held,warning
+261103_Ambystoma_mexicanum,Ambystoma mexicanum.mp4,Ambystoma mexicanum,salamander,object,66.9,251,0,70,46,6,5,0,1,1.0,46,False,
+261103_Amphiprion_clarkii,Amphiprion clarkii.mp4,Amphiprion clarkii,fish,object,24.3,92,0,200,119,26,5,0,21,0.98,36,False,
+261103_Amphiprion_frenatus,Amphiprion frenatus.mp4,Amphiprion frenatus,fish,object,20.2,87,0,498,131,62,4,0,58,0.71,30,False,
+261103_Amphiprion_melanopus,Amphiprion melanopus.mp4,Amphiprion melanopus,fish,object,43.4,163,0,1275,552,274,3,2,269,0.29,60,False,main cluster only 29% of detections
+261103_Amphiprion_perideraion,Amphiprion perideraion.mp4,Amphiprion perideraion,fish,object,23.2,88,0,116,60,18,2,1,15,0.99,35,False,
+261103_Carcharhinus_melanopterus,Carcharhinus melanopterus.mp4,Carcharhinus melanopterus,shark,object,9.6,37,0,146,80,29,2,0,27,0.5,20,False,
+261103_Carcharias_taurus,Carcharias taurus.mp4,Carcharias taurus,shark,object,8.9,34,0,80,23,16,3,1,12,0.89,13,False,
+261103_Cheilinus_undulatus,Cheilinus undulatus.mp4,Cheilinus undulatus,fish,object,30.4,114,0,1272,690,410,3,2,405,0.06,46,False,main cluster only 6% of detections
+261103_Chromileptes_altivelis,Chromileptes altivelis.mp4,Plectorhinchus chaetodonoides,fish,object,43.2,163,0,1693,962,513,40,37,436,0.25,60,False,main cluster only 25% of detections
+261103_Corythoichthys_haematoperus,Corythoichthys haematoperus.mp4,Corythoichthys haematopterus,seahorse,object,23.6,102,0,134,86,22,3,0,19,0.97,35,False,
+261103_Epinephelus_lanceolatus,Epinephelus lanceolatus.mp4,Epinephelus lanceolatus,fish,object,106.3,399,0,1144,531,183,2,1,180,0.64,60,False,
+261103_Gnathanodon_speciosus,Gnathanodon speciosus.mp4,Gnathanodon speciosus,fish,object,20.0,76,0,477,148,113,9,1,103,0.77,30,False,
+261103_Gymnothorax_javanicus,Gymnothorax javanicus.mp4,Gymnothorax javanicus,eel,object,23.4,101,0,128,49,16,0,1,15,1.0,0,False,
+261103_Gymnothorax_moringa,Gymnothorax moringa.mp4,Gymnothorax moringa,eel,object,17.7,76,2,113,75,15,0,1,14,0.96,0,False,
+261103_Hippocampus_abdominalis,Hippocampus abdominalis.mp4,Hippocampus abdominalis,seahorse,object,38.2,144,0,163,119,19,5,0,14,0.98,57,False,
+261103_Hippocampus_barbouri,Hippocampus barbouri.mp4,Hippocampus barbouri,seahorse,object,27.7,104,0,125,62,11,4,1,6,1.0,41,False,
+261103_Hippocampus_erectus,Hippocampus erectus.mp4,Hippocampus erectus,seahorse,object,28.9,124,0,114,90,15,5,0,10,0.93,43,False,
+261103_Hippocampus_whitei,Hippocampus whitei.mp4,Hippocampus whitei,seahorse,object,30.1,113,1,44,6,12,3,0,9,0.5,3,False,
+261103_Hippolytidae,Hippolytidae.mp4,Hippolytidae,shrimp,object,24.6,106,0,148,101,4,4,0,0,1.0,37,False,
+261103_Labroides_dimidiatus,Labroides dimidiatus.mp4,Labroides dimidiatus,fish,object,39.5,170,0,800,291,161,0,26,135,0.68,59,True,classifier disagrees with main cluster (p_label 0.04)
+261103_Labroides_dimidiatus2,Labroides dimidiatus2.mp4,Labroides dimidiatus,fish,object,30.6,131,0,413,205,128,2,1,125,0.55,46,False,
+261103_Mugil_cephalus,Mugil cephalus.mp4,Mugil cephalus,fish,object,21.5,81,0,311,226,60,6,1,53,0.67,32,False,
+261103_Naso_unicornis,Naso unicornis.mp4,Naso unicornis,fish,object,29.5,111,0,1298,821,378,13,16,349,0.17,44,False,main cluster only 17% of detections
+261103_Nebrius_ferrugineus,Nebrius ferrugineus.mp4,Nebrius ferrugineus,shark,object,33.9,146,0,269,26,31,1,0,30,0.98,25,False,
+261103_Phoca_vitulina,Phoca vitulina.mp4,Phoca vitulina,seal,object,51.6,194,0,97,21,12,6,0,6,1.0,21,False,
+261103_Phyllopteryx_taeniolatus,Phyllopteryx taeniolatus.mp4,Phyllopteryx taeniolatus,seahorse,object,25.0,108,0,183,99,40,2,0,38,0.79,38,False,
+261103_Selene_vomer,Selene vomer.mp4,Selene vomer,fish,object,40.4,152,0,623,260,219,15,5,199,0.71,60,False,
+261103_Tachysurus_fulvidraco,Tachysurus fulvidraco.mp4,Tachysurus fulvidraco,fish,object,20.0,86,0,180,69,30,2,0,28,0.98,30,False,
+261103_Tachysurus_fulvidraco2,Tachysurus fulvidraco2.mp4,Tachysurus fulvidraco,fish,object,20.0,75,0,144,46,40,2,0,38,0.86,30,False,
+261103_Triakis_scyllium,Triakis scyllium.mp4,Triakis scyllium,shark,object,19.4,73,0,247,75,52,5,1,46,0.9,29,False,

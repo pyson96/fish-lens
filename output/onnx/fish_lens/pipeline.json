@@ -51,7 +51,7 @@
     "output": {
       "probs": [
         1,
-        129
+        193
       ]
     },
     "labels": "labels.json"
@@ -59,376 +59,371 @@
   "reference_implementation": "export_onnx.onnx_pipeline (numpy + onnxruntime)",
   "verification": {
     "photos": 330,
-    "main_box_iou_fp32_median": 0.9999989344023502,
-    "main_box_iou_fp32_min": 0.999990362182364,
-    "main_box_iou_int8_median": 0.9235223199750482,
+    "main_box_iou_fp32_median": 0.9999989500324318,
+    "main_box_iou_fp32_min": 0.9999922909523462,
+    "main_box_iou_int8_median": 0.9239795840452636,
     "box_presence_agreement_fp32": 1.0,
     "top1_agreement_fp32": 0.996969696969697,
-    "top1_agreement_int8": 0.9666666666666667,
-    "max_abs_prob_diff_fp32": 0.05647212266921997,
-    "cpu_ms_per_photo_fp32": 237.18317424539813,
-    "cpu_ms_per_photo_int8": 366.5536709034561
+    "top1_agreement_int8": 0.9575757575757575,
+    "max_abs_prob_diff_fp32": 0.05276769399642944,
+    "cpu_ms_per_photo_fp32": 232.63782575756494,
+    "cpu_ms_per_photo_int8": 338.9569372727155
   },
   "examples": [
     {
       "image": "골든 트레발리.png",
       "box": [
-        22,
-        11,
-        204,
-        108
+        15,
+        15,
+        193,
+        104
       ],
-      "fp32": "Gnathanodon speciosus 94.3%",
-      "int8": "Gnathanodon speciosus 89.8%",
+      "fp32": "Gnathanodon speciosus 94.4%",
+      "int8": "Gnathanodon speciosus 89.4%",
       "pytorch": "Gnathanodon speciosus 94.4%"
     },
     {
       "image": "자이언트 그루퍼.png",
       "box": [
-        17,
-        42,
-        187,
-        149
+        15,
+        49,
+        189,
+        155
       ],
-      "fp32": "Epinephelus lanceolatus 95.6%",
-      "int8": "Epinephelus lanceolatus 89.9%",
-      "pytorch": "Epinephelus lanceolatus 95.5%"
+      "fp32": "Epinephelus lanceolatus 87.7%",
+      "int8": "Epinephelus lanceolatus 81.7%",
+      "pytorch": "Epinephelus lanceolatus 87.6%"
     },
     {
       "image": "목탁수구리.png",
       "box": [
-        35,
-        0,
-        378,
-        300
+        40,
+        7,
+        375,
+        287
       ],
-      "fp32": "Rhina ancylostomus 75.1%",
-      "int8": "Rhina ancylostomus 71.1%",
-      "pytorch": "Rhina ancylostomus 75.1%"
+      "fp32": "Rhina ancylostomus 73.1%",
+      "int8": "Rhina ancylostomus 68.8%",
+      "pytorch": "Rhina ancylostomus 73.1%"
     },
     {
       "image": "폼파노.png",
       "box": [
-        28,
-        5,
-        203,
+        32,
+        0,
+        199,
         129
       ],
-      "fp32": "Monodactylus argenteus 65.8%",
-      "int8": "Monodactylus argenteus 59.5%",
-      "pytorch": "Monodactylus argenteus 66.8%"
+      "fp32": "Monodactylus argenteus 29.6%",
+      "int8": "Monodactylus argenteus 36.6%",
+      "pytorch": "Monodactylus argenteus 30.0%"
     },
     {
       "image": "20261020_103047.jpg",
       "box": [
-        1054,
-        1202,
-        1373,
-        1422
+        1090,
+        1210,
+        1378,
+        1415
       ],
-      "fp32": "Siganus vulpinus 49.4%",
-      "int8": "Siganus vulpinus 47.7%",
-      "pytorch": "Siganus vulpinus 49.4%"
+      "fp32": "Siganus vulpinus 49.2%",
+      "int8": "Siganus vulpinus 48.3%",
+      "pytorch": "Siganus vulpinus 49.2%"
     },
     {
       "image": "20261020_103613.jpg",
       "box": [
-        225,
-        1070,
-        680,
-        1569
+        1022,
+        1527,
+        1302,
+        1647
       ],
-      "fp32": "Mastigias papua 49.2%",
-      "int8": "Mastigias papua 46.1%",
-      "pytorch": "Mastigias papua 49.2%"
+      "fp32": "Amphiprion ocellaris 7.9%",
+      "int8": "Amphiprion ocellaris 8.9%",
+      "pytorch": "Amphiprion ocellaris 7.9%"
     },
     {
       "image": "20261020_104248.jpg",
       "box": [
-        63,
-        1100,
-        616,
-        1655
+        111,
+        1142,
+        582,
+        1687
       ],
-      "fp32": "Chrysaora pacifica 30.2%",
-      "int8": "Chrysaora pacifica 31.2%",
-      "pytorch": "Chrysaora pacifica 30.2%"
+      "fp32": "Chrysaora pacifica 34.1%",
+      "int8": "Chrysaora pacifica 33.8%",
+      "pytorch": "Chrysaora pacifica 34.1%"
     },
     {
       "image": "20261020_105522.jpg",
       "box": [
         377,
-        1023,
-        744,
-        1449
+        1014,
+        752,
+        1469
       ],
-      "fp32": "Chrysaora colorata 18.6%",
-      "int8": "Chrysaora pacifica 16.2%",
-      "pytorch": "Chrysaora colorata 18.6%"
+      "fp32": "Chrysaora colorata 29.0%",
+      "int8": "Chrysaora colorata 17.1%",
+      "pytorch": "Chrysaora colorata 29.0%"
     },
     {
       "image": "20261020_105919.jpg",
       "box": [
-        1018,
-        791,
-        1507,
-        1111
+        1028,
+        1939,
+        1433,
+        2216
       ],
-      "fp32": "Ostorhinchus compressus 25.6%",
-      "int8": "Ostorhinchus compressus 19.7%",
-      "pytorch": "Ostorhinchus compressus 25.6%"
+      "fp32": "Myripristis vittata 26.4%",
+      "int8": "Myripristis vittata 14.7%",
+      "pytorch": "Myripristis vittata 26.4%"
     },
     {
       "image": "20261020_110355.jpg",
       "box": [
-        1072,
-        2424,
+        1051,
+        2379,
         1816,
-        2865
+        2881
       ],
-      "fp32": "Gymnothorax favagineus 56.6%",
-      "int8": "Gymnothorax favagineus 59.1%",
-      "pytorch": "Gymnothorax favagineus 56.6%"
+      "fp32": "Gymnothorax favagineus 51.8%",
+      "int8": "Gymnothorax favagineus 50.2%",
+      "pytorch": "Gymnothorax favagineus 51.8%"
     },
     {
       "image": "20261020_122714.jpg",
       "box": [
-        905,
-        2357,
-        1478,
-        2827
+        867,
+        2374,
+        1517,
+        2878
       ],
-      "fp32": "Urticina piscivora 39.7%",
-      "int8": "Urticina piscivora 36.5%",
-      "pytorch": "Urticina piscivora 39.7%"
+      "fp32": "Urticina piscivora 34.9%",
+      "int8": "Urticina piscivora 34.7%",
+      "pytorch": "Urticina piscivora 34.9%"
     },
     {
       "image": "20261020_122722.jpg",
       "box": [
-        1081,
-        1780,
-        1421,
-        2049
+        249,
+        1783,
+        660,
+        2096
       ],
-      "fp32": "Hippocampus erectus 10.3%",
-      "int8": "Hippocampus erectus 8.2%",
-      "pytorch": "Hippocampus erectus 10.3%"
+      "fp32": "Mastigias papua 12.8%",
+      "int8": "Mastigias papua 17.8%",
+      "pytorch": "Mastigias papua 12.8%"
     },
     {
       "image": "20261020_123834.jpg",
       "box": [
-        1329,
-        499,
-        1721,
-        678
+        1905,
+        472,
+        2259,
+        664
       ],
-      "fp32": "Diodon holocanthus 42.8%",
-      "int8": "Diodon holocanthus 45.8%",
-      "pytorch": "Diodon holocanthus 42.8%"
+      "fp32": "Diodon liturosus 35.5%",
+      "int8": "Diodon liturosus 29.2%",
+      "pytorch": "Diodon liturosus 35.5%"
     },
     {
       "image": "20261020_124453.jpg",
       "box": [
-        1804,
-        501,
-        2405,
-        907
+        1824,
+        524,
+        2387,
+        916
       ],
-      "fp32": "Pomacanthus semicirculatus 53.8%",
-      "int8": "Pomacanthus semicirculatus 17.5%",
-      "pytorch": "Pomacanthus semicirculatus 53.8%"
+      "fp32": "Pomacanthus semicirculatus 52.5%",
+      "int8": "Pomacanthus semicirculatus 52.4%",
+      "pytorch": "Pomacanthus semicirculatus 52.5%"
     },
     {
       "image": "20261020_124459.jpg",
       "box": [
-        1843,
-        604,
-        2347,
-        807
+        1874,
+        598,
+        2302,
+        813
       ],
-      "fp32": "Maylandia estherae 27.5%",
-      "int8": "Maylandia estherae 27.9%",
-      "pytorch": "Maylandia estherae 27.5%"
+      "fp32": "Maylandia estherae 21.7%",
+      "int8": "Maylandia estherae 20.4%",
+      "pytorch": "Maylandia estherae 21.7%"
     },
     {
       "image": "20261020_125310.jpg",
       "box": [
-        2372,
-        1316,
-        2746,
-        1529
+        2380,
+        1329,
+        2756,
+        1519
       ],
-      "fp32": "Zebrasoma flavescens 14.4%",
-      "int8": "Zebrasoma flavescens 18.1%",
-      "pytorch": "Zebrasoma flavescens 14.4%"
+      "fp32": "Zebrasoma flavescens 19.4%",
+      "int8": "Pterophyllum scalare 13.3%",
+      "pytorch": "Zebrasoma flavescens 19.4%"
     },
     {
       "image": "20261020_125316.jpg",
       "box": [
-        1334,
-        544,
-        1915,
-        855
+        1484,
+        529,
+        1929,
+        892
       ],
-      "fp32": "Microcanthus strigatus 39.5%",
-      "int8": "Microcanthus strigatus 30.9%",
-      "pytorch": "Microcanthus strigatus 39.5%"
+      "fp32": "Microcanthus strigatus 29.2%",
+      "int8": "Microcanthus strigatus 24.3%",
+      "pytorch": "Microcanthus strigatus 29.2%"
     },
     {
       "image": "20261020_130421.jpg",
       "box": [
-        426,
-        674,
-        775,
-        965
+        441,
+        671,
+        755,
+        981
       ],
-      "fp32": "Paracanthurus hepatus 41.1%",
-      "int8": "Paracanthurus hepatus 41.2%",
-      "pytorch": "Paracanthurus hepatus 41.1%"
+      "fp32": "Paracanthurus hepatus 45.8%",
+      "int8": "Paracanthurus hepatus 31.4%",
+      "pytorch": "Paracanthurus hepatus 45.8%"
     },
     {
       "image": "20261020_130426.jpg",
       "box": [
-        1856,
-        728,
-        2356,
-        959
+        1643,
+        1653,
+        2154,
+        1808
       ],
-      "fp32": "Microcanthus strigatus 28.6%",
-      "int8": "Microcanthus strigatus 18.2%",
-      "pytorch": "Microcanthus strigatus 28.6%"
+      "fp32": "Siganus vulpinus 10.8%",
+      "int8": "Ostorhinchus compressus 15.2%",
+      "pytorch": "Siganus vulpinus 10.8%"
     },
     {
       "image": "20261020_130432.jpg",
       "box": [
-        2267,
-        1414,
-        2652,
-        1576
+        1900,
+        1239,
+        2254,
+        1368
       ],
-      "fp32": "Paracanthurus hepatus 52.3%",
-      "int8": "Paracanthurus hepatus 48.5%",
-      "pytorch": "Paracanthurus hepatus 52.3%"
+      "fp32": "Paracanthurus hepatus 21.8%",
+      "int8": "Labroides dimidiatus 4.6%",
+      "pytorch": "Paracanthurus hepatus 21.8%"
     },
     {
       "image": "20261020_130437.jpg",
       "box": [
-        1427,
-        671,
-        1675,
-        884
+        1924,
+        770,
+        2192,
+        916
       ],
-      "fp32": "Zebrasoma flavescens 43.0%",
-      "int8": "Zebrasoma flavescens 35.7%",
-      "pytorch": "Zebrasoma flavescens 43.0%"
+      "fp32": "Maylandia estherae 12.1%",
+      "int8": "Maylandia estherae 10.7%",
+      "pytorch": "Maylandia estherae 12.1%"
     },
     {
       "image": "20261020_130440.jpg",
       "box": [
-        1936,
-        460,
-        2580,
-        864
+        1947,
+        455,
+        2546,
+        880
       ],
-      "fp32": "Paracanthurus hepatus 55.8%",
-      "int8": "Paracanthurus hepatus 54.2%",
-      "pytorch": "Paracanthurus hepatus 55.8%"
+      "fp32": "Paracanthurus hepatus 57.4%",
+      "int8": "Paracanthurus hepatus 57.3%",
+      "pytorch": "Paracanthurus hepatus 57.4%"
     },
     {
       "image": "20261020_130527.jpg",
       "box": [
-        1865,
-        667,
-        2297,
-        1059
+        1856,
+        651,
+        2346,
+        1093
       ],
-      "fp32": "Chaetodon auriga 30.1%",
-      "int8": "Chaetodon auriga 32.4%",
-      "pytorch": "Chaetodon auriga 30.1%"
+      "fp32": "Chaetodon auriga 28.0%",
+      "int8": "Chaetodon auriga 25.1%",
+      "pytorch": "Chaetodon auriga 28.0%"
     },
     {
       "image": "20261020_130530.jpg",
       "box": [
-        1787,
-        530,
-        2182,
-        767
+        910,
+        1265,
+        1257,
+        1749
       ],
-      "fp32": "Chaetodon auriga 23.0%",
-      "int8": "Chaetodon auriga 23.4%",
-      "pytorch": "Chaetodon auriga 23.0%"
+      "fp32": "Platax orbicularis 13.2%",
+      "int8": "Acanthurus leucosternon 13.4%",
+      "pytorch": "Platax orbicularis 13.2%"
     },
     {
       "image": "20261020_130534.jpg",
       "box": [
-        2381,
-        519,
-        2847,
-        840
+        2391,
+        517,
+        2850,
+        854
       ],
-      "fp32": "Chaetodon lunula 65.0%",
-      "int8": "Chaetodon lunula 65.0%",
-      "pytorch": "Chaetodon lunula 65.0%"
+      "fp32": "Chaetodon lunula 64.4%",
+      "int8": "Chaetodon lunula 63.2%",
+      "pytorch": "Chaetodon lunula 64.4%"
     },
     {
       "image": "20261020_130953.jpg",
-      "box": [
-        638,
-        176,
-        943,
-        570
-      ],
-      "fp32": "Electrophorus electricus 17.2%",
-      "int8": "Electrophorus electricus 14.1%",
-      "pytorch": "Electrophorus electricus 17.2%"
+      "box": null,
+      "fp32": "Electrophorus electricus 26.4%",
+      "int8": "Electrophorus electricus 11.2%",
+      "pytorch": "Electrophorus electricus 26.4%"
     },
     {
       "image": "20261020_131155.jpg",
       "box": [
-        2884,
-        353,
-        3220,
-        586
+        583,
+        846,
+        860,
+        1016
       ],
-      "fp32": "Chaetodon auriga 7.7%",
-      "int8": "Electrophorus electricus 10.3%",
-      "pytorch": "Anableps anableps 9.2%"
+      "fp32": "Electrophorus electricus 16.1%",
+      "int8": "Electrophorus electricus 17.6%",
+      "pytorch": "Electrophorus electricus 16.0%"
     },
     {
       "image": "20261020_132458.jpg",
       "box": [
-        293,
-        637,
-        741,
-        1154
+        233,
+        617,
+        756,
+        1184
       ],
-      "fp32": "Amphiprion frenatus 9.8%",
-      "int8": "Astronotus ocellatus 11.7%",
-      "pytorch": "Amphiprion frenatus 9.8%"
+      "fp32": "Gymnothorax javanicus 9.6%",
+      "int8": "Gymnothorax javanicus 7.5%",
+      "pytorch": "Gymnothorax javanicus 9.6%"
     },
     {
       "image": "20261020_132516.jpg",
       "box": [
-        260,
-        988,
-        842,
-        1616
+        1056,
+        2108,
+        1603,
+        2618
       ],
-      "fp32": "Pterois volitans 51.3%",
-      "int8": "Gymnothorax favagineus 50.6%",
-      "pytorch": "Pterois volitans 51.3%"
+      "fp32": "Gymnothorax favagineus 47.4%",
+      "int8": "Gymnothorax favagineus 44.9%",
+      "pytorch": "Gymnothorax favagineus 47.4%"
     },
     {
       "image": "20261020_132534.jpg",
       "box": [
-        319,
-        1296,
-        726,
-        1763
+        293,
+        1312,
+        733,
+        1741
       ],
-      "fp32": "Aurelia aurita 40.8%",
-      "int8": "Aurelia aurita 43.4%",
-      "pytorch": "Aurelia aurita 40.8%"
+      "fp32": "Aurelia aurita 40.7%",
+      "int8": "Electrophorus electricus 8.4%",
+      "pytorch": "Aurelia aurita 40.7%"
     }
   ]
 }

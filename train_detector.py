@@ -47,13 +47,20 @@ SEED = 42
 # ----------------------------------------------------------------------------------------------- data
 
 def prepare():
-    """Letterbox every training image once; boxes in letterbox pixels."""
+    """Letterbox every training image once; boxes in letterbox pixels. Incremental: coex videos that are not in
+    the index yet (e.g. a new session in video_labels.csv) are added, everything else is reused."""
     index = DATA / "index.json"
-    if index.exists():
-        return json.loads(index.read_text(encoding="utf-8"))
+    items = json.loads(index.read_text(encoding="utf-8")) if index.exists() else []
     (DATA / "inat").mkdir(parents=True, exist_ok=True)
     (DATA / "coex").mkdir(parents=True, exist_ok=True)
-    items = []
+    if not any(it["source"] == "inat" for it in items):
+        items += prepare_inat()
+    items += prepare_coex({it["group"] for it in items if it["source"] == "coex"})
+    index.write_text(json.dumps(items), encoding="utf-8")
+    return items
+
+
+def prepare_inat():
     boxes = pd.read_csv(ROOT / "output" / "inat_aquarium" / "crops" / "boxes.csv")
 
     def one(r):
@@ -68,15 +75,22 @@ def prepare():
                     group="inat_" + str(r.place_group))
 
     with ThreadPoolExecutor(6) as pool:
-        items += list(tqdm(pool.map(one, boxes.itertuples()), total=len(boxes), desc="letterbox iNat"))
+        return list(tqdm(pool.map(one, boxes.itertuples()), total=len(boxes), desc="letterbox iNat"))
 
+
+def prepare_coex(done_videos):
     from extract_frames import iter_frames, slug
+    items = []
     labels = pd.read_csv(ROOT / "dataset" / "coex_aquarium" / "video_labels.csv", dtype=str, keep_default_na=False)
-    for r in tqdm(list(labels[(labels["species"] != "") & (labels["group"] != "coral")].itertuples()), desc="coex frames"):
+    todo = [r for r in labels[(labels["species"] != "") & (labels["group"] != "coral")].itertuples()
+            if f"{r.session}_{slug(Path(r.file).stem)}" not in done_videos]
+    for r in tqdm(todo, desc="coex frames"):
         cache = ROOT / "output" / "coex_aquarium" / r.session / "cache"
         stem = Path(r.file).stem
         det = pd.read_csv(cache / f"{stem}.csv")
-        det = det[~det["huge"]]
+        if det.empty:  # no detections in the video (iter_frames would read every frame)
+            continue
+        det = det[~det["huge"].astype(bool)]
         frames = sorted(det["frame"].unique())[::2]
         by = det.groupby("frame")
         vid = f"{r.session}_{slug(stem)}"
@@ -89,7 +103,6 @@ def prepare():
             bx = [[x0 * s + ox, y0 * s + oy, x1 * s + ox, y1 * s + oy] for x0, y0, x1, y1 in g[["x0", "y0", "x1", "y1"]].to_numpy()]
             items.append(dict(path=dst.relative_to(ROOT).as_posix(), boxes=bx, scores=g["score"].tolist(),
                               source="coex", group=vid))
-    index.write_text(json.dumps(items), encoding="utf-8")
     return items
 
 

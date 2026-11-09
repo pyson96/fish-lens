@@ -4,8 +4,8 @@ Crop classifier (step 2 of the crop pipeline): evaluate against the full-photo b
 Samples
     iNat      dataset/inat_aquarium_crops (crop_inat.py), group = iNat aquarium/location group
     coex      dataset/coex_aquarium/frames (extract_frames.py), group = video
-              classes: species / subspecies rank, and genus rank only when no species of that genus is a class;
-              family / order labels (Holocentridae sp., Siluriformes) stay out
+              + hand-made screenshots frames/<Species>/ss_*.png (whole image = the fish), group = species folder
+              classes: every folder in frames/ is a class, whatever its rank; to leave one out, take its folder out
 Views     every crop is embedded as the canonical classifier input (fish_crop rule: box + 10%, letterboxed)
           plus N_AUG jittered views (each side expanded 0-20% independently, random horizontal flip)
 Model     frozen DINOv2 ViT-S/14 -> L2-normalized embedding -> logistic regression (C fixed, balanced)
@@ -58,8 +58,21 @@ NORM = T.Compose([T.ToTensor(), T.Normalize(IMAGENET_MEAN, IMAGENET_STD)])
 
 # ----------------------------------------------------------------------------------------------- samples
 
+def species_info() -> tuple[pd.DataFrame, dict]:
+    """Species table (video_labels.csv + species_info.csv for species without a video) and folder name -> species."""
+    from extract_frames import species_dir
+    d = ROOT / "dataset" / "coex_aquarium"
+    info = pd.concat([pd.read_csv(d / "video_labels.csv", dtype=str, keep_default_na=False),
+                      pd.read_csv(d / "species_info.csv", dtype=str, keep_default_na=False)])
+    info = info.drop_duplicates("species").set_index("species")
+    return info, {species_dir(s): s for s in info.index}
+
+
 def coex_samples() -> pd.DataFrame:
+    """Selected video crops that are still in frames/. The species is the folder the crop is in (a crop moved by hand
+    to another species folder takes that folder's label; a deleted crop is dropped); the box comes from the manifest."""
     labels = pd.read_csv(ROOT / "dataset" / "coex_aquarium" / "video_labels.csv", dtype=str, keep_default_na=False)
+    info, by_dir = species_info()
     rows = []
     for session in sorted(labels["session"].unique()):
         out = ROOT / "output" / "coex_aquarium" / session
@@ -80,13 +93,37 @@ def coex_samples() -> pd.DataFrame:
             c0, c1 = int(max(0, box[0] - dx)), int(max(0, box[1] - dy))
             c2, c3 = int(min(w, box[2] + dx)), int(min(h, box[3] + dy))
             path = ROOT / r.dest.replace("\\", "/")
+            if not path.exists():
+                continue
+            sp = by_dir.get(path.parent.name)
+            if sp is None:
+                raise SystemExit(f"{path.parent.name}: species not in video_labels.csv / species_info.csv")
             with Image.open(path) as im:
                 sw, sh = im.size
             s = sw / (c2 - c0)  # saved crops above 1024 px were downscaled
-            rows.append(dict(source="coex", crop_path=path.relative_to(ROOT).as_posix(), species=lr.species,
-                             rank=lr.rank, family=lr.family, group=r.video_id, common_name="",
+            rows.append(dict(source="coex", crop_path=path.relative_to(ROOT).as_posix(), species=sp,
+                             rank=info.at[sp, "rank"], family=info.at[sp, "family"], group=r.video_id, common_name="",
                              cx0=(box[0] - c0) * s, cy0=(box[1] - c1) * s, cx1=(box[2] - c0) * s,
                              cy1=(box[3] - c1) * s, scene=scene))
+    return pd.DataFrame(rows)
+
+
+def screenshot_samples() -> pd.DataFrame:
+    """Hand-made screenshots dataset/coex_aquarium/frames/<Species>/ss_*.png: already cropped to the fish, so the box
+    is the whole image. The folder gives the species (video_labels.csv, or species_info.csv for species without a
+    video). Group = species folder: the screenshots of a species usually come from the same footage."""
+    d = ROOT / "dataset" / "coex_aquarium"
+    info, by_dir = species_info()
+    rows = []
+    for p in sorted(q for q in (d / "frames").glob("*/ss_*") if q.suffix.lower() in (".png", ".jpg", ".jpeg")):
+        sp = by_dir.get(p.parent.name)
+        if sp is None:
+            raise SystemExit(f"{p.parent.name}: species not in video_labels.csv / species_info.csv")
+        with Image.open(p) as im:
+            w, h = im.size
+        rows.append(dict(source="coex", kind="screenshot", crop_path=p.relative_to(ROOT).as_posix(), species=sp,
+                         rank=info.at[sp, "rank"], family=info.at[sp, "family"], group=f"ss_{p.parent.name}",
+                         common_name="", cx0=0.0, cy0=0.0, cx1=float(w), cy1=float(h), scene=False))
     return pd.DataFrame(rows)
 
 
@@ -95,19 +132,16 @@ def build_samples() -> pd.DataFrame:
     meta = pd.read_csv(ROOT / "output" / "inat_aquarium" / "linear_probe" / "metadata_all.csv",
                        usecols=["image_path", "family", "korean_name"])
     inat = boxes.merge(meta, on="image_path", how="left", validate="1:1")
+    # class names follow the COEX video filenames: iNat names of the same species are renamed (merged) to them
+    alias = pd.read_csv(ROOT / "dataset" / "coex_aquarium" / "species_alias.csv", dtype=str, keep_default_na=False)
+    inat["species"] = inat["species"].replace(dict(zip(alias["alias"], alias["species"])))
     inat = pd.DataFrame(dict(source="inat", crop_path=inat["crop_path"], image_path=inat["image_path"],
                              species=inat["species"], rank="species", family=inat["family"],
                              group="inat_" + inat["place_group"].astype(str), common_name=inat["korean_name"],
                              cx0=inat["cx0"], cy0=inat["cy0"], cx1=inat["cx1"], cy1=inat["cy1"], scene=False,
                              no_box=inat["method"] == "none"))
-    coex = coex_samples()
-    keep = coex["rank"].isin(["species", "subspecies"])
-    genus_of_species = set(pd.concat([inat["species"], coex.loc[keep, "species"]]).str.split().str[0])
-    keep |= (coex["rank"] == "genus") & ~coex["species"].str.split().str[0].isin(genus_of_species)
-    dropped = coex.loc[~keep, "species"].value_counts()
-    if len(dropped):
-        print(f"coex labels left out of the classes (rank too coarse / overlaps a species class): {dropped.to_dict()}")
-    df = pd.concat([inat, coex[keep]], ignore_index=True)
+    coex = pd.concat([coex_samples().assign(kind="video"), screenshot_samples()], ignore_index=True)
+    df = pd.concat([inat, coex], ignore_index=True)
     df["no_box"] = df["no_box"].fillna(False).astype(bool)
     return df
 
