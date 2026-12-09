@@ -37,5 +37,7 @@ output/classifier_crops/samples.csv
 output/coex_aquarium/**/manifest.csv
 output/coex_aquarium/**/review.html
 
+# Class pattern panels (dataset photos, regenerable: explain_classes.py)
+output/class_patterns/
 # Feature pattern panels (dataset photos, regenerable: explain_features.py)
 output/feature_patterns/
