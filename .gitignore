@@ -36,3 +36,6 @@ output/inat_aquarium/crops/boxes.csv
 output/classifier_crops/samples.csv
 output/coex_aquarium/**/manifest.csv
 output/coex_aquarium/**/review.html
+
+# Feature pattern panels (dataset photos, regenerable: explain_features.py)
+output/feature_patterns/
