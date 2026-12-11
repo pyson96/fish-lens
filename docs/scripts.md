@@ -1,0 +1,211 @@
+# fish-lens 스크립트 안내
+
+COEX 아쿠아리움 영상에서 어종별 학습 이미지를 만들고, 모델을 학습해 앱(ONNX)으로 내보내기까지 쓰는 파일들을 정리했습니다.
+모든 명령은 프로젝트 폴더에서 `venv\Scripts\python.exe <파일>`로 실행합니다.
+
+## 전체 순서
+
+| 단계 | 파일 | 언제 |
+|---|---|---|
+| 1. 프레임 추출 | `extract_frames.py` | 새 촬영 영상이 들어왔을 때 |
+| 2. 이름 정리 | `sync_species_names.py`, `normalize_frames.py` | 새 폴더나 스크린샷을 넣었을 때 |
+| 3. 검수 | `review_frames.py` | 추출 결과를 사람이 확인할 때 |
+| 4. 학습 | `train_crop_classifier.py`, `train_detector.py` | 검수가 끝난 뒤 |
+| 5. 평가 | `eval_pipeline.py` | 학습 직후 |
+| 6. 앱 내보내기 | `export_onnx.py` | 결과가 괜찮을 때 |
+| 확인용 | `live_demo.py`, `predict.py` | 학습된 모델을 직접 써 볼 때 |
+
+## 데이터 파일
+
+| 파일 | 내용 |
+|---|---|
+| `dataset/coex_aquarium/species.csv` | **종 이름의 기준 목록**(한국이름, 영어이름, 학명 등). 학명·영어·한글 이름은 모두 이 파일을 따릅니다. |
+| `dataset/coex_aquarium/video_labels.csv` | 영상 파일마다 어떤 종이 찍혔는지 |
+| `dataset/coex_aquarium/species_info.csv` | 영상 없이 스크린샷만 있는 종 |
+| `dataset/coex_aquarium/species_alias.csv` | iNaturalist에서 철자가 다른 학명 → species.csv 학명 |
+| `dataset/coex_aquarium/frames/<학명>/` | 학습 이미지. **폴더 하나가 학습 클래스 하나**입니다. 빼고 싶은 종은 폴더를 빼면 됩니다. |
+
+---
+
+## 1. 프레임 추출
+
+### `extract_frames.py`
+영상에서 라벨 어종이 나오는 장면만 골라 crop 이미지로 저장합니다.
+
+- **입력**: `dataset/coex_aquarium/videos/<세션>/*.mp4` + `video_labels.csv`
+- **동작**
+  1. 초당 4장 디코딩, 거의 변하지 않는 프레임은 건너뜀
+  2. OWLv2로 물고기·가오리·상어·물범·펭귄 등 박스 검출
+  3. 흐림·잘림 같은 품질 검사
+  4. 같은 개체를 프레임 사이로 이어 트랙렛 생성
+  5. 영상에서 가장 많이 나오는 개체, 다른 종 대표 이미지, 기존 분류기 판단을 함께 보고 라벨 어종인지 판정
+  6. 서로 다른 장면 위주로 영상당 20~60장 선택(영상 길이에 비례)
+- **출력**
+  - `frames/<학명>/` 학습용 crop
+  - `review/` 애매한 crop, `review/_held/` 분류기 판단과 크게 달라 보류한 영상
+  - `output/coex_aquarium/<세션>/` manifest·tracks·videos CSV
+- **예시**: `python extract_frames.py --session 261104`
+- 번호가 붙은 영상(`Lutjanus_kasmira2.mp4` 등)은 같은 종 폴더로 들어갑니다.
+- **최대한 많이 뽑기** (세션 261208에서 사용): 장수 제한 대신 "서로 충분히 다른 crop은 전부" 저장합니다.
+  `python extract_frames.py --session 261208 --fps 6 --k 100000 --k-per-sec 0 --dedup 0.93 --novel-labels --big-ok 0.1`
+  - `--dedup 0.93` 이미 고른 crop과 DINOv2 코사인 유사도가 0.93 이상이면 중복으로 보고 버림
+  - `--novel-labels` 분류기가 모르는 새 어종에서 분류기의 엉뚱한 답을 "다른 종" 근거로 쓰지 않음
+  - `--big-ok 0.1` 화면의 10% 이상을 차지하는 큰 개체(문어·거북·가오리 근접 촬영)는 화면 가장자리에 걸려도 사용
+  - `--pass2-only` 검출 캐시가 있으면 판정·저장만 다시 실행(약 10분)
+- **눈으로 본 결과 반영**: `output/coex_aquarium/<세션>/overrides.json`에 적어 두면 다음 실행부터 자동 적용됩니다.
+  영상 ID는 `<세션>_<파일명(공백→_)>`, 트랙 번호는 `tracks.csv`의 `track` 값입니다.
+
+  | 키 | 의미 |
+  |---|---|
+  | `only_track` | 이 트랙들만 라벨 어종(혼합 수조). 나머지는 전부 제외 |
+  | `review_track` | 라벨 어종 후보지만 확신 없음 → `review/`로 보냄 |
+  | `reject_track` | 대체로 맞는 영상에서 다른 어종 트랙만 제외 |
+  | `main_track` | 이 트랙이 속한 군집을 라벨 어종으로 지정 |
+  | `trust_label` | 분류기 판단과 달라 보류된 영상을 정상으로 인정 |
+  | `hold` | 눈으로도 구분이 안 됨 → `review/_held/`로 보류 |
+  | `skip` | 라벨 어종이 영상에 없음 → 아무것도 저장하지 않음 |
+
+## 2. 이름 정리
+
+### `sync_species_names.py`
+`video_labels.csv`, `species_info.csv`의 영어·한글 이름을 `species.csv` 기준으로 채웁니다(학명으로 매칭).
+species.csv에 없는 종은 목록으로 알려 줍니다.
+
+```
+python sync_species_names.py           # 바뀔 내용만 출력
+python sync_species_names.py --apply   # 실제 수정
+```
+
+### `normalize_frames.py`
+`frames/` 폴더를 돌면서 파일명을 폴더 이름에 맞춥니다.
+
+- 스크린샷: `스크린샷 2026-11-17 155809.png` → `ss_<학명>_20261117_155809.png`
+- 다른 영상 폴더에서 손으로 옮긴 crop: `<세션>_<학명>_m<k>_...jpg`로 바꾸고 manifest 경로도 갱신
+- 라벨 파일에 없는 폴더는 경고(그대로 두면 학습이 멈춤)
+
+```
+python normalize_frames.py             # 바뀔 내용만 출력
+python normalize_frames.py --apply     # 실제 변경
+```
+
+## 3. 검수
+
+### `review_frames.py`
+`frames/`를 종별로 보여 주는 검수 웹페이지입니다. 같은 망의 다른 PC에서도 접속할 수 있습니다.
+
+- 위쪽: 학습에 들어가는 사진 → 선택 후 **삭제**하면 `review/_deleted/`로 이동(복구 가능)
+- 아래쪽: 학습에 안 들어간 사진(review, 보류, 제외, 삭제) → **frames로 이동**
+- 날짜 선택: 한 촬영 세션의 영상 어종과 사진만 보기
+- 주소: `http://localhost:8765`, `http://<PC IP>:8765`
+- **iNat 보기**: 상단 데이터 선택에서 `iNat`(주소 `/?set=inat`)을 고르면 `dataset/inat_aquarium`을 같은 방식으로 봅니다.
+  - 위쪽: 폴더에 남아 있는 사진(학습에 쓰임) → **삭제**하면 `dataset/_removed/<오늘 날짜>/dataset/inat_aquarium/<종>/`으로 이동하고 그날 `removed.csv`에 `removed_by_hand`로 기록
+  - 아래쪽: 제외된 사진(`dataset/_removed/*/`) → **되돌리기**하면 원래 폴더로 복귀하고 `removed.csv`에서 빠짐
+  - 날짜 선택 자리는 **제외 사유** 선택이 됩니다(물고기가 작음, 흐림 등). 사진에 마우스를 올리면 사유가 보입니다.
+  - 2026-11-27 자동 정리 기준(4,161장 제외, `dataset/_removed/261127/removed.csv`): 물고기 박스 없음 / 박스가 사진의 10% 미만이거나 긴 변 224px 미만 / 검출 점수 0.40 미만 / 선명도(박스 안 Laplacian 분산, 긴 변 256px 기준) 30 미만
+
+## 4. 학습
+
+### `train_crop_classifier.py` — 분류기
+crop 이미지를 보고 어종을 맞히는 모델입니다.
+
+- **데이터**: `frames/`의 모든 폴더(영상 crop + 스크린샷) + iNaturalist 수족관 사진 crop
+- **모델**: 고정된 DINOv2 ViT-S/14 특징 → 선형 분류 헤드 2개(crop용, 사진 전체용)
+- **평가**: iNat 사진을 수족관 단위로 나눈 5-fold 교차검증, COEX 영상 crop 정확도(E4)
+- **출력**: `output/classifier/dinov2_vits14_crop/` (head.pt, head_full.pt, labels.json)
+- **특징 캐시**: `output/classifier_crops/views.npy`에 사진별 특징을 저장해 두고, 다음 학습에서는 새로 들어오거나 바뀐 사진만 계산합니다(경로·박스가 같고 파일이 캐시보다 오래된 사진은 재사용). 전부 다시 계산하려면 `--re-embed`.
+- **옵션**: `--no-eval` — 5-fold 검증을 건너뛰고 최종 헤드만 학습(정확도 수치는 안 나옴)
+
+### `train_detector.py` — 검출기
+사진에서 물고기 위치(박스)를 찾는 모델입니다. 별도 박스 라벨 없이, OWLv2가 찾은 박스를 정답으로 써서 작은 모델로 옮겨 배웁니다.
+
+- **모델**: 고정된 DINOv2 ViT-S/14 + CenterNet 방식 검출 헤드(약 100만 파라미터), 입력 336px
+- **출력**: `output/detector/dinov2_vits14_336/` (head.pt, eval.json)
+
+> 백본(DINOv2)은 두 모델 모두 고정이고, 학습되는 것은 헤드뿐입니다.
+
+## 5. 평가
+
+### `eval_pipeline.py`
+앱과 같은 방식(검출 → crop → 분류)으로 학습에 쓰지 않은 iNat 사진에서 top-1/top-5 정확도를 잽니다.
+사진 전체 모델과 박스 모델을 합치는 방식 등 여러 조합을 비교합니다.
+
+### 학습 한 번에 돌리기
+
+```
+python normalize_frames.py --apply
+python train_crop_classifier.py > output/run_1_classifier.log 2>&1
+python train_detector.py        > output/run_2_detector.log   2>&1
+python eval_pipeline.py         > output/run_3_eval.log       2>&1
+```
+
+## 6. 앱 내보내기
+
+### `export_onnx.py`
+학습된 검출기·분류기를 하나의 ONNX(fp32)로 묶고 PyTorch 결과와 일치하는지 검증합니다.
+
+- **출력**: `output/onnx/fish_lens/` (model.onnx, labels.json, preprocess.json)
+- labels.json의 이름은 `species.csv` → 라벨 파일 순으로 가져옵니다.
+- 앱에 넣을 때는 아래 `install_app_models.py`를 씁니다.
+
+### `install_app_models.py`
+내보낸 모델을 앱(`F:\AndroidStudioProjects\fishlens`)에 **버전으로** 넣습니다. 앱 화면에서 버전을 골라 쓸 수 있습니다.
+
+- 위치: `app/src/main/assets/models/<YYMMDD>/` (detector.onnx, classifier.onnx, labels.json, pipeline.json, model_info.json)
+- 앱에는 **최신 포함 최대 3개**만 둡니다. 넘치면 가장 오래된 버전을 `output/backup/model_<YYMMDD>/app_assets/`에 복사한 뒤 앱에서 지웁니다.
+- 버전 하나가 약 180MB라 3개면 APK가 약 540MB입니다.
+
+```
+python install_app_models.py                     # output/onnx/fish_lens를 오늘 날짜 버전으로
+python install_app_models.py --version 261203
+python install_app_models.py --from output/backup/model_261130/app_assets --version 261130
+python install_app_models.py --list
+```
+
+## 확인용 도구
+
+### `live_demo.py`
+연결된 카메라 화면이나 업로드·붙여넣기한 사진을 `fish_api.py`와 똑같이 판정해 주 박스와 top-5 종을 보여 주는 테스트 페이지입니다(사진은 원본 그대로 전송).
+"모든 물고기 박스"를 켜면 물고기마다 박스와 top-1을 보여 주지만, API·앱과 다른 계산(crop head만)입니다. 모델을 새로 내보내면 다시 실행해야 합니다.
+`http://localhost:8766`, 휴대폰 카메라는 `https://<PC IP>:8767`(자체 서명 인증서).
+
+### `predict.py`
+이미지 파일을 넣으면 종 예측을 출력합니다. 예: `python predict.py 사진.jpg --topk 3`
+
+### `fish_api.py`
+사진을 올리면 top-5 어종(확률, 한국어 이름, 영문명, 학명)을 JSON으로 돌려주는 REST API입니다. `output/onnx/fish_lens`의 ONNX 모델을 씁니다(torch 없이 onnxruntime으로 추론).
+- 실행: `powershell -ExecutionPolicy Bypass -File run_api.ps1` — uvicorn(`127.0.0.1:8000`, 내부 http)과 Caddy(`443`, https)를 함께 띄웁니다. Ctrl+C로 둘 다 종료.
+- https: 외부 443 → 이 PC 443(Caddy) → uvicorn. [Caddyfile](../Caddyfile) 설정대로 Caddy가 Let's Encrypt IP 인증서(shortlived, 약 6.7일)를 받고 만료 전에 자동 갱신·적용합니다(재시작 없음).
+- 문서(Swagger): `https://<공인IP>/docs`, 이 PC에서는 `http://127.0.0.1:8000/docs`
+- `POST /api/v1/predict` (multipart `image`, 선택 `?top_k=5`), `GET /api/v1/model`, `GET /api/v1/species`
+- 재학습 후 `export_onnx.py`를 다시 돌리면 서버 재시작만으로 새 모델이 반영됩니다.
+
+## 모델 해석·비교 (앱에는 들어가지 않음)
+
+| 스크립트 | 내용 | 출력 |
+|---|---|---|
+| `explain_classes.py` | DINOv2 분류기: 어종 점수가 이미지의 어느 영역에 의존하는지(occlusion) | `output/class_patterns/` |
+| `explain_features.py` | DINOv2 백본 내부 유닛이 반응하는 패턴(SmoothGrad · feature mask · occlusion · activation maximization · ablation) — [feature_visualization.md](feature_visualization.md) | `output/feature_patterns_v2/` (1차 결과: `output/feature_patterns/`) |
+| `train_crop_backbone.py` | 다른 고정 백본(기본 `resnet50`)으로 같은 crop·같은 클래스·같은 분할에서 선형 헤드를 학습하고 DINOv2와 비교. `samples.csv`와 DINOv2 파일은 읽기만 함 | `output/classifier/resnet50_crop/`, `output/backbones/resnet50/`, `output/resnet50_visualization/backbone_comparison/` |
+| `explain_resnet_features.py` | ResNet-50 feature map의 DeconvNet 방식 투영, Backprop·Guided Backprop 비교, occlusion·deletion — [resnet_feature_visualization.md](resnet_feature_visualization.md) | `output/resnet50_visualization/` |
+
+```
+python train_crop_backbone.py --c-grid 1 100 > output/resnet50_1_classifier.log 2>&1   # 임베딩 → 헤드 → 평가·비교
+python explain_resnet_features.py --selftest                                          # 일부 crop으로 검증
+python explain_resnet_features.py --layers all --top-k 9 --select both                # 모든 채널의 top-9 투영 패널
+```
+
+---
+
+## 그 밖의 파일
+
+| 파일 | 내용 |
+|---|---|
+| `fish_detector.py` | 검출기 모델 정의(train_detector, predict, export에서 사용) |
+| `fish_crop.py` | crop 규칙(박스 + 여백). 학습·추론·앱이 모두 같은 규칙을 씀 |
+| `crop_inat.py` | iNat 수족관 사진에서 물고기를 잘라 학습용 crop 생성 |
+| `backbones.py` | 비교 실험용 백본 목록(DINOv2, ConvNeXt V2, Swin V2, torchvision ResNet-50 등) |
+| `resnet_deconv.py` | ResNet-50의 연산별 forward와 그 역연산(transposed convolution, BatchNorm, unpooling, ReLU 규칙). `explain_resnet_features.py`가 사용 |
+| `analyze_dinov2.py`, `linear_probe.py`, `compare_backbones.py` | 백본 비교 실험 |
+| `train_classifier.py` | 이전 방식(사진 전체) 분류기 학습 |
+| `segment_fish.py`, `segment_samples.py` | SAM으로 물고기 윤곽 추출(실험) |
+| `app.py` | OpenAI Vision API 테스트 서버(별도 실험) |

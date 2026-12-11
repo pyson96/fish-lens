@@ -1,6 +1,7 @@
 fastapi
 uvicorn[standard]
 python-multipart
+onnxruntime       # fish_api.py (CPU). GPU: onnxruntime-gpu
 openai
 python-dotenv
 

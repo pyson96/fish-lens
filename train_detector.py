@@ -57,7 +57,8 @@ def prepare():
         items += prepare_inat()
     items += prepare_coex({it["group"] for it in items if it["source"] == "coex"})
     index.write_text(json.dumps(items), encoding="utf-8")
-    return items
+    # iNat photos deleted from dataset/inat_aquarium after the index was built stay out of training
+    return [it for it in items if it["source"] != "inat" or (ROOT / it["image_path"]).exists()]
 
 
 def prepare_inat():

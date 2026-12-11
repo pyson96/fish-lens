@@ -1,0 +1,60 @@
+﻿species,rank,group,family,common_name,korean_name,status
+Stichodactyla haddoni,species,anemone,Stichodactylidae,Carpet anemone,카펫 말미잘,known
+Entacmaea quadricolor,species,anemone,Actiniidae,Bubble-tip anemone,버블 말미잘,known
+Heteractis magnifica,species,anemone,Stichodactylidae,Ritteri anemone,리트리 말미잘,known
+Nemateleotris decora,species,fish,Microdesmidae,Elegant firefish,퍼플고비,known
+Metridium senile,species,anemone,Metridiidae,Plumose anemone,섬유세닐말미잘,new
+Manicina areolata,species,coral,Mussidae,Brain coral,브레인코랄,new
+Zoanthus sp.,genus,coral,Zoanthidae,Button coral,버튼 코랄,known
+Sinularia notanda,species,coral,Alcyoniidae,Green finger leather coral,그린 핑거 레더 코랄,new
+Euphyllia glabrescens,species,coral,Euphylliidae,Torch Coral,토치 산호,new
+Sarcophyton sp.,genus,coral,Alcyoniidae,Leather coral,레더 코랄,known
+Gorgonia ventalina,species,coral,Gorgoniidae,Purple sea fan,부채산호,new
+Halichoeres chrysus,species,fish,Labridae,Golden Wrasse,옐로우 레스,new
+Chaetodon ephippium,species,fish,Chaetodontidae,Saddleback butterflyfish,새들백버터플라이피쉬,new
+Platax orbicularis,species,fish,Ephippidae,Orbicular batfish,오비큘레이트뱃피쉬,known
+Silurus asotus,order,fish,Siluridae,Far Eastern catfish,대왕메기,known
+Tachysurus koreanus,species,fish,Bagridae,Black bullhead,눈동자개,known
+Cyprinus rubrofuscus,species,fish,Cyprinidae,Common carp,잉어,known
+Bombina orientalis,species,frog,Bombinatoridae,Oriental fire-bellied toad,무당개구리,known
+Pelophylax nigromaculatus,species,frog,Ranidae,Black-spotted pond frog,참개구리,known
+Opsariichthys platypus,species,fish,Xenocyprididae,Pale chub,피라미,known
+Sarcocheilichthys nigripinnis morii,subspecies,fish,Gobionidae,Korean oily shinner,중고기,known
+Pungtungia herzi,species,fish,Gobionidae,Striped shiner,돌고기,new
+Coreoleuciscus splendidus,species,fish,Gobionidae,Korean shinner,쉬리,known
+Misgurnus mizolepis (알비노),species,fish,Cobitidae,Albino mud loach,알비노미꾸라지,new
+Siniperca scherzeri,species,fish,Sinipercidae,Korean mandarin fish,쏘가리,known
+Rhodeus uyekii,species,fish,Acheilognathidae,Korean rose bitterling,각시붕어,new
+Squalidus gracilis majimae,subspecies,fish,Gobionidae,Slender gudgeon,긴몰개,known
+Cyprinus carpio nudus,subspecies,fish,Cyprinidae,Leather carp,향어,known
+Pterygoplichthys multiradiatus,species,fish,Loricariidae,Sailfin pleco,세일핀 플레코,"new,not in species.csv"
+Hyphessobrycon eques,species,fish,Characidae,Jewel tetra,쥬얼테트라,new
+Paracheirodon axelrodi,species,fish,Characidae,Cardinal tetra,카디날테트라,new
+Gymnocorymbus ternetzi,species,fish,Characidae,Black tetra,블랙테트라,new
+Labidochromis caeruleus yellow lab,species,fish,Cichlidae,Electric Yellow Cichlid,바나나 시클리드,new
+Labidochromis caeruleus,species,fish,Cichlidae,Malawi cichlids,말라위 시클리드,known
+Cyphotilapia frontosa,species,fish,Cichlidae,Humphead,프론토사,known
+Lepisosteus oculatus,species,fish,Lepisosteidae,Spotted gar,스팟티드가피쉬,new
+Hippocampus erectus,species,seahorse,Syngnathidae,Lined Seahorse,라인드 해마,known
+Pomacanthus imperator,species,fish,Pomacanthidae,Emperor angelfish,엠페러엔젤피쉬,known
+Scarus quoyi,species,fish,Scaridae,Quoy's parrotfish,쿠오이패럿,known
+Neoglyphidodon nigroris,species,fish,Pomacentridae,Black and gold chromis,노랑꼬리자리돔,new
+Dasyatis matsubarai,species,ray,Dasyatidae,Pitted stingray,흑가오리,known
+Rhynchopelates oxyrhynchus,species,fish,Terapontidae,Sharpnose tigerfish,줄벤자리,"new,not in species.csv"
+Plectorhinchus vittatus,species,fish,Haemulidae,Indian Ocean oriental sweetlips,오리엔탈 스위트립스,new
+Odonus niger,species,fish,Balistidae,Redtoothed triggerfish,레드투스트리거,"new,not in species.csv"
+Gorgasia preclara,species,eel,Congridae,Garden eel,가든일,known
+Naso brevirostris,species,fish,Acanthuridae,Spotted unicornfish,스팟티드유니콘탱,new
+Amphiprion melanopus,species,fish,Pomacentridae,Fire clown,파이어크라운,known
+Chaetodon collare,species,fish,Chaetodontidae,Redtail butterflyfish,레드테일버터플라이,"new,not in species.csv"
+Gymnothorax moringa,species,eel,Muraenidae,Blackspot Moray,블랙스팟 모레이,known
+Gymnothorax javanicus,species,eel,Muraenidae,Giant moray,자이언트 모레이,known
+Nebrius ferrugineus,species,shark,Ginglymostomatidae,Tawny nurse shark,토니너스샤크,known
+Trachurus japonicus,species,fish,Carangidae,Japanese jack mackerel,전갱이,known
+Chelonia mydas,species,turtle,Cheloniidae,Green sea turtle,푸른바다거북,known
+Taeniura meyeni,species,ray,Dasyatidae,Blotched fantail Ray,부채 가오리,known
+Caretta caretta,species,turtle,Cheloniidae,Loggerhead sea turtle,붉은바다거북,new
+Carcharhinus plumbeus,species,shark,Carcharhinidae,Sandbar shark,샌드바샤크,known
+Triaenodon obesus,species,shark,Carcharhinidae,White tip reef shark,화이트팁리프샤크,known
+Aetobatus narinari,species,ray,Aetobatidae,Spotted eagleray,얼룩매가오리,known
+Hippocampus whitei,species,seahorse,Syngnathidae,White's seahorse,화이트해마,known

@@ -18,11 +18,26 @@ Usage:
     python extract_frames.py                          # session 261020, both passes
     python extract_frames.py --pass2-only --k 40      # re-decide / re-select from the cache
     python extract_frames.py --apply-review review_decisions_261020.json
+    python extract_frames.py --session 261204 --det-thr 0.25 --static-diff 0.5 --main-min-score 0.3 --k 250 --k-per-sec 0  # YouTube
+    python extract_frames.py --session 261208 --fps 6 --k 100000 --k-per-sec 0 --dedup 0.93 --novel-labels --big-ok 0.1  # every crop that differs
 Inputs:
     dataset/coex_aquarium/videos/<session>/*.mp4
     dataset/coex_aquarium/video_labels.csv     file -> species, rank, group (rows without species are skipped);
                                                single_species=1: every fish in the video is the label, so no
-                                               other-species removal (quality flags still apply)
+                                               other-species removal (quality flags still apply);
+                                               single_species=mixed: several species filmed together and the label
+                                               is only the main one, so nothing is kept automatically (tracklets
+                                               go to review/; mine_frames.py --others sorts the fish by species)
+    output/coex_aquarium/<session>/overrides.json   optional decisions made by looking at the crops (video ids):
+        {"main_track": {video: [track, ...]},   the cluster(s) holding these tracklets are the label species
+                                                (a tank-mate outnumbered it); also releases a held video
+         "reject_track": {video: [track, ...]}, tracklets of another species inside the kept ones
+         "only_track": {video: [track, ...]},   exactly these tracklets are the label species (mixed tank: the
+                                                clusters could not separate it); every other tracklet is rejected
+         "review_track": {video: [track, ...]}, like only_track but not sure: these go to review/, the rest is rejected
+         "hold": [video, ...],                  cannot tell by eye: auto-kept crops go to review/_held/ for a human
+         "trust_label": [video, ...],           the main cluster is the label although the classifier disagrees
+         "skip": [video, ...]}                  nothing usable: select nothing
 Outputs:
     dataset/coex_aquarium/frames/<Species>/<session>_<Species>[_k]_f<frame>_t<track>.jpg   training crops (auto keep);
         crops moved by hand to another species folder are labelled by that folder (train_crop_classifier.py)
@@ -71,8 +86,17 @@ QUERIES = {
     "salamander": ["a photo of a salamander"],
     "seal": ["a photo of a seal"],
     "seahorse": ["a photo of a fish", "a photo of a seahorse", "a photo of a pipefish"],
+    "insect": ["a photo of an insect", "a photo of a water bug", "a photo of a beetle"],
+    "starfish": ["a photo of a starfish"],
+    "crab": ["a photo of a crab", "a photo of a hermit crab"],
+    "lobster": ["a photo of a lobster"],
+    "sea cucumber": ["a photo of a sea cucumber"],
+    "cuttlefish": ["a photo of a cuttlefish", "a photo of a squid"],
+    "flatfish": ["a photo of a fish", "a photo of a flatfish"],
+    "mudskipper": ["a photo of a fish", "a photo of a mudskipper"],
+    "seaweed": ["a photo of a fish"],  # scene mode, like coral
 }
-SCENE_GROUPS = {"coral"}
+SCENE_GROUPS = {"coral", "seaweed"}
 
 # pass 1
 DET_THRESHOLD = 0.3
@@ -90,6 +114,9 @@ HUGE_AREA = 0.6
 BLUR_REL = 0.4             # crop sharpness < BLUR_REL * video median -> blurry
 CROP_PAD = 0.2             # saved crop = box + 20% margin per side (room for box-jitter augmentation)
 SCENE_FISH_AREA = 0.15     # scene mode: drop frames where one fish box covers more than this
+BIG_HUGE_SCORE = 0.5       # --big-ok: a frame-filling box needs at least this detector score to count
+NOVEL_MAIN_P = 0.1         # --novel-labels: a classifier answer with at least this mean probability over the main cluster
+MINED = "mined"            # manifest verdict of mine_frames.py crops (track ids >= 90000): kept across re-runs
 
 
 def slug(s: str) -> str:
@@ -133,16 +160,21 @@ def pad_box(box, w, h, pad=CROP_PAD):
     return [int(max(0, x0 - dx)), int(max(0, y0 - dy)), int(min(w, x1 + dx)), int(min(h, y1 + dy))]
 
 
-def farthest_point(emb: np.ndarray, k: int) -> list[int]:
-    """Greedy k-center on cosine distance, starting from the medoid."""
+def farthest_point(emb: np.ndarray, k: int, max_sim: float = 1.0) -> list[int]:
+    """Greedy k-center on cosine distance, starting from the medoid. max_sim < 1 also stops as soon as every
+    remaining crop has cosine >= max_sim to a selected one (near-duplicates), so fewer than k may come back."""
     n = len(emb)
-    if n <= k:
+    if n <= k and max_sim >= 1:
         return list(range(n))
+    if n == 0:
+        return []
     sims = emb @ emb.T
     sel = [int(sims.sum(1).argmax())]
     d = 1 - sims[sel[0]]
-    for _ in range(k - 1):
+    for _ in range(min(k, n) - 1):
         i = int(d.argmax())
+        if max_sim < 1 and d[i] <= 1 - max_sim:
+            break
         sel.append(i)
         d = np.minimum(d, 1 - sims[i])
     return sel
@@ -361,7 +393,9 @@ def load_cache(cache: Path, stem: str, embed_key: str):
     return df, emb, z["probs"].astype(np.float32), meta
 
 
-def crop_flags(df: pd.DataFrame, scene: bool) -> pd.Series:
+def crop_flags(df: pd.DataFrame, scene: bool, frame_area: float = 0.0, big_ok: float = 0.0) -> pd.Series:
+    """big_ok > 0 (animals filmed close-up: turtles, rays, octopus): a box covering at least that share of the frame
+    is not 'truncated' for touching the border, and not 'huge' when the detector is confident about it."""
     med = df["sharp"].median() if len(df) else 0
     flags = pd.Series([""] * len(df), index=df.index, dtype=object)
 
@@ -372,9 +406,12 @@ def crop_flags(df: pd.DataFrame, scene: bool) -> pd.Series:
     if scene:
         add(df["fish_area"] > SCENE_FISH_AREA, "fish_dominant")
     else:
-        add(df["edge"], "truncated")
+        big = np.zeros(len(df), bool)
+        if big_ok and frame_area:
+            big = ((df["x1"] - df["x0"]) * (df["y1"] - df["y0"]) / frame_area >= big_ok).to_numpy()
+        add(df["edge"] & ~big, "truncated")
         add(df["small"], "small")
-        add(df["huge"], "huge")
+        add(df["huge"] & ~(big & (df["score"] >= BIG_HUGE_SCORE).to_numpy()), "huge")
         add(df["overlap"] > OVERLAP_IOA, "overlap")
     return flags
 
@@ -416,7 +453,9 @@ def decide(videos: list[dict], cls_species: list[str], a):
                           t1=float(df.loc[m, "frame"].max() / v["meta"]["fps"])))
         # The main species is the cluster with the most *usable evidence* (clean crops x detector confidence):
         # by raw detection count, glass reflections and blurry ghosts can outnumber the filmed fish.
-        w = np.array([t["n_clean"] * t["score"] for t in T])
+        # --main-min-score m: a tracklet counts (score - m), so low-score junk (rocks, murky blobs in internet
+        # footage) neither forms nor tips the main cluster; it still gets a verdict against the chosen prototype
+        w = np.array([t["n_clean"] * max(0.0, t["score"] - a.main_min_score) for t in T])
         lab = np.full(len(T), -1)
         good = np.flatnonzero(w > 0)
         if len(good) > 1:
@@ -445,10 +484,28 @@ def decide(videos: list[dict], cls_species: list[str], a):
                 pl = np.average([T[i]["probs"][li] for i in np.flatnonzero(lab == c)], weights=w[lab == c])
                 score[c] = mass[c] * (pl + 0.1)
         main = max(score, key=score.get)
+        seeds = {int(c) for t, c in zip(T, lab) if t["track"] in a.ov["main_track"].get(v["video_id"], ()) and c >= 0}
+        if seeds:  # chosen by eye: the cluster(s) holding these tracklets are the label species
+            main = min(seeds)
+            lab[np.isin(lab, list(seeds))] = main
+            mass = {c: w[lab == c].sum() for c in set(lab[good])}
+        chosen = a.ov["only_track"].get(v["video_id"], set()) | a.ov["review_track"].get(v["video_id"], set())
+        pick = np.array([t["track"] in chosen for t in T])
+        mates = set()
+        if pick.any():  # chosen by eye: exactly these tracklets are the label species, their cluster-mates are not
+            mates = set(lab[pick & (lab >= 0)].tolist())
+            main = int(lab.max()) + 1
+            lab[pick] = main
+            w[pick] = np.maximum(w[pick], 1e-3)
+            mass = {c: w[lab == c].sum() for c in set(lab[lab >= 0])}
         proto = norm((E[lab == main] * w[lab == main, None]).sum(0))
         v["main_proto"], v["main_share"] = proto, mass[main] / w.sum()
+        # how the classifier sees the main cluster: for a label it was never trained on (--novel-labels)
+        v["main_probs"] = np.average(np.stack([t["probs"] for t in T])[lab == main], axis=0, weights=w[lab == main])
         # in-video intruders (often species never filmed on their own) for the crop-level guard
-        v["local_protos"] = [norm((E[lab == c] * w[lab == c, None]).sum(0)) for c in mass if c != main]
+        v["local_protos"] = [norm((E[lab == c] * w[lab == c, None]).sum(0)) for c in mass if c != main and c not in mates]
+        # what is left of the clusters the hand-picked tracklets were taken out of: close to them by construction
+        v["mate_protos"] = [norm((E[lab == c] * w[lab == c, None]).sum(0)) for c in mass if c != main and c in mates]
         protos.setdefault(v["species"], []).append((proto, mass[main]))
         for t, c in zip(T, lab):
             t.update(species=v["species"], in_main=bool(c == main), cluster=int(c))
@@ -458,7 +515,9 @@ def decide(videos: list[dict], cls_species: list[str], a):
     sp_names = list(sp_proto)
     P = np.stack([sp_proto[s] for s in sp_names]) if sp_names else np.zeros((0, 1))
     vid_proto = {v["video_id"]: v.get("main_proto") for v in videos}
+    main_probs = {v["video_id"]: v.get("main_probs") for v in videos}
     single = {v["video_id"] for v in videos if v["single"]}
+    mixed = {v["video_id"] for v in videos if v.get("mixed")}
     cls_idx = {s: i for i, s in enumerate(cls_species)}
 
     for t in tracks:
@@ -476,6 +535,11 @@ def decide(videos: list[dict], cls_species: list[str], a):
         closer_other = t["sim_other"] - t["sim_own"] > a.other_margin
         cls_conflict = (t["cls_top"] != t["species"] and t["cls_top_p"] > a.cls_conf
                         and (t["species"] not in cls_idx or t["p_label"] < 0.05))
+        if cls_conflict and a.novel_labels and t["species"] not in cls_idx and main_probs.get(t["video"]) is not None \
+                and main_probs[t["video"]][top] >= NOVEL_MAIN_P:
+            # the classifier cannot name this label, so it gives the whole main cluster some species it knows:
+            # that answer is not evidence of an intruder (a tracklet it calls something else still is)
+            cls_conflict = False
         if closer_other:
             reasons.append(f"closer_to:{s_name}")
         if cls_conflict:
@@ -497,6 +561,21 @@ def decide(videos: list[dict], cls_species: list[str], a):
             verdict = "reject"
         else:
             verdict = "review"
+        if t["track"] in a.ov["reject_track"].get(t["video"], ()):
+            verdict = "reject"
+            reasons.insert(0, "rejected_by_eye")
+        only, maybe = a.ov["only_track"].get(t["video"]), a.ov["review_track"].get(t["video"])
+        if only is not None or maybe is not None:
+            if t["track"] in (only or ()) and t["n_clean"]:
+                verdict, reasons = "keep", ["chosen_by_eye"]
+            elif t["track"] in (maybe or ()) and t["n_clean"]:
+                verdict, reasons = "review", ["candidate_by_eye"]
+            else:
+                verdict = "reject"
+                reasons.insert(0, "not_chosen")
+        if verdict == "keep" and t["video"] in mixed:
+            verdict = "review"
+            reasons.insert(0, "mixed_tank")
         t["verdict"], t["reason"] = verdict, ";".join(reasons)
 
     # crop-level guard: even inside a kept tracklet, a crop must itself look like the video's main species
@@ -507,11 +586,14 @@ def decide(videos: list[dict], cls_species: list[str], a):
         others = [P[i] for i, s in enumerate(sp_names) if not same_taxon(s, v["species"])]
         other = (v["emb"] @ np.stack(others).T).max(1) if others else np.full(len(own), -1.0)
         local = (v["emb"] @ np.stack(v["local_protos"]).T).max(1) if v["local_protos"] else np.full(len(own), -1.0)
-        v["df"]["sim_own"], v["df"]["sim_other"], v["df"]["sim_local"] = own.round(3), other.round(3), local.round(3)
+        mate = (v["emb"] @ np.stack(v["mate_protos"]).T).max(1) if v["mate_protos"] else np.full(len(own), -1.0)
+        v["df"]["sim_own"], v["df"]["sim_other"] = own.round(3), other.round(3)
+        v["df"]["sim_local"] = np.maximum(local, mate).round(3)
         # other videos' species get a small margin (videos shot in the same tank share background, so their
-        # prototypes are close anyway); in-video intruder clusters get a larger one
-        v["df"]["crop_ok"] = True if v["single"] else \
-            (own >= a.crop_sim) & (own - other >= a.crop_margin) & (own - local >= a.local_margin)
+        # prototypes are close anyway), and so do the former cluster-mates of hand-picked tracklets; the video's
+        # other intruder clusters get a larger one
+        v["df"]["crop_ok"] = True if v["single"] else (own >= a.crop_sim) & (own - other >= a.crop_margin) \
+            & (own - local >= a.local_margin) & (own - mate >= a.crop_margin)
     return tracks
 
 
@@ -526,13 +608,15 @@ def write_outputs(videos, tracks, out: Path, a):
     # the previous manifest's destinations (crops moved to another species folder by hand)
     vids = {v["video_id"] for v in videos}
     stale = vids | {v["prefix"] for v in videos}
-    prev = set()
+    prev, mined = set(), set()
     if (out / "manifest.csv").exists():
-        m = pd.read_csv(out / "manifest.csv", usecols=["video_id", "dest"], keep_default_na=False, low_memory=False)
-        prev = {ROOT / d for d in m.loc[m["video_id"].isin(vids) & (m["dest"] != ""), "dest"]}
+        m = pd.read_csv(out / "manifest.csv", keep_default_na=False, low_memory=False)
+        is_mined = m["verdict"] == MINED
+        prev = {ROOT / d for d in m.loc[m["video_id"].isin(vids) & (m["dest"] != "") & ~is_mined, "dest"]}
+        mined = {(ROOT / d).resolve() for d in m.loc[is_mined & (m["dest"] != ""), "dest"]}
     for d in (frames_dir, review_dir):
         for f in d.rglob("*.jpg") if d.exists() else []:
-            if f.name.rsplit("_f", 1)[0] in stale or f in prev:
+            if (f.name.rsplit("_f", 1)[0] in stale or f in prev) and f.resolve() not in mined:
                 f.unlink()
 
     tmap = {(t["video"], t["track"]): t for t in tracks}
@@ -543,7 +627,8 @@ def write_outputs(videos, tracks, out: Path, a):
         warning = video_warning(v, vt)
         # the label is a classifier species and the classifier rejects the chosen main cluster: the file may
         # be mislabelled or the main species misidentified -> hold every auto-kept crop for a human
-        held = "classifier disagrees" in warning
+        held = v["video_id"] in a.ov["hold"] or "classifier disagrees" in warning and not any(
+            v["video_id"] in a.ov[k] for k in ("trust_label", "main_track", "only_track", "review_track"))
         if held:
             for t in vt:
                 if t["verdict"] == "keep":
@@ -556,7 +641,9 @@ def write_outputs(videos, tracks, out: Path, a):
         auto_keep = [tmap[(v["video_id"], int(t))]["reason"].endswith("video_label_check")
                      if (v["video_id"], int(t)) in tmap else False for t in df["track"]] if held else False
         pool = np.flatnonzero(clean & crop_ok & ((df["verdict"] == "keep").to_numpy() | np.asarray(auto_keep)))
-        sel = pool[farthest_point(emb[pool], k)] if len(pool) else np.array([], int)
+        if v["video_id"] in a.ov["skip"]:  # looked at: the label species is not usable in this video
+            pool = pool[:0]
+        sel = pool[farthest_point(v.get("dedup_emb", emb)[pool], k, a.dedup)] if len(pool) else np.array([], int)
         df["selected"] = False
         df.loc[df.index[sel], "selected"] = True
         df["dest"] = ""
@@ -626,12 +713,13 @@ def write_outputs(videos, tracks, out: Path, a):
     if len(tdf):
         tdf["human"] = ""
     vdf = pd.DataFrame(video_rows)
-    # --only: the session's other videos keep their rows (and their hand edits)
+    # --only: the session's other videos keep their rows (and their hand edits); mine_frames.py rows always stay
     def keep(new, name, col):
         if not (out / name).exists():
             return new
         old = pd.read_csv(out / name, keep_default_na=False, low_memory=False)
-        return pd.concat([old[~old[col].isin(vids)], new], ignore_index=True)
+        stay = ~old[col].isin(vids) | (old["verdict"] == MINED if "verdict" in old else False)
+        return pd.concat([old[stay], new], ignore_index=True)
 
     man, tdf, vdf = keep(man, "manifest.csv", "video_id"), keep(tdf, "tracks.csv", "video"), keep(vdf, "videos.csv", "video_id")
     man.to_csv(out / "manifest.csv", index=False, encoding="utf-8")
@@ -774,6 +862,7 @@ def apply_review(path: Path):
 # ----------------------------------------------------------------------------------------------- main
 
 def main():
+    global DET_THRESHOLD, STATIC_DIFF
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--session", default="261020")
     ap.add_argument("--fps", type=float, default=4.0, help="sampling rate for detection")
@@ -785,6 +874,9 @@ def main():
     ap.add_argument("--k", type=int, default=60, help="max crops per video")
     ap.add_argument("--k-min", type=int, default=20)
     ap.add_argument("--k-per-sec", type=float, default=1.5, help="K = clip(duration * this, k-min, k); 0 -> always k")
+    ap.add_argument("--dedup", type=float, default=1.0,
+                    help="selection also stops once every remaining crop has DINOv2 cosine >= this to a selected one; "
+                         "with a large --k and --k-per-sec 0 this keeps every crop that differs from the others")
     ap.add_argument("--max-side", type=int, default=1024, help="downscale saved crops above this")
     ap.add_argument("--cluster-dist", type=float, default=0.5, help="cosine distance for tracklet clustering")
     ap.add_argument("--keep-sim", type=float, default=0.5)
@@ -796,10 +888,25 @@ def main():
     ap.add_argument("--reject-sim", type=float, default=0.2)
     ap.add_argument("--other-margin", type=float, default=0.05)
     ap.add_argument("--cls-conf", type=float, default=0.8)
+    ap.add_argument("--big-ok", type=float, default=0.0,
+                    help="a box covering at least this share of the frame is kept although it touches the border or "
+                         "fills the frame (0.1 for close-up footage of large animals; 0 = off)")
+    ap.add_argument("--overrides", type=Path,
+                    help="decisions made by eye (default: output/coex_aquarium/<session>/overrides.json when it exists)")
+    ap.add_argument("--novel-labels", action="store_true",
+                    help="label species the classifier was not trained on: its usual (wrong) answer for the video's main "
+                         "cluster is not a conflict; use when most of a session's species are new")
+    ap.add_argument("--main-min-score", type=float, default=0.0,
+                    help="main-cluster weight uses (detector score - this): 0.3 keeps low-score junk out of the choice")
     ap.add_argument("--apply-review", type=Path)
+    ap.add_argument("--det-thr", type=float, default=DET_THRESHOLD, help="OWLv2 score threshold (pass 1: --redo to re-detect)")
+    ap.add_argument("--static-diff", type=float, default=STATIC_DIFF,
+                    help="skip a sampled frame whose 64x64 gray mean abs diff to the last processed one is below this "
+                         "(pass 1; tripod footage such as YouTube clips needs ~0.5)")
     a = ap.parse_args()
     if a.apply_review:
         return apply_review(a.apply_review)
+    DET_THRESHOLD, STATIC_DIFF = a.det_thr, a.static_diff
 
     vdir = DATA / "videos" / a.session
     out = ROOT / "output" / "coex_aquarium" / a.session
@@ -856,13 +963,29 @@ def main():
         emb = emb - mean
         emb /= np.linalg.norm(emb, axis=1, keepdims=True) + 1e-8
         scene = r.group in SCENE_GROUPS
-        df["flags"] = crop_flags(df, scene)
+        df["flags"] = crop_flags(df, scene, meta["width"] * meta["height"], a.big_ok)
         df["track"] = np.arange(len(df)) if scene else track(
             df["frame"].to_numpy(), df[["x0", "y0", "x1", "y1"]].to_numpy(), emb, meta["step"])
         vid = f"{a.session}_{slug(stem)}"
         videos.append(dict(video_id=vid, prefix=prefixes[vid], path=vdir / r.file, species=r.species,
                            scene=scene, single=getattr(r, "single_species", "") == "1",
-                           df=df, emb=emb, probs=probs, meta=meta))
+                           mixed=getattr(r, "single_species", "") == "mixed",
+                           df=df, emb=emb, probs=probs, meta=meta,
+                           # near-duplicate removal (--dedup) compares raw DINOv2 embeddings, like mine_frames.py
+                           dedup_emb=np.load(cache / f"{stem}.npz")["emb"].astype(np.float32)))
+    ov_path = a.overrides or out / "overrides.json"
+    ov = json.loads(ov_path.read_text(encoding="utf-8")) if ov_path.exists() else {}
+    a.ov = dict(main_track={k: set(x) for k, x in ov.get("main_track", {}).items()},
+                reject_track={k: set(x) for k, x in ov.get("reject_track", {}).items()},
+                only_track={k: set(x) for k, x in ov.get("only_track", {}).items()},
+                review_track={k: set(x) for k, x in ov.get("review_track", {}).items()},
+                trust_label=set(ov.get("trust_label", [])), skip=set(ov.get("skip", [])), hold=set(ov.get("hold", [])))
+    known = {v["video_id"] for v in videos}
+    unknown = sorted({k for x in a.ov.values() for k in x} - known)
+    if unknown:
+        print(f"WARNING overrides {ov_path}: video ids not in this run: {unknown}")
+    if ov:
+        print(f"overrides {ov_path}: " + ", ".join(f"{k} {len(x)}" for k, x in a.ov.items()))
     tracks = decide(videos, cls_species, a)
     vdf, tdf = write_outputs(videos, tracks, out, a)
 

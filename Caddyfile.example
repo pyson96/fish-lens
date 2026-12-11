@@ -1,0 +1,26 @@
+# Fish Lens API 외부 https 프록시 (Caddy)
+#   Caddyfile.example: <공인IP> 를 실제 공인 IP로 바꿔 Caddyfile 로 저장 (Caddyfile 은 git 제외)
+#   외부 https://<공인IP> -> 공유기 443 -> 이 PC 443 (Caddy) -> http://127.0.0.1:8000 (uvicorn fish_api)
+# 인증서: Let's Encrypt IP 인증서 (shortlived 프로필, 약 6.7일). Caddy가 만료 전에 자동 갱신하고 재시작 없이 적용합니다.
+# 인증은 443으로 오는 tls-alpn-01 만 씁니다 (80 포트는 열려 있지 않음).
+#
+# 실행:  run_api.ps1  (uvicorn + Caddy 함께)   또는   caddy run --config Caddyfile
+{
+	auto_https disable_redirects
+	# IP로 접속하면 클라이언트가 SNI를 보내지 않고, 이 PC는 내부 IP로만 연결을 받으므로 기본 인증서를 공인 IP로 지정
+	default_sni <공인IP>
+}
+
+<공인IP> {
+	tls {
+		issuer acme {
+			profile shortlived
+			disable_http_challenge
+		}
+	}
+	encode gzip
+	request_body {
+		max_size 25MB
+	}
+	reverse_proxy 127.0.0.1:8000
+}

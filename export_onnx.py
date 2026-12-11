@@ -220,10 +220,13 @@ def onnx_pipeline(det_sess, cls_sess, img, threshold):
 
 
 def write_app_labels(labels):
-    """labels.json for the app (same schema as the previous one): English / Korean names from
-    dataset/coex_aquarium/video_labels.csv (video species), which win over the previous classifier's labels (iNat
-    species, and a fallback for blank cells). No Korean name -> the key is left out and the app shows the English name."""
+    """labels.json for the app (same schema as the previous one): English / Korean names from the master list
+    dataset/coex_aquarium/species.csv (sync_species_names.py), then video_labels.csv / species_info.csv, then the
+    previous classifier's labels (iNat species). No Korean name -> the key is left out and the app shows the English name.
+    korean_name_coex / common_name_coex / korean_name_busan / common_name_busan carry both aquariums' names (always filled)."""
     import pandas as pd
+    from sync_species_names import master_names
+    master = master_names()
     old = {l["species"]: l for l in json.loads((CLS_DIR / "labels.json").read_text(encoding="utf-8"))}
     vl = pd.concat([pd.read_csv(ROOT / "dataset" / "coex_aquarium" / f, dtype=str, keep_default_na=False)
                     for f in ("video_labels.csv", "species_info.csv")])
@@ -240,7 +243,14 @@ def write_app_labels(labels):
             o["common_name"] = vl.at[s, "common_name"] or o["common_name"]
             if vl.at[s, "korean_name"] and vl.at[s, "korean_name"] != o.get("korean_name"):
                 o["korean_name"], o["korean_name_source"] = vl.at[s, "korean_name"], "video_labels"
+        if s in master.index:
+            o["common_name"] = master.at[s, "common_name"] or o["common_name"]
+            if master.at[s, "korean_name"]:
+                o["korean_name"], o["korean_name_source"] = master.at[s, "korean_name"], "species_csv"
         o["common_name"] = o["common_name"] or s
+        for k in ("korean_name_coex", "common_name_coex", "korean_name_busan", "common_name_busan"):
+            v = master.at[s, k] if s in master.index else (vl.at[s, k] if s in vl.index and k in vl.columns else "")
+            o[k] = v or o.get(k.replace("_coex", "").replace("_busan", ""), "") or o["common_name"]
         out.append(o)
     (PIPE_OUT / "labels.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     return out
@@ -324,7 +334,9 @@ def main_pipeline():
     # 3) app files
     write_app_labels(labels)
     D, Cs = F.DET_SIZE, F.CLS_SIZE
+    cls_config = json.loads((ROOT / "output" / "classifier" / CROP_CLS / "config.json").read_text(encoding="utf-8"))
     (PIPE_OUT / "pipeline.json").write_text(json.dumps({
+        "trained_at": cls_config.get("trained_at"),  # when the classifier was trained (shown by fish_api.py)
         "steps": [
             "decode the photo, apply EXIF orientation, convert to RGB (W x H)",
             f"DETECTOR INPUT: s = {D} / max(W, H); resize to (round(W*s), round(H*s)) bicubic; paste on a {D}x{D} "

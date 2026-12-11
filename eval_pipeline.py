@@ -29,7 +29,7 @@ from tqdm import tqdm
 import fish_crop as F
 from backbones import load_backbone
 from predict import DETECTOR_DIR, Detector
-from train_crop_classifier import NORM
+from train_crop_classifier import NORM, inat_full_embeddings
 from train_detector import prepare, split
 
 ROOT = Path(__file__).resolve().parent
@@ -62,8 +62,7 @@ def main():
     inat = (samples["source"] == "inat").to_numpy()
     crop_head = fit(views[~is_val, 0].astype(np.float32), y[~is_val])
 
-    full = np.load(ROOT / "output" / "inat_aquarium" / "linear_probe" / "embeddings_all.npy").astype(np.float32)
-    full /= np.linalg.norm(full, axis=1, keepdims=True)
+    full = inat_full_embeddings(samples.loc[inat, "image_path"])
     full_all = np.zeros((len(samples), full.shape[1]), np.float32)
     full_all[inat] = full
     tr_full = inat & ~is_val

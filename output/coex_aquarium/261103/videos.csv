@@ -17,7 +17,7 @@ video_id,file,species,group,mode,duration,sampled,static_skipped,detections,clea
 261103_Hippocampus_barbouri,Hippocampus barbouri.mp4,Hippocampus barbouri,seahorse,object,27.7,104,0,125,62,11,4,1,6,1.0,41,False,
 261103_Hippocampus_erectus,Hippocampus erectus.mp4,Hippocampus erectus,seahorse,object,28.9,124,0,114,90,15,5,0,10,0.93,43,False,
 261103_Hippocampus_whitei,Hippocampus whitei.mp4,Hippocampus whitei,seahorse,object,30.1,113,1,44,6,12,3,0,9,0.5,3,False,
-261103_Hippolytidae,Hippolytidae.mp4,Hippolytidae,shrimp,object,24.6,106,0,148,101,4,4,0,0,1.0,37,False,
+261103_Hippolytidae,Hippolytidae.mp4,Lysmata amboinensis,shrimp,object,24.6,106,0,148,101,4,4,0,0,1.0,37,False,
 261103_Labroides_dimidiatus,Labroides dimidiatus.mp4,Labroides dimidiatus,fish,object,39.5,170,0,800,291,161,0,26,135,0.68,59,True,classifier disagrees with main cluster (p_label 0.04)
 261103_Labroides_dimidiatus2,Labroides dimidiatus2.mp4,Labroides dimidiatus,fish,object,30.6,131,0,413,205,128,2,1,125,0.55,46,False,
 261103_Mugil_cephalus,Mugil cephalus.mp4,Mugil cephalus,fish,object,21.5,81,0,311,226,60,6,1,53,0.67,32,False,

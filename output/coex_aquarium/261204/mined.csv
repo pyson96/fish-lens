@@ -1,0 +1,540 @@
+file,species,sampled,boxes,ok_size,confirmed,sharp,not_in_extract,mined,others,extract_frames,other_species,p_med,note
+Coreoleuciscus_splendidus.mp4,Coreoleuciscus splendidus,185.0,218.0,206.0,0.0,0.0,0.0,0.0,0.0,20.0,,,
+Coreoleuciscus_splendidus (2).mp4,Coreoleuciscus splendidus,541.0,843.0,663.0,0.0,0.0,0.0,0.0,0.0,15.0,,,
+Heteractis_magnifica.mp4,Heteractis magnifica,318.0,109.0,99.0,0.0,0.0,0.0,0.0,0.0,202.0,,,
+Heteractis_magnifica (2).mp4,Heteractis magnifica,491.0,528.0,426.0,4.0,4.0,2.0,1.0,0.0,189.0,,0.742,
+Heteractis_magnifica (3).mp4,Heteractis magnifica,168.0,143.0,130.0,0.0,0.0,0.0,0.0,0.0,105.0,,,
+Entacmaea_quadricolor.mp4,Entacmaea quadricolor,557.0,22.0,20.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Entacmaea_quadricolor (2).mp4,Entacmaea quadricolor,595.0,285.0,227.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Entacmaea_quadricolor (3).mp4,Entacmaea quadricolor,149.0,241.0,176.0,0.0,0.0,0.0,0.0,0.0,66.0,,,
+Entacmaea_quadricolor (4).mp4,Entacmaea quadricolor,118.0,95.0,53.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Entacmaea_quadricolor (5).mp4,Entacmaea quadricolor,414.0,443.0,278.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Entacmaea_quadricolor (6).mp4,Entacmaea quadricolor,145.0,36.0,26.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Entacmaea_quadricolor (7).mp4,Entacmaea quadricolor,307.0,69.0,69.0,0.0,0.0,0.0,0.0,0.0,29.0,,,
+Entacmaea_quadricolor (8).mp4,Entacmaea quadricolor,64.0,26.0,20.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Entacmaea_quadricolor (9).mp4,Entacmaea quadricolor,47.0,458.0,109.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Entacmaea_quadricolor (10).mp4,Entacmaea quadricolor,212.0,171.0,79.0,0.0,0.0,0.0,0.0,0.0,74.0,,,
+Heteractis_magnifica (4).mp4,Heteractis magnifica,313.0,31.0,26.0,0.0,0.0,0.0,0.0,0.0,5.0,,,
+Heteractis_magnifica (5).mp4,Heteractis magnifica,564.0,152.0,87.0,0.0,0.0,0.0,0.0,0.0,12.0,,,
+Heteractis_magnifica (6).mp4,Heteractis magnifica,541.0,120.0,106.0,0.0,0.0,0.0,0.0,0.0,8.0,,,
+Heteractis_magnifica (7).mp4,Heteractis magnifica,484.0,139.0,107.0,0.0,0.0,0.0,0.0,0.0,24.0,,,
+Heteractis_magnifica (8).mp4,Heteractis magnifica,95.0,153.0,139.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Heteractis_magnifica (9).mp4,Heteractis magnifica,89.0,19.0,15.0,0.0,0.0,0.0,0.0,0.0,4.0,,,
+Heteractis_magnifica (10).mp4,Heteractis magnifica,369.0,516.0,432.0,0.0,0.0,0.0,0.0,0.0,201.0,,,
+Stichodactyla_haddoni.mp4,Stichodactyla haddoni,207.0,152.0,117.0,2.0,2.0,2.0,2.0,0.0,104.0,,0.637,
+Stichodactyla_haddoni (2).mp4,Stichodactyla haddoni,139.0,334.0,229.0,1.0,1.0,1.0,1.0,0.0,39.0,,0.616,
+Stichodactyla_haddoni (3).mp4,Stichodactyla haddoni,550.0,744.0,585.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Stichodactyla_haddoni (4).mp4,Stichodactyla haddoni,103.0,122.0,107.0,0.0,0.0,0.0,0.0,0.0,39.0,,,
+Stichodactyla_haddoni (5).mp4,Stichodactyla haddoni,157.0,128.0,111.0,0.0,0.0,0.0,0.0,0.0,4.0,,,
+Stichodactyla_haddoni (6).mp4,Stichodactyla haddoni,313.0,184.0,164.0,4.0,4.0,3.0,3.0,0.0,58.0,,0.715,
+Stichodactyla_haddoni (8).mp4,Stichodactyla haddoni,573.0,496.0,209.0,1.0,1.0,1.0,1.0,0.0,0.0,,0.653,
+Metridium_senile.mp4,Metridium senile,,,,,,,,,,,,not a classifier species: skipped
+Metridium_senile (2).mp4,Metridium senile,,,,,,,,,,,,not a classifier species: skipped
+Metridium_senile (3).mp4,Metridium senile,,,,,,,,,,,,not a classifier species: skipped
+Metridium_senile (4).mp4,Metridium senile,,,,,,,,,,,,not a classifier species: skipped
+Metridium_senile (5).mp4,Metridium senile,,,,,,,,,,,,not a classifier species: skipped
+Metridium_senile (6).mp4,Metridium senile,,,,,,,,,,,,not a classifier species: skipped
+Metridium_senile (7).mp4,Metridium senile,,,,,,,,,,,,not a classifier species: skipped
+Metridium_senile (8).mp4,Metridium senile,,,,,,,,,,,,not a classifier species: skipped
+Metridium_senile (9).mp4,Metridium senile,,,,,,,,,,,,not a classifier species: skipped
+Metridium_senile (10).mp4,Metridium senile,,,,,,,,,,,,not a classifier species: skipped
+Nemateleotris_decora.mp4,Nemateleotris decora,560.0,994.0,830.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Nemateleotris_decora (2).mp4,Nemateleotris decora,168.0,269.0,225.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Nemateleotris_decora (3).mp4,Nemateleotris decora,256.0,566.0,358.0,0.0,0.0,0.0,0.0,0.0,3.0,,,
+Nemateleotris_decora (4).mp4,Nemateleotris decora,151.0,450.0,416.0,0.0,0.0,0.0,0.0,0.0,81.0,,,
+Nemateleotris_decora (5).mp4,Nemateleotris decora,332.0,830.0,699.0,14.0,12.0,9.0,9.0,0.0,213.0,,0.631,
+Nemateleotris_decora (6).mp4,Nemateleotris decora,499.0,556.0,457.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Nemateleotris_decora (7).mp4,Nemateleotris decora,535.0,301.0,194.0,0.0,0.0,0.0,0.0,0.0,17.0,,,
+Nemateleotris_decora (8).mp4,Nemateleotris decora,545.0,614.0,587.0,0.0,0.0,0.0,0.0,0.0,242.0,,,
+Nemateleotris_decora (9).mp4,Nemateleotris decora,181.0,188.0,166.0,0.0,0.0,0.0,0.0,0.0,43.0,,,
+Nemateleotris_decora (10).mp4,Nemateleotris decora,181.0,189.0,164.0,2.0,1.0,1.0,1.0,0.0,104.0,,0.653,
+Sinularia_notanda.mp4,Sinularia notanda,,,,,,,,,,,,scene mode (coral): skipped
+Euphyllia_glabrescens.mp4,Euphyllia glabrescens,,,,,,,,,,,,scene mode (coral): skipped
+Euphyllia_glabrescens (2).mp4,Euphyllia glabrescens,,,,,,,,,,,,scene mode (coral): skipped
+Euphyllia_glabrescens (3).mp4,Euphyllia glabrescens,,,,,,,,,,,,scene mode (coral): skipped
+Euphyllia_glabrescens (4).mp4,Euphyllia glabrescens,,,,,,,,,,,,scene mode (coral): skipped
+Euphyllia_glabrescens (5).mp4,Euphyllia glabrescens,,,,,,,,,,,,scene mode (coral): skipped
+Euphyllia_glabrescens (6).mp4,Euphyllia glabrescens,,,,,,,,,,,,scene mode (coral): skipped
+Euphyllia_glabrescens (7).mp4,Euphyllia glabrescens,,,,,,,,,,,,scene mode (coral): skipped
+Euphyllia_glabrescens (8).mp4,Euphyllia glabrescens,,,,,,,,,,,,scene mode (coral): skipped
+Euphyllia_glabrescens (9).mp4,Euphyllia glabrescens,,,,,,,,,,,,scene mode (coral): skipped
+Euphyllia_glabrescens (10).mp4,Euphyllia glabrescens,,,,,,,,,,,,scene mode (coral): skipped
+Sarcophyton_sp.mp4,Sarcophyton sp.,,,,,,,,,,,,scene mode (coral): skipped
+Sarcophyton_sp (2).mp4,Sarcophyton sp.,,,,,,,,,,,,scene mode (coral): skipped
+Sarcophyton_sp (3).mp4,Sarcophyton sp.,,,,,,,,,,,,scene mode (coral): skipped
+Sarcophyton_sp (4).mp4,Sarcophyton sp.,,,,,,,,,,,,scene mode (coral): skipped
+Sarcophyton_sp (5).mp4,Sarcophyton sp.,,,,,,,,,,,,scene mode (coral): skipped
+Sarcophyton_sp (6).mp4,Sarcophyton sp.,,,,,,,,,,,,scene mode (coral): skipped
+Sarcophyton_sp (7).mp4,Sarcophyton sp.,,,,,,,,,,,,scene mode (coral): skipped
+Sarcophyton_sp (8).mp4,Sarcophyton sp.,,,,,,,,,,,,scene mode (coral): skipped
+Sarcophyton_sp (9).mp4,Sarcophyton sp.,,,,,,,,,,,,scene mode (coral): skipped
+Sarcophyton_sp (10).mp4,Sarcophyton sp.,,,,,,,,,,,,scene mode (coral): skipped
+Zoanthus_sp.mp4,Zoanthus sp.,,,,,,,,,,,,scene mode (coral): skipped
+Zoanthus_sp (3).mp4,Zoanthus sp.,,,,,,,,,,,,scene mode (coral): skipped
+Zoanthus_sp (5).mp4,Zoanthus sp.,,,,,,,,,,,,scene mode (coral): skipped
+Zoanthus_sp (6).mp4,Zoanthus sp.,,,,,,,,,,,,scene mode (coral): skipped
+Zoanthus_sp (7).mp4,Zoanthus sp.,,,,,,,,,,,,scene mode (coral): skipped
+Zoanthus_sp (8).mp4,Zoanthus sp.,,,,,,,,,,,,scene mode (coral): skipped
+Zoanthus_sp (9).mp4,Zoanthus sp.,,,,,,,,,,,,scene mode (coral): skipped
+Zoanthus_sp (10).mp4,Zoanthus sp.,,,,,,,,,,,,scene mode (coral): skipped
+Manicina_areolata (2).mp4,Manicina areolata,,,,,,,,,,,,scene mode (coral): skipped
+Manicina_areolata (3).mp4,Manicina areolata,,,,,,,,,,,,scene mode (coral): skipped
+Manicina_areolata (7).mp4,Manicina areolata,,,,,,,,,,,,scene mode (coral): skipped
+Manicina_areolata (8).mp4,Manicina areolata,,,,,,,,,,,,scene mode (coral): skipped
+Manicina_areolata (9).mp4,Manicina areolata,,,,,,,,,,,,scene mode (coral): skipped
+Chaetodon_ephippium.mp4,Chaetodon ephippium,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_ephippium (2).mp4,Chaetodon ephippium,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_ephippium (3).mp4,Chaetodon ephippium,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_ephippium (4).mp4,Chaetodon ephippium,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_ephippium (5).mp4,Chaetodon ephippium,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_ephippium (6).mp4,Chaetodon ephippium,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_ephippium (8).mp4,Chaetodon ephippium,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_ephippium (9).mp4,Chaetodon ephippium,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_ephippium (10).mp4,Chaetodon ephippium,,,,,,,,,,,,not a classifier species: skipped
+Halichoeres_chrysus.mp4,Halichoeres chrysus,,,,,,,,,,,,not a classifier species: skipped
+Halichoeres_chrysus (2).mp4,Halichoeres chrysus,,,,,,,,,,,,not a classifier species: skipped
+Halichoeres_chrysus (3).mp4,Halichoeres chrysus,,,,,,,,,,,,not a classifier species: skipped
+Halichoeres_chrysus (4).mp4,Halichoeres chrysus,,,,,,,,,,,,not a classifier species: skipped
+Halichoeres_chrysus (5).mp4,Halichoeres chrysus,,,,,,,,,,,,not a classifier species: skipped
+Halichoeres_chrysus (6).mp4,Halichoeres chrysus,,,,,,,,,,,,not a classifier species: skipped
+Halichoeres_chrysus (7).mp4,Halichoeres chrysus,,,,,,,,,,,,not a classifier species: skipped
+Halichoeres_chrysus (8).mp4,Halichoeres chrysus,,,,,,,,,,,,not a classifier species: skipped
+Halichoeres_chrysus (9).mp4,Halichoeres chrysus,,,,,,,,,,,,not a classifier species: skipped
+Halichoeres_chrysus (10).mp4,Halichoeres chrysus,,,,,,,,,,,,not a classifier species: skipped
+Gorgonia_ventalina.mp4,Gorgonia ventalina,,,,,,,,,,,,scene mode (coral): skipped
+Gorgonia_ventalina (2).mp4,Gorgonia ventalina,,,,,,,,,,,,scene mode (coral): skipped
+Gorgonia_ventalina (4).mp4,Gorgonia ventalina,,,,,,,,,,,,scene mode (coral): skipped
+Gorgonia_ventalina (5).mp4,Gorgonia ventalina,,,,,,,,,,,,scene mode (coral): skipped
+Gorgonia_ventalina (6).mp4,Gorgonia ventalina,,,,,,,,,,,,scene mode (coral): skipped
+Gorgonia_ventalina (7).mp4,Gorgonia ventalina,,,,,,,,,,,,scene mode (coral): skipped
+Gorgonia_ventalina (8).mp4,Gorgonia ventalina,,,,,,,,,,,,scene mode (coral): skipped
+Silurus_asotus.mp4,Silurus asotus,221.0,443.0,410.0,0.0,0.0,0.0,0.0,0.0,141.0,,,
+Silurus_asotus (2).mp4,Silurus asotus,211.0,328.0,179.0,0.0,0.0,0.0,0.0,0.0,66.0,,,
+Silurus_asotus (3).mp4,Silurus asotus,567.0,663.0,604.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Silurus_asotus (4).mp4,Silurus asotus,288.0,853.0,650.0,0.0,0.0,0.0,0.0,0.0,135.0,,,
+Silurus_asotus (5).mp4,Silurus asotus,569.0,965.0,584.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Silurus_asotus (6).mp4,Silurus asotus,190.0,196.0,191.0,0.0,0.0,0.0,0.0,0.0,135.0,,,
+Silurus_asotus (7).mp4,Silurus asotus,252.0,1244.0,945.0,0.0,0.0,0.0,0.0,0.0,166.0,,,
+Silurus_asotus (8).mp4,Silurus asotus,570.0,486.0,300.0,0.0,0.0,0.0,0.0,0.0,39.0,,,
+Silurus_asotus (9).mp4,Silurus asotus,189.0,310.0,275.0,0.0,0.0,0.0,0.0,0.0,171.0,,,
+Silurus_asotus (10).mp4,Silurus asotus,143.0,120.0,102.0,0.0,0.0,0.0,0.0,0.0,50.0,,,
+Platax_orbicularis.mp4,Platax orbicularis,375.0,2598.0,1763.0,582.0,543.0,534.0,245.0,0.0,225.0,,0.76,
+Platax_orbicularis (2).mp4,Platax orbicularis,541.0,1376.0,750.0,1.0,1.0,1.0,1.0,0.0,132.0,,0.641,
+Platax_orbicularis (3).mp4,Platax orbicularis,425.0,1606.0,744.0,54.0,52.0,52.0,35.0,0.0,0.0,,0.684,
+Platax_orbicularis (4).mp4,Platax orbicularis,546.0,2541.0,1334.0,241.0,178.0,171.0,156.0,0.0,173.0,,0.759,
+Platax_orbicularis (5).mp4,Platax orbicularis,173.0,1189.0,1180.0,571.0,553.0,542.0,510.0,0.0,250.0,,0.796,
+Platax_orbicularis (6).mp4,Platax orbicularis,594.0,1560.0,672.0,333.0,331.0,244.0,223.0,0.0,250.0,,0.849,
+Platax_orbicularis (7).mp4,Platax orbicularis,246.0,726.0,253.0,0.0,0.0,0.0,0.0,0.0,44.0,,,
+Platax_orbicularis (8).mp4,Platax orbicularis,124.0,1004.0,219.0,38.0,38.0,34.0,31.0,0.0,120.0,,0.682,
+Platax_orbicularis (9).mp4,Platax orbicularis,90.0,391.0,240.0,182.0,138.0,138.0,73.0,0.0,6.0,,0.856,
+Platax_orbicularis (10).mp4,Platax orbicularis,114.0,450.0,358.0,44.0,29.0,29.0,11.0,0.0,22.0,,0.672,
+Cyprinus_rubrofuscus.mp4,Cyprinus rubrofuscus,346.0,1605.0,1292.0,0.0,0.0,0.0,0.0,0.0,123.0,,,
+Cyprinus_rubrofuscus (2).mp4,Cyprinus rubrofuscus,571.0,804.0,730.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Cyprinus_rubrofuscus (3).mp4,Cyprinus rubrofuscus,540.0,3859.0,2605.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Cyprinus_rubrofuscus (4).mp4,Cyprinus rubrofuscus,591.0,1046.0,764.0,0.0,0.0,0.0,0.0,0.0,116.0,,,
+Cyprinus_rubrofuscus (5).mp4,Cyprinus rubrofuscus,523.0,4012.0,3608.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Cyprinus_rubrofuscus (6).mp4,Cyprinus rubrofuscus,588.0,4648.0,3402.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Cyprinus_rubrofuscus (7).mp4,Cyprinus rubrofuscus,494.0,3618.0,2796.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Cyprinus_rubrofuscus (8).mp4,Cyprinus rubrofuscus,400.0,2777.0,2334.0,0.0,0.0,0.0,0.0,0.0,130.0,,,
+Cyprinus_rubrofuscus (9).mp4,Cyprinus rubrofuscus,573.0,864.0,824.0,0.0,0.0,0.0,0.0,0.0,163.0,,,
+Cyprinus_rubrofuscus (10).mp4,Cyprinus rubrofuscus,559.0,3989.0,3173.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Pelophylax_nigromaculatus.mp4,Pelophylax nigromaculatus,549.0,560.0,483.0,86.0,77.0,71.0,39.0,0.0,199.0,,0.717,
+Pelophylax_nigromaculatus (2).mp4,Pelophylax nigromaculatus,541.0,458.0,412.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Pelophylax_nigromaculatus (3).mp4,Pelophylax nigromaculatus,564.0,609.0,601.0,81.0,81.0,79.0,6.0,0.0,32.0,,0.712,
+Pelophylax_nigromaculatus (4).mp4,Pelophylax nigromaculatus,535.0,525.0,525.0,143.0,140.0,116.0,30.0,0.0,250.0,,0.635,
+Pelophylax_nigromaculatus (5).mp4,Pelophylax nigromaculatus,221.0,235.0,235.0,0.0,0.0,0.0,0.0,0.0,149.0,,,
+Pelophylax_nigromaculatus (6).mp4,Pelophylax nigromaculatus,567.0,552.0,366.0,82.0,79.0,71.0,15.0,0.0,250.0,,0.632,
+Pelophylax_nigromaculatus (7).mp4,Pelophylax nigromaculatus,599.0,415.0,413.0,0.0,0.0,0.0,0.0,0.0,129.0,,,
+Pelophylax_nigromaculatus (8).mp4,Pelophylax nigromaculatus,395.0,490.0,472.0,0.0,0.0,0.0,0.0,0.0,35.0,,,
+Pelophylax_nigromaculatus (9).mp4,Pelophylax nigromaculatus,340.0,340.0,1.0,0.0,0.0,0.0,0.0,0.0,119.0,,,
+Pelophylax_nigromaculatus (10).mp4,Pelophylax nigromaculatus,459.0,479.0,452.0,262.0,248.0,216.0,35.0,0.0,225.0,,0.672,
+Opsariichthys_platypus.mp4,Opsariichthys platypus,300.0,164.0,108.0,0.0,0.0,0.0,0.0,0.0,8.0,,,
+Opsariichthys_platypus (2).mp4,Opsariichthys platypus,251.0,1829.0,1197.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Opsariichthys_platypus (3).mp4,Opsariichthys platypus,550.0,2942.0,1427.0,0.0,0.0,0.0,0.0,0.0,126.0,,,
+Opsariichthys_platypus (4).mp4,Opsariichthys platypus,210.0,801.0,594.0,0.0,0.0,0.0,0.0,0.0,191.0,,,
+Opsariichthys_platypus (5).mp4,Opsariichthys platypus,314.0,942.0,540.0,0.0,0.0,0.0,0.0,0.0,227.0,,,
+Opsariichthys_platypus (6).mp4,Opsariichthys platypus,173.0,467.0,396.0,0.0,0.0,0.0,0.0,0.0,182.0,,,
+Opsariichthys_platypus (7).mp4,Opsariichthys platypus,552.0,984.0,838.0,0.0,0.0,0.0,0.0,0.0,178.0,,,
+Opsariichthys_platypus (8).mp4,Opsariichthys platypus,306.0,1891.0,1457.0,0.0,0.0,0.0,0.0,0.0,163.0,,,
+Opsariichthys_platypus (9).mp4,Opsariichthys platypus,213.0,305.0,184.0,0.0,0.0,0.0,0.0,0.0,53.0,,,
+Opsariichthys_platypus (10).mp4,Opsariichthys platypus,316.0,966.0,750.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Sarcocheilichthys_nigripinnis_morii.mp4,Sarcocheilichthys nigripinnis morii,183.0,1778.0,1559.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Pungtungia_herzi.mp4,Pungtungia herzi,,,,,,,,,,,,not a classifier species: skipped
+Pungtungia_herzi (2).mp4,Pungtungia herzi,,,,,,,,,,,,not a classifier species: skipped
+Pungtungia_herzi (3).mp4,Pungtungia herzi,,,,,,,,,,,,not a classifier species: skipped
+Pungtungia_herzi (4).mp4,Pungtungia herzi,,,,,,,,,,,,not a classifier species: skipped
+Pungtungia_herzi (5).mp4,Pungtungia herzi,,,,,,,,,,,,not a classifier species: skipped
+Pungtungia_herzi (6).mp4,Pungtungia herzi,,,,,,,,,,,,not a classifier species: skipped
+Pungtungia_herzi (7).mp4,Pungtungia herzi,,,,,,,,,,,,not a classifier species: skipped
+Pungtungia_herzi (8).mp4,Pungtungia herzi,,,,,,,,,,,,not a classifier species: skipped
+Pungtungia_herzi (10).mp4,Pungtungia herzi,,,,,,,,,,,,not a classifier species: skipped
+Bombina_orientalis.mp4,Bombina orientalis,554.0,452.0,383.0,0.0,0.0,0.0,0.0,0.0,183.0,,,
+Bombina_orientalis (2).mp4,Bombina orientalis,552.0,948.0,635.0,0.0,0.0,0.0,0.0,0.0,185.0,,,
+Bombina_orientalis (3).mp4,Bombina orientalis,259.0,239.0,239.0,0.0,0.0,0.0,0.0,0.0,58.0,,,
+Bombina_orientalis (4).mp4,Bombina orientalis,194.0,191.0,165.0,7.0,7.0,7.0,7.0,0.0,38.0,,0.731,
+Bombina_orientalis (5).mp4,Bombina orientalis,541.0,884.0,709.0,0.0,0.0,0.0,0.0,0.0,71.0,,,
+Bombina_orientalis (6).mp4,Bombina orientalis,533.0,420.0,370.0,0.0,0.0,0.0,0.0,0.0,116.0,,,
+Bombina_orientalis (7).mp4,Bombina orientalis,565.0,180.0,180.0,0.0,0.0,0.0,0.0,0.0,65.0,,,
+Bombina_orientalis (8).mp4,Bombina orientalis,540.0,8.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Bombina_orientalis (9).mp4,Bombina orientalis,547.0,1081.0,932.0,0.0,0.0,0.0,0.0,0.0,177.0,,,
+Bombina_orientalis (10).mp4,Bombina orientalis,151.0,24.0,22.0,1.0,1.0,1.0,1.0,0.0,12.0,,0.609,
+Siniperca_scherzeri.mp4,Siniperca scherzeri,564.0,1530.0,908.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Siniperca_scherzeri (2).mp4,Siniperca scherzeri,500.0,4389.0,4048.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Siniperca_scherzeri (3).mp4,Siniperca scherzeri,136.0,215.0,186.0,0.0,0.0,0.0,0.0,0.0,52.0,,,
+Siniperca_scherzeri (4).mp4,Siniperca scherzeri,420.0,868.0,589.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Siniperca_scherzeri (5).mp4,Siniperca scherzeri,564.0,1058.0,577.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Siniperca_scherzeri (6).mp4,Siniperca scherzeri,546.0,849.0,530.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Siniperca_scherzeri (7).mp4,Siniperca scherzeri,378.0,571.0,399.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Siniperca_scherzeri (8).mp4,Siniperca scherzeri,47.0,275.0,132.0,1.0,1.0,1.0,1.0,0.0,38.0,,0.611,
+Siniperca_scherzeri (10).mp4,Siniperca scherzeri,567.0,808.0,694.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Coreoleuciscus_splendidus (3).mp4,Coreoleuciscus splendidus,544.0,782.0,701.0,0.0,0.0,0.0,0.0,0.0,121.0,,,
+Coreoleuciscus_splendidus (4).mp4,Coreoleuciscus splendidus,571.0,924.0,582.0,0.0,0.0,0.0,0.0,0.0,102.0,,,
+Coreoleuciscus_splendidus (5).mp4,Coreoleuciscus splendidus,566.0,3354.0,2900.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Coreoleuciscus_splendidus (6).mp4,Coreoleuciscus splendidus,351.0,2019.0,1442.0,1.0,1.0,1.0,1.0,0.0,0.0,,0.654,
+Coreoleuciscus_splendidus (7).mp4,Coreoleuciscus splendidus,540.0,278.0,138.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Coreoleuciscus_splendidus (8).mp4,Coreoleuciscus splendidus,540.0,925.0,339.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Coreoleuciscus_splendidus (10).mp4,Coreoleuciscus splendidus,520.0,815.0,550.0,0.0,0.0,0.0,0.0,0.0,131.0,,,
+Rhodeus_uyekii.mp4,Rhodeus uyekii,,,,,,,,,,,,not a classifier species: skipped
+Rhodeus_uyekii (2).mp4,Rhodeus uyekii,,,,,,,,,,,,not a classifier species: skipped
+Rhodeus_uyekii (3).mp4,Rhodeus uyekii,,,,,,,,,,,,not a classifier species: skipped
+Rhodeus_uyekii (4).mp4,Rhodeus uyekii,,,,,,,,,,,,not a classifier species: skipped
+Rhodeus_uyekii (5).mp4,Rhodeus uyekii,,,,,,,,,,,,not a classifier species: skipped
+Rhodeus_uyekii (6).mp4,Rhodeus uyekii,,,,,,,,,,,,not a classifier species: skipped
+Rhodeus_uyekii (7).mp4,Rhodeus uyekii,,,,,,,,,,,,not a classifier species: skipped
+Rhodeus_uyekii (8).mp4,Rhodeus uyekii,,,,,,,,,,,,not a classifier species: skipped
+Rhodeus_uyekii (9).mp4,Rhodeus uyekii,,,,,,,,,,,,not a classifier species: skipped
+Rhodeus_uyekii (10).mp4,Rhodeus uyekii,,,,,,,,,,,,not a classifier species: skipped
+Squalidus_gracilis_majimae.mp4,Squalidus gracilis majimae,564.0,1554.0,1372.0,45.0,44.0,44.0,43.0,0.0,0.0,,0.658,
+Squalidus_gracilis_majimae (2).mp4,Squalidus gracilis majimae,549.0,2190.0,1477.0,1.0,1.0,1.0,1.0,0.0,0.0,,0.66,
+Squalidus_gracilis_majimae (3).mp4,Squalidus gracilis majimae,450.0,2802.0,2229.0,117.0,110.0,107.0,91.0,0.0,250.0,,0.658,
+Squalidus_gracilis_majimae (4).mp4,Squalidus gracilis majimae,396.0,3664.0,2472.0,386.0,353.0,352.0,297.0,0.0,250.0,,0.735,
+Squalidus_gracilis_majimae (5).mp4,Squalidus gracilis majimae,555.0,2403.0,1465.0,46.0,41.0,36.0,31.0,0.0,250.0,,0.682,
+Squalidus_gracilis_majimae (6).mp4,Squalidus gracilis majimae,562.0,3687.0,2168.0,472.0,422.0,410.0,386.0,0.0,250.0,,0.746,
+Squalidus_gracilis_majimae (7).mp4,Squalidus gracilis majimae,566.0,997.0,779.0,16.0,16.0,14.0,14.0,0.0,250.0,,0.666,
+Squalidus_gracilis_majimae (8).mp4,Squalidus gracilis majimae,202.0,227.0,49.0,0.0,0.0,0.0,0.0,0.0,5.0,,,
+Squalidus_gracilis_majimae (9).mp4,Squalidus gracilis majimae,542.0,2365.0,928.0,101.0,101.0,101.0,94.0,0.0,0.0,,0.744,
+Squalidus_gracilis_majimae (10).mp4,Squalidus gracilis majimae,81.0,231.0,205.0,3.0,3.0,3.0,3.0,0.0,65.0,,0.705,
+Pterygoplichthys_multiradiatus.mp4,Pterygoplichthys multiradiatus,,,,,,,,,,,,not a classifier species: skipped
+Pterygoplichthys_multiradiatus (3).mp4,Pterygoplichthys multiradiatus,,,,,,,,,,,,not a classifier species: skipped
+Pterygoplichthys_multiradiatus (4).mp4,Pterygoplichthys multiradiatus,,,,,,,,,,,,not a classifier species: skipped
+Pterygoplichthys_multiradiatus (5).mp4,Pterygoplichthys multiradiatus,,,,,,,,,,,,not a classifier species: skipped
+Pterygoplichthys_multiradiatus (6).mp4,Pterygoplichthys multiradiatus,,,,,,,,,,,,not a classifier species: skipped
+Pterygoplichthys_multiradiatus (7).mp4,Pterygoplichthys multiradiatus,,,,,,,,,,,,not a classifier species: skipped
+Pterygoplichthys_multiradiatus (8).mp4,Pterygoplichthys multiradiatus,,,,,,,,,,,,not a classifier species: skipped
+Pterygoplichthys_multiradiatus (9).mp4,Pterygoplichthys multiradiatus,,,,,,,,,,,,not a classifier species: skipped
+Pterygoplichthys_multiradiatus (10).mp4,Pterygoplichthys multiradiatus,,,,,,,,,,,,not a classifier species: skipped
+Cyprinus_carpio_nudus.mp4,Cyprinus carpio nudus,365.0,3645.0,3428.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Cyprinus_carpio_nudus (4).mp4,Cyprinus carpio nudus,407.0,1072.0,795.0,0.0,0.0,0.0,0.0,0.0,101.0,,,
+Cyprinus_carpio_nudus (6).mp4,Cyprinus carpio nudus,541.0,4411.0,3773.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Cyprinus_carpio_nudus (7).mp4,Cyprinus carpio nudus,143.0,1030.0,811.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Cyprinus_carpio_nudus (8).mp4,Cyprinus carpio nudus,421.0,466.0,139.0,0.0,0.0,0.0,0.0,0.0,21.0,,,
+Cyprinus_carpio_nudus (9).mp4,Cyprinus carpio nudus,146.0,934.0,783.0,0.0,0.0,0.0,0.0,0.0,183.0,,,
+Cyprinus_carpio_nudus (10).mp4,Cyprinus carpio nudus,563.0,318.0,239.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Hyphessobrycon_eques.mp4,Hyphessobrycon eques,,,,,,,,,,,,not a classifier species: skipped
+Hyphessobrycon_eques (2).mp4,Hyphessobrycon eques,,,,,,,,,,,,not a classifier species: skipped
+Hyphessobrycon_eques (3).mp4,Hyphessobrycon eques,,,,,,,,,,,,not a classifier species: skipped
+Hyphessobrycon_eques (4).mp4,Hyphessobrycon eques,,,,,,,,,,,,not a classifier species: skipped
+Hyphessobrycon_eques (5).mp4,Hyphessobrycon eques,,,,,,,,,,,,not a classifier species: skipped
+Hyphessobrycon_eques (6).mp4,Hyphessobrycon eques,,,,,,,,,,,,not a classifier species: skipped
+Hyphessobrycon_eques (7).mp4,Hyphessobrycon eques,,,,,,,,,,,,not a classifier species: skipped
+Hyphessobrycon_eques (8).mp4,Hyphessobrycon eques,,,,,,,,,,,,not a classifier species: skipped
+Hyphessobrycon_eques (9).mp4,Hyphessobrycon eques,,,,,,,,,,,,not a classifier species: skipped
+Hyphessobrycon_eques (10).mp4,Hyphessobrycon eques,,,,,,,,,,,,not a classifier species: skipped
+Paracheirodon_axelrodi.mp4,Paracheirodon axelrodi,,,,,,,,,,,,not a classifier species: skipped
+Paracheirodon_axelrodi (2).mp4,Paracheirodon axelrodi,,,,,,,,,,,,not a classifier species: skipped
+Paracheirodon_axelrodi (3).mp4,Paracheirodon axelrodi,,,,,,,,,,,,not a classifier species: skipped
+Paracheirodon_axelrodi (4).mp4,Paracheirodon axelrodi,,,,,,,,,,,,not a classifier species: skipped
+Paracheirodon_axelrodi (5).mp4,Paracheirodon axelrodi,,,,,,,,,,,,not a classifier species: skipped
+Paracheirodon_axelrodi (6).mp4,Paracheirodon axelrodi,,,,,,,,,,,,not a classifier species: skipped
+Paracheirodon_axelrodi (7).mp4,Paracheirodon axelrodi,,,,,,,,,,,,not a classifier species: skipped
+Paracheirodon_axelrodi (8).mp4,Paracheirodon axelrodi,,,,,,,,,,,,not a classifier species: skipped
+Paracheirodon_axelrodi (9).mp4,Paracheirodon axelrodi,,,,,,,,,,,,not a classifier species: skipped
+Paracheirodon_axelrodi (10).mp4,Paracheirodon axelrodi,,,,,,,,,,,,not a classifier species: skipped
+Gymnocorymbus_ternetzi.mp4,Gymnocorymbus ternetzi,,,,,,,,,,,,not a classifier species: skipped
+Gymnocorymbus_ternetzi (2).mp4,Gymnocorymbus ternetzi,,,,,,,,,,,,not a classifier species: skipped
+Gymnocorymbus_ternetzi (3).mp4,Gymnocorymbus ternetzi,,,,,,,,,,,,not a classifier species: skipped
+Gymnocorymbus_ternetzi (5).mp4,Gymnocorymbus ternetzi,,,,,,,,,,,,not a classifier species: skipped
+Gymnocorymbus_ternetzi (7).mp4,Gymnocorymbus ternetzi,,,,,,,,,,,,not a classifier species: skipped
+Gymnocorymbus_ternetzi (8).mp4,Gymnocorymbus ternetzi,,,,,,,,,,,,not a classifier species: skipped
+Gymnocorymbus_ternetzi (9).mp4,Gymnocorymbus ternetzi,,,,,,,,,,,,not a classifier species: skipped
+Gymnocorymbus_ternetzi (10).mp4,Gymnocorymbus ternetzi,,,,,,,,,,,,not a classifier species: skipped
+Labidochromis_caeruleus_yellow_lab.mp4,Labidochromis caeruleus,559.0,2236.0,1434.0,490.0,458.0,415.0,372.0,0.0,250.0,,0.777,
+Labidochromis_caeruleus_yellow_lab (2).mp4,Labidochromis caeruleus,300.0,1981.0,1621.0,617.0,564.0,550.0,447.0,0.0,250.0,,0.773,
+Labidochromis_caeruleus_yellow_lab (3).mp4,Labidochromis caeruleus,240.0,2338.0,984.0,122.0,116.0,105.0,103.0,0.0,250.0,,0.69,
+Labidochromis_caeruleus_yellow_lab (4).mp4,Labidochromis caeruleus,540.0,4426.0,3189.0,18.0,17.0,15.0,14.0,0.0,250.0,,0.653,
+Labidochromis_caeruleus_yellow_lab (5).mp4,Labidochromis caeruleus,565.0,3082.0,2695.0,185.0,141.0,137.0,123.0,0.0,250.0,,0.732,
+Labidochromis_caeruleus_yellow_lab (6).mp4,Labidochromis caeruleus,574.0,3055.0,2689.0,1115.0,904.0,872.0,415.0,0.0,250.0,,0.798,
+Labidochromis_caeruleus_yellow_lab (7).mp4,Labidochromis caeruleus,199.0,1327.0,1018.0,313.0,304.0,289.0,260.0,0.0,250.0,,0.789,
+Labidochromis_caeruleus_yellow_lab (8).mp4,Labidochromis caeruleus,550.0,739.0,698.0,527.0,414.0,306.0,195.0,0.0,250.0,,0.847,
+Labidochromis_caeruleus_yellow_lab (9).mp4,Labidochromis caeruleus,247.0,756.0,442.0,129.0,110.0,77.0,53.0,0.0,118.0,,0.756,
+Labidochromis_caeruleus_yellow_lab (10).mp4,Labidochromis caeruleus,541.0,2004.0,1764.0,86.0,85.0,81.0,79.0,0.0,250.0,,0.726,
+Cyphotilapia_frontosa.mp4,Cyphotilapia frontosa,544.0,2420.0,2006.0,165.0,165.0,163.0,134.0,0.0,250.0,,0.682,
+Cyphotilapia_frontosa (2).mp4,Cyphotilapia frontosa,421.0,1943.0,999.0,10.0,10.0,10.0,3.0,0.0,250.0,,0.625,
+Cyphotilapia_frontosa (3).mp4,Cyphotilapia frontosa,565.0,2391.0,1950.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Cyphotilapia_frontosa (4).mp4,Cyphotilapia frontosa,553.0,5039.0,4702.0,4.0,4.0,4.0,4.0,0.0,250.0,,0.633,
+Cyphotilapia_frontosa (5).mp4,Cyphotilapia frontosa,540.0,1342.0,1109.0,14.0,13.0,12.0,11.0,0.0,250.0,,0.64,
+Cyphotilapia_frontosa (6).mp4,Cyphotilapia frontosa,541.0,5010.0,4171.0,9.0,9.0,8.0,8.0,0.0,250.0,,0.653,
+Cyphotilapia_frontosa (7).mp4,Cyphotilapia frontosa,563.0,2715.0,1883.0,67.0,64.0,57.0,51.0,0.0,250.0,,0.669,
+Cyphotilapia_frontosa (8).mp4,Cyphotilapia frontosa,334.0,559.0,434.0,0.0,0.0,0.0,0.0,0.0,145.0,,,
+Cyphotilapia_frontosa (9).mp4,Cyphotilapia frontosa,587.0,1767.0,1180.0,0.0,0.0,0.0,0.0,0.0,199.0,,,
+Cyphotilapia_frontosa (10).mp4,Cyphotilapia frontosa,547.0,3093.0,2959.0,172.0,171.0,171.0,117.0,0.0,250.0,,0.674,
+Lepisosteus_oculatus.mp4,Lepisosteus oculatus,,,,,,,,,,,,not a classifier species: skipped
+Lepisosteus_oculatus (2).mp4,Lepisosteus oculatus,,,,,,,,,,,,not a classifier species: skipped
+Lepisosteus_oculatus (3).mp4,Lepisosteus oculatus,,,,,,,,,,,,not a classifier species: skipped
+Lepisosteus_oculatus (4).mp4,Lepisosteus oculatus,,,,,,,,,,,,not a classifier species: skipped
+Lepisosteus_oculatus (5).mp4,Lepisosteus oculatus,,,,,,,,,,,,not a classifier species: skipped
+Lepisosteus_oculatus (6).mp4,Lepisosteus oculatus,,,,,,,,,,,,not a classifier species: skipped
+Lepisosteus_oculatus (7).mp4,Lepisosteus oculatus,,,,,,,,,,,,not a classifier species: skipped
+Lepisosteus_oculatus (8).mp4,Lepisosteus oculatus,,,,,,,,,,,,not a classifier species: skipped
+Lepisosteus_oculatus (9).mp4,Lepisosteus oculatus,,,,,,,,,,,,not a classifier species: skipped
+Lepisosteus_oculatus (10).mp4,Lepisosteus oculatus,,,,,,,,,,,,not a classifier species: skipped
+Hippocampus_erectus.mp4,Hippocampus erectus,566.0,465.0,388.0,25.0,25.0,24.0,24.0,0.0,238.0,,0.709,
+Hippocampus_erectus (2).mp4,Hippocampus erectus,390.0,897.0,595.0,56.0,55.0,50.0,49.0,0.0,97.0,,0.712,
+Hippocampus_erectus (3).mp4,Hippocampus erectus,178.0,91.0,40.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Hippocampus_erectus (4).mp4,Hippocampus erectus,173.0,250.0,166.0,45.0,44.0,41.0,26.0,0.0,25.0,,0.727,
+Hippocampus_erectus (5).mp4,Hippocampus erectus,446.0,648.0,550.0,0.0,0.0,0.0,0.0,0.0,87.0,,,
+Hippocampus_erectus (6).mp4,Hippocampus erectus,457.0,812.0,709.0,90.0,82.0,82.0,81.0,0.0,7.0,,0.763,
+Hippocampus_erectus (7).mp4,Hippocampus erectus,113.0,88.0,61.0,0.0,0.0,0.0,0.0,0.0,20.0,,,
+Hippocampus_erectus (8).mp4,Hippocampus erectus,551.0,1562.0,1146.0,245.0,220.0,216.0,199.0,0.0,250.0,,0.7,
+Hippocampus_erectus (9).mp4,Hippocampus erectus,417.0,2682.0,351.0,0.0,0.0,0.0,0.0,0.0,62.0,,,
+Hippocampus_erectus (10).mp4,Hippocampus erectus,544.0,529.0,489.0,34.0,32.0,30.0,17.0,0.0,242.0,,0.654,
+Labidochromis_caeruleus.mp4,Labidochromis caeruleus,595.0,5941.0,1850.0,228.0,228.0,228.0,198.0,0.0,0.0,,0.705,
+Labidochromis_caeruleus (2).mp4,Labidochromis caeruleus,552.0,552.0,552.0,0.0,0.0,0.0,0.0,0.0,1.0,,,
+Labidochromis_caeruleus (3).mp4,Labidochromis caeruleus,545.0,2873.0,2190.0,1089.0,950.0,950.0,658.0,0.0,0.0,,0.841,
+Labidochromis_caeruleus (4).mp4,Labidochromis caeruleus,563.0,1987.0,1357.0,272.0,233.0,215.0,156.0,0.0,250.0,,0.731,
+Labidochromis_caeruleus (5).mp4,Labidochromis caeruleus,557.0,1872.0,1657.0,4.0,4.0,4.0,1.0,0.0,0.0,,0.644,
+Labidochromis_caeruleus (6).mp4,Labidochromis caeruleus,548.0,1665.0,1367.0,85.0,85.0,85.0,63.0,0.0,0.0,,0.676,
+Labidochromis_caeruleus (7).mp4,Labidochromis caeruleus,555.0,2183.0,2047.0,42.0,40.0,40.0,33.0,0.0,0.0,,0.67,
+Labidochromis_caeruleus (8).mp4,Labidochromis caeruleus,557.0,2592.0,1463.0,2.0,2.0,2.0,2.0,0.0,0.0,,0.636,
+Labidochromis_caeruleus (9).mp4,Labidochromis caeruleus,541.0,446.0,397.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Labidochromis_caeruleus (10).mp4,Labidochromis caeruleus,558.0,1653.0,1481.0,154.0,154.0,154.0,71.0,0.0,0.0,,0.73,
+Scarus_quoyi (2).mp4,Scarus quoyi,162.0,286.0,124.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Scarus_quoyi (3).mp4,Scarus quoyi,151.0,115.0,25.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Scarus_quoyi (4).mp4,Scarus quoyi,207.0,884.0,603.0,0.0,0.0,0.0,0.0,0.0,121.0,,,
+Scarus_quoyi (5).mp4,Scarus quoyi,547.0,1945.0,1343.0,19.0,16.0,15.0,15.0,0.0,250.0,,0.692,
+Scarus_quoyi (6).mp4,Scarus quoyi,181.0,314.0,209.0,0.0,0.0,0.0,0.0,0.0,90.0,,,
+Scarus_quoyi (7).mp4,Scarus quoyi,297.0,948.0,596.0,0.0,0.0,0.0,0.0,0.0,126.0,,,
+Scarus_quoyi (8).mp4,Scarus quoyi,208.0,1215.0,936.0,0.0,0.0,0.0,0.0,0.0,27.0,,,
+Scarus_quoyi (9).mp4,Scarus quoyi,221.0,372.0,196.0,0.0,0.0,0.0,0.0,0.0,104.0,,,
+Scarus_quoyi (10).mp4,Scarus quoyi,178.0,185.0,162.0,15.0,15.0,14.0,14.0,0.0,42.0,,0.687,
+Neoglyphidodon_nigroris.mp4,Neoglyphidodon nigroris,,,,,,,,,,,,not a classifier species: skipped
+Neoglyphidodon_nigroris (2).mp4,Neoglyphidodon nigroris,,,,,,,,,,,,not a classifier species: skipped
+Neoglyphidodon_nigroris (3).mp4,Neoglyphidodon nigroris,,,,,,,,,,,,not a classifier species: skipped
+Neoglyphidodon_nigroris (4).mp4,Neoglyphidodon nigroris,,,,,,,,,,,,not a classifier species: skipped
+Neoglyphidodon_nigroris (5).mp4,Neoglyphidodon nigroris,,,,,,,,,,,,not a classifier species: skipped
+Neoglyphidodon_nigroris (6).mp4,Neoglyphidodon nigroris,,,,,,,,,,,,not a classifier species: skipped
+Neoglyphidodon_nigroris (7).mp4,Neoglyphidodon nigroris,,,,,,,,,,,,not a classifier species: skipped
+Neoglyphidodon_nigroris (8).mp4,Neoglyphidodon nigroris,,,,,,,,,,,,not a classifier species: skipped
+Neoglyphidodon_nigroris (9).mp4,Neoglyphidodon nigroris,,,,,,,,,,,,not a classifier species: skipped
+Pomacanthus_imperator.mp4,Pomacanthus imperator,540.0,1117.0,816.0,64.0,62.0,46.0,21.0,0.0,250.0,,0.674,
+Pomacanthus_imperator (2).mp4,Pomacanthus imperator,167.0,284.0,236.0,48.0,44.0,30.0,14.0,0.0,104.0,,0.681,
+Pomacanthus_imperator (3).mp4,Pomacanthus imperator,557.0,1340.0,821.0,32.0,19.0,17.0,5.0,0.0,250.0,,0.727,
+Pomacanthus_imperator (4).mp4,Pomacanthus imperator,363.0,725.0,505.0,54.0,52.0,35.0,19.0,0.0,230.0,,0.703,
+Pomacanthus_imperator (5).mp4,Pomacanthus imperator,555.0,1671.0,919.0,55.0,50.0,46.0,27.0,0.0,144.0,,0.663,
+Pomacanthus_imperator (6).mp4,Pomacanthus imperator,463.0,1133.0,805.0,31.0,22.0,21.0,7.0,0.0,219.0,,0.682,
+Pomacanthus_imperator (7).mp4,Pomacanthus imperator,339.0,1246.0,800.0,28.0,26.0,18.0,18.0,0.0,189.0,,0.711,
+Pomacanthus_imperator (8).mp4,Pomacanthus imperator,564.0,650.0,410.0,49.0,49.0,46.0,20.0,0.0,168.0,,0.735,
+Pomacanthus_imperator (9).mp4,Pomacanthus imperator,540.0,2920.0,1314.0,0.0,0.0,0.0,0.0,0.0,100.0,,,
+Pomacanthus_imperator (10).mp4,Pomacanthus imperator,112.0,362.0,234.0,5.0,4.0,4.0,4.0,0.0,41.0,,0.635,
+Rhynchopelates_oxyrhynchus.mp4,Rhynchopelates oxyrhynchus,,,,,,,,,,,,not a classifier species: skipped
+Rhynchopelates_oxyrhynchus (2).mp4,Rhynchopelates oxyrhynchus,,,,,,,,,,,,not a classifier species: skipped
+Rhynchopelates_oxyrhynchus (3).mp4,Rhynchopelates oxyrhynchus,,,,,,,,,,,,not a classifier species: skipped
+Rhynchopelates_oxyrhynchus (4).mp4,Rhynchopelates oxyrhynchus,,,,,,,,,,,,not a classifier species: skipped
+Rhynchopelates_oxyrhynchus (5).mp4,Rhynchopelates oxyrhynchus,,,,,,,,,,,,not a classifier species: skipped
+Rhynchopelates_oxyrhynchus (6).mp4,Rhynchopelates oxyrhynchus,,,,,,,,,,,,not a classifier species: skipped
+Rhynchopelates_oxyrhynchus (7).mp4,Rhynchopelates oxyrhynchus,,,,,,,,,,,,not a classifier species: skipped
+Rhynchopelates_oxyrhynchus (8).mp4,Rhynchopelates oxyrhynchus,,,,,,,,,,,,not a classifier species: skipped
+Rhynchopelates_oxyrhynchus (9).mp4,Rhynchopelates oxyrhynchus,,,,,,,,,,,,not a classifier species: skipped
+Rhynchopelates_oxyrhynchus (10).mp4,Rhynchopelates oxyrhynchus,,,,,,,,,,,,not a classifier species: skipped
+Dasyatis_matsubarai.mp4,Dasyatis matsubarai,416.0,2129.0,581.0,0.0,0.0,0.0,0.0,0.0,15.0,,,
+Dasyatis_matsubarai (2).mp4,Dasyatis matsubarai,364.0,518.0,315.0,0.0,0.0,0.0,0.0,0.0,143.0,,,
+Dasyatis_matsubarai (3).mp4,Dasyatis matsubarai,117.0,473.0,342.0,3.0,2.0,2.0,2.0,0.0,78.0,,0.767,
+Dasyatis_matsubarai (4).mp4,Dasyatis matsubarai,197.0,335.0,94.0,0.0,0.0,0.0,0.0,0.0,7.0,,,
+Dasyatis_matsubarai (5).mp4,Dasyatis matsubarai,176.0,478.0,206.0,1.0,1.0,1.0,1.0,0.0,28.0,,0.638,
+Dasyatis_matsubarai (6).mp4,Dasyatis matsubarai,206.0,824.0,472.0,1.0,1.0,1.0,1.0,0.0,59.0,,0.612,
+Dasyatis_matsubarai (7).mp4,Dasyatis matsubarai,552.0,266.0,40.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Dasyatis_matsubarai (8).mp4,Dasyatis matsubarai,363.0,682.0,155.0,1.0,1.0,1.0,1.0,0.0,62.0,,0.65,
+Dasyatis_matsubarai (9).mp4,Dasyatis matsubarai,334.0,815.0,473.0,0.0,0.0,0.0,0.0,0.0,31.0,,,
+Plectorhinchus_vittatus.mp4,Plectorhinchus vittatus,,,,,,,,,,,,not a classifier species: skipped
+Plectorhinchus_vittatus (2).mp4,Plectorhinchus vittatus,,,,,,,,,,,,not a classifier species: skipped
+Plectorhinchus_vittatus (3).mp4,Plectorhinchus vittatus,,,,,,,,,,,,not a classifier species: skipped
+Plectorhinchus_vittatus (4).mp4,Plectorhinchus vittatus,,,,,,,,,,,,not a classifier species: skipped
+Plectorhinchus_vittatus (5).mp4,Plectorhinchus vittatus,,,,,,,,,,,,not a classifier species: skipped
+Plectorhinchus_vittatus (6).mp4,Plectorhinchus vittatus,,,,,,,,,,,,not a classifier species: skipped
+Plectorhinchus_vittatus (7).mp4,Plectorhinchus vittatus,,,,,,,,,,,,not a classifier species: skipped
+Plectorhinchus_vittatus (8).mp4,Plectorhinchus vittatus,,,,,,,,,,,,not a classifier species: skipped
+Plectorhinchus_vittatus (9).mp4,Plectorhinchus vittatus,,,,,,,,,,,,not a classifier species: skipped
+Plectorhinchus_vittatus (10).mp4,Plectorhinchus vittatus,,,,,,,,,,,,not a classifier species: skipped
+Odonus_niger.mp4,Odonus niger,,,,,,,,,,,,not a classifier species: skipped
+Odonus_niger (2).mp4,Odonus niger,,,,,,,,,,,,not a classifier species: skipped
+Odonus_niger (3).mp4,Odonus niger,,,,,,,,,,,,not a classifier species: skipped
+Odonus_niger (4).mp4,Odonus niger,,,,,,,,,,,,not a classifier species: skipped
+Odonus_niger (5).mp4,Odonus niger,,,,,,,,,,,,not a classifier species: skipped
+Odonus_niger (6).mp4,Odonus niger,,,,,,,,,,,,not a classifier species: skipped
+Odonus_niger (7).mp4,Odonus niger,,,,,,,,,,,,not a classifier species: skipped
+Odonus_niger (8).mp4,Odonus niger,,,,,,,,,,,,not a classifier species: skipped
+Odonus_niger (9).mp4,Odonus niger,,,,,,,,,,,,not a classifier species: skipped
+Odonus_niger (10).mp4,Odonus niger,,,,,,,,,,,,not a classifier species: skipped
+Gorgasia_preclara.mp4,Gorgasia preclara,228.0,383.0,159.0,125.0,125.0,119.0,55.0,0.0,62.0,,0.965,
+Gorgasia_preclara (2).mp4,Gorgasia preclara,124.0,176.0,149.0,86.0,86.0,77.0,36.0,0.0,197.0,,0.91,
+Gorgasia_preclara (3).mp4,Gorgasia preclara,232.0,260.0,212.0,199.0,198.0,136.0,17.0,0.0,140.0,,0.99,
+Gorgasia_preclara (4).mp4,Gorgasia preclara,324.0,329.0,76.0,13.0,13.0,13.0,9.0,0.0,0.0,,0.845,
+Gorgasia_preclara (5).mp4,Gorgasia preclara,181.0,322.0,321.0,321.0,243.0,223.0,28.0,0.0,210.0,,0.988,
+Gorgasia_preclara (6).mp4,Gorgasia preclara,222.0,334.0,124.0,80.0,80.0,73.0,61.0,0.0,74.0,,0.841,
+Gorgasia_preclara (7).mp4,Gorgasia preclara,59.0,177.0,118.0,99.0,99.0,94.0,81.0,0.0,38.0,,0.963,
+Gorgasia_preclara (8).mp4,Gorgasia preclara,586.0,1319.0,1069.0,391.0,340.0,311.0,143.0,0.0,250.0,,0.85,
+Gorgasia_preclara (10).mp4,Gorgasia preclara,592.0,548.0,518.0,487.0,382.0,352.0,120.0,0.0,250.0,,0.933,
+Naso_brevirostris.mp4,Naso brevirostris,,,,,,,,,,,,not a classifier species: skipped
+Naso_brevirostris (2).mp4,Naso brevirostris,,,,,,,,,,,,not a classifier species: skipped
+Naso_brevirostris (3).mp4,Naso brevirostris,,,,,,,,,,,,not a classifier species: skipped
+Naso_brevirostris (4).mp4,Naso brevirostris,,,,,,,,,,,,not a classifier species: skipped
+Naso_brevirostris (5).mp4,Naso brevirostris,,,,,,,,,,,,not a classifier species: skipped
+Naso_brevirostris (6).mp4,Naso brevirostris,,,,,,,,,,,,not a classifier species: skipped
+Naso_brevirostris (7).mp4,Naso brevirostris,,,,,,,,,,,,not a classifier species: skipped
+Naso_brevirostris (8).mp4,Naso brevirostris,,,,,,,,,,,,not a classifier species: skipped
+Naso_brevirostris (9).mp4,Naso brevirostris,,,,,,,,,,,,not a classifier species: skipped
+Naso_brevirostris (10).mp4,Naso brevirostris,,,,,,,,,,,,not a classifier species: skipped
+Amphiprion_melanopus.mp4,Amphiprion melanopus,584.0,863.0,463.0,0.0,0.0,0.0,0.0,0.0,15.0,,,
+Amphiprion_melanopus (2).mp4,Amphiprion melanopus,161.0,477.0,386.0,0.0,0.0,0.0,0.0,0.0,84.0,,,
+Amphiprion_melanopus (3).mp4,Amphiprion melanopus,126.0,248.0,19.0,0.0,0.0,0.0,0.0,0.0,5.0,,,
+Amphiprion_melanopus (4).mp4,Amphiprion melanopus,123.0,398.0,61.0,0.0,0.0,0.0,0.0,0.0,58.0,,,
+Amphiprion_melanopus (5).mp4,Amphiprion melanopus,541.0,1255.0,829.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Amphiprion_melanopus (6).mp4,Amphiprion melanopus,320.0,1185.0,485.0,0.0,0.0,0.0,0.0,0.0,112.0,,,
+Amphiprion_melanopus (7).mp4,Amphiprion melanopus,206.0,479.0,304.0,0.0,0.0,0.0,0.0,0.0,97.0,,,
+Amphiprion_melanopus (8).mp4,Amphiprion melanopus,225.0,366.0,136.0,0.0,0.0,0.0,0.0,0.0,9.0,,,
+Amphiprion_melanopus (9).mp4,Amphiprion melanopus,112.0,1038.0,770.0,0.0,0.0,0.0,0.0,0.0,118.0,,,
+Amphiprion_melanopus (10).mp4,Amphiprion melanopus,100.0,209.0,176.0,0.0,0.0,0.0,0.0,0.0,10.0,,,
+Chaetodon_collare.mp4,Chaetodon collare,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_collare (2).mp4,Chaetodon collare,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_collare (3).mp4,Chaetodon collare,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_collare (4).mp4,Chaetodon collare,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_collare (5).mp4,Chaetodon collare,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_collare (6).mp4,Chaetodon collare,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_collare (7).mp4,Chaetodon collare,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_collare (8).mp4,Chaetodon collare,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_collare (9).mp4,Chaetodon collare,,,,,,,,,,,,not a classifier species: skipped
+Chaetodon_collare (10).mp4,Chaetodon collare,,,,,,,,,,,,not a classifier species: skipped
+Gymnothorax_moringa.mp4,Gymnothorax moringa,177.0,271.0,151.0,0.0,0.0,0.0,0.0,0.0,28.0,,,
+Gymnothorax_moringa (2).mp4,Gymnothorax moringa,139.0,181.0,143.0,87.0,85.0,85.0,38.0,0.0,0.0,,0.769,
+Gymnothorax_moringa (3).mp4,Gymnothorax moringa,210.0,379.0,356.0,104.0,90.0,82.0,75.0,0.0,87.0,,0.743,
+Gymnothorax_moringa (4).mp4,Gymnothorax moringa,156.0,199.0,145.0,13.0,13.0,13.0,12.0,0.0,21.0,,0.649,
+Gymnothorax_moringa (5).mp4,Gymnothorax moringa,259.0,439.0,290.0,3.0,3.0,3.0,3.0,0.0,91.0,,0.684,
+Gymnothorax_moringa (6).mp4,Gymnothorax moringa,556.0,550.0,408.0,0.0,0.0,0.0,0.0,0.0,4.0,,,
+Gymnothorax_moringa (7).mp4,Gymnothorax moringa,61.0,125.0,109.0,0.0,0.0,0.0,0.0,0.0,21.0,,,
+Gymnothorax_moringa (8).mp4,Gymnothorax moringa,72.0,97.0,62.0,0.0,0.0,0.0,0.0,0.0,19.0,,,
+Gymnothorax_moringa (9).mp4,Gymnothorax moringa,534.0,684.0,552.0,0.0,0.0,0.0,0.0,0.0,147.0,,,
+Gymnothorax_javanicus.mp4,Gymnothorax javanicus,180.0,259.0,143.0,0.0,0.0,0.0,0.0,0.0,48.0,,,
+Gymnothorax_javanicus (2).mp4,Gymnothorax javanicus,504.0,1158.0,915.0,0.0,0.0,0.0,0.0,0.0,197.0,,,
+Gymnothorax_javanicus (3).mp4,Gymnothorax javanicus,591.0,1949.0,1025.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Gymnothorax_javanicus (4).mp4,Gymnothorax javanicus,197.0,528.0,388.0,0.0,0.0,0.0,0.0,0.0,64.0,,,
+Gymnothorax_javanicus (5).mp4,Gymnothorax javanicus,544.0,1083.0,418.0,0.0,0.0,0.0,0.0,0.0,128.0,,,
+Gymnothorax_javanicus (6).mp4,Gymnothorax javanicus,197.0,528.0,396.0,0.0,0.0,0.0,0.0,0.0,49.0,,,
+Gymnothorax_javanicus (7).mp4,Gymnothorax javanicus,278.0,479.0,361.0,0.0,0.0,0.0,0.0,0.0,47.0,,,
+Gymnothorax_javanicus (8).mp4,Gymnothorax javanicus,376.0,447.0,150.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Gymnothorax_javanicus (9).mp4,Gymnothorax javanicus,258.0,582.0,371.0,0.0,0.0,0.0,0.0,0.0,85.0,,,
+Gymnothorax_javanicus (10).mp4,Gymnothorax javanicus,318.0,476.0,307.0,0.0,0.0,0.0,0.0,0.0,109.0,,,
+Nebrius_ferrugineus.mp4,Nebrius ferrugineus,557.0,379.0,260.0,0.0,0.0,0.0,0.0,0.0,115.0,,,
+Nebrius_ferrugineus (2).mp4,Nebrius ferrugineus,185.0,437.0,253.0,0.0,0.0,0.0,0.0,0.0,45.0,,,
+Nebrius_ferrugineus (3).mp4,Nebrius ferrugineus,65.0,170.0,69.0,0.0,0.0,0.0,0.0,0.0,37.0,,,
+Nebrius_ferrugineus (4).mp4,Nebrius ferrugineus,333.0,1222.0,696.0,0.0,0.0,0.0,0.0,0.0,138.0,,,
+Nebrius_ferrugineus (5).mp4,Nebrius ferrugineus,63.0,363.0,70.0,0.0,0.0,0.0,0.0,0.0,40.0,,,
+Nebrius_ferrugineus (6).mp4,Nebrius ferrugineus,118.0,158.0,110.0,0.0,0.0,0.0,0.0,0.0,46.0,,,
+Nebrius_ferrugineus (7).mp4,Nebrius ferrugineus,110.0,257.0,35.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Nebrius_ferrugineus (8).mp4,Nebrius ferrugineus,391.0,907.0,545.0,0.0,0.0,0.0,0.0,0.0,95.0,,,
+Nebrius_ferrugineus (9).mp4,Nebrius ferrugineus,47.0,58.0,23.0,0.0,0.0,0.0,0.0,0.0,4.0,,,
+Nebrius_ferrugineus (10).mp4,Nebrius ferrugineus,577.0,1540.0,764.0,0.0,0.0,0.0,0.0,0.0,170.0,,,
+Trachurus_japonicus.mp4,Trachurus japonicus,469.0,4325.0,2872.0,859.0,771.0,759.0,751.0,0.0,250.0,,0.787,
+Trachurus_japonicus (2).mp4,Trachurus japonicus,303.0,2937.0,2022.0,264.0,244.0,240.0,231.0,0.0,250.0,,0.729,
+Trachurus_japonicus (3).mp4,Trachurus japonicus,583.0,4955.0,4033.0,118.0,109.0,105.0,104.0,0.0,250.0,,0.688,
+Trachurus_japonicus (4).mp4,Trachurus japonicus,281.0,615.0,462.0,0.0,0.0,0.0,0.0,0.0,189.0,,,
+Trachurus_japonicus (5).mp4,Trachurus japonicus,210.0,2058.0,1592.0,15.0,15.0,15.0,15.0,0.0,250.0,,0.697,
+Trachurus_japonicus (6).mp4,Trachurus japonicus,149.0,1218.0,692.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Trachurus_japonicus (7).mp4,Trachurus japonicus,177.0,1481.0,867.0,9.0,7.0,7.0,7.0,0.0,167.0,,0.714,
+Trachurus_japonicus (8).mp4,Trachurus japonicus,199.0,992.0,555.0,13.0,12.0,12.0,12.0,0.0,92.0,,0.721,
+Trachurus_japonicus (9).mp4,Trachurus japonicus,215.0,29.0,23.0,1.0,1.0,1.0,1.0,0.0,7.0,,0.61,
+Trachurus_japonicus (10).mp4,Trachurus japonicus,352.0,3278.0,1867.0,0.0,0.0,0.0,0.0,0.0,250.0,,,
+Taeniura_meyeni.mp4,Taeniura meyeni,136.0,246.0,157.0,121.0,100.0,86.0,34.0,0.0,78.0,,0.826,
+Taeniura_meyeni (2).mp4,Taeniura meyeni,417.0,1264.0,956.0,253.0,198.0,168.0,132.0,0.0,149.0,,0.774,
+Taeniura_meyeni (3).mp4,Taeniura meyeni,177.0,1253.0,937.0,0.0,0.0,0.0,0.0,0.0,193.0,,,
+Taeniura_meyeni (4).mp4,Taeniura meyeni,178.0,598.0,440.0,67.0,67.0,61.0,45.0,0.0,106.0,,0.672,
+Taeniura_meyeni (5).mp4,Taeniura meyeni,168.0,465.0,287.0,35.0,31.0,21.0,10.0,0.0,82.0,,0.725,
+Taeniura_meyeni (6).mp4,Taeniura meyeni,675.0,3586.0,359.0,106.0,93.0,54.0,47.0,0.0,124.0,,0.716,
+Taeniura_meyeni (7).mp4,Taeniura meyeni,254.0,292.0,165.0,0.0,0.0,0.0,0.0,0.0,8.0,,,
+Taeniura_meyeni (8).mp4,Taeniura meyeni,204.0,249.0,89.0,13.0,13.0,12.0,11.0,0.0,41.0,,0.727,
+Taeniura_meyeni (9).mp4,Taeniura meyeni,200.0,267.0,214.0,23.0,13.0,9.0,7.0,0.0,47.0,,0.633,
+Taeniura_meyeni (10).mp4,Taeniura meyeni,259.0,700.0,465.0,10.0,5.0,5.0,5.0,0.0,0.0,,0.74,
+Chelonia_mydas.mp4,Chelonia mydas,558.0,718.0,465.0,181.0,171.0,151.0,112.0,0.0,220.0,,0.791,
+Chelonia_mydas (2).mp4,Chelonia mydas,559.0,1686.0,1098.0,317.0,237.0,209.0,37.0,0.0,227.0,,0.784,
+Chelonia_mydas (3).mp4,Chelonia mydas,595.0,1156.0,627.0,95.0,94.0,71.0,27.0,0.0,250.0,,0.719,
+Chelonia_mydas (4).mp4,Chelonia mydas,126.0,513.0,211.0,68.0,66.0,54.0,43.0,0.0,31.0,,0.812,
+Chelonia_mydas (5).mp4,Chelonia mydas,529.0,678.0,374.0,233.0,188.0,168.0,116.0,0.0,68.0,,0.847,
+Chelonia_mydas (6).mp4,Chelonia mydas,323.0,701.0,385.0,81.0,71.0,57.0,21.0,0.0,163.0,,0.807,
+Chelonia_mydas (7).mp4,Chelonia mydas,565.0,1072.0,699.0,234.0,225.0,177.0,96.0,0.0,156.0,,0.735,
+Chelonia_mydas (8).mp4,Chelonia mydas,80.0,96.0,42.0,30.0,20.0,19.0,18.0,0.0,15.0,,0.794,
+Chelonia_mydas (9).mp4,Chelonia mydas,127.0,138.0,99.0,72.0,71.0,51.0,26.0,0.0,58.0,,0.693,
+Chelonia_mydas (10).mp4,Chelonia mydas,564.0,57.0,55.0,0.0,0.0,0.0,0.0,0.0,5.0,,,
+Carcharhinus_plumbeus.mp4,Carcharhinus plumbeus,565.0,3908.0,1477.0,49.0,40.0,36.0,21.0,0.0,250.0,,0.692,
+Carcharhinus_plumbeus (2).mp4,Carcharhinus plumbeus,151.0,418.0,370.0,8.0,8.0,8.0,8.0,0.0,62.0,,0.651,
+Carcharhinus_plumbeus (3).mp4,Carcharhinus plumbeus,190.0,561.0,367.0,32.0,30.0,27.0,21.0,0.0,105.0,,0.8,
+Carcharhinus_plumbeus (4).mp4,Carcharhinus plumbeus,187.0,579.0,198.0,26.0,23.0,23.0,12.0,0.0,35.0,,0.661,
+Carcharhinus_plumbeus (5).mp4,Carcharhinus plumbeus,196.0,795.0,226.0,11.0,9.0,9.0,7.0,0.0,49.0,,0.648,
+Carcharhinus_plumbeus (6).mp4,Carcharhinus plumbeus,215.0,1276.0,496.0,57.0,57.0,54.0,29.0,0.0,86.0,,0.664,
+Carcharhinus_plumbeus (7).mp4,Carcharhinus plumbeus,570.0,1379.0,879.0,38.0,23.0,19.0,11.0,0.0,250.0,,0.701,
+Carcharhinus_plumbeus (8).mp4,Carcharhinus plumbeus,546.0,801.0,390.0,2.0,1.0,0.0,0.0,0.0,30.0,,,
+Carcharhinus_plumbeus (9).mp4,Carcharhinus plumbeus,540.0,838.0,659.0,0.0,0.0,0.0,0.0,0.0,94.0,,,
+Carcharhinus_plumbeus (10).mp4,Carcharhinus plumbeus,359.0,453.0,350.0,0.0,0.0,0.0,0.0,0.0,51.0,,,
+Triaenodon_obesus.mp4,Triaenodon obesus,178.0,1419.0,1039.0,622.0,588.0,534.0,218.0,0.0,250.0,,0.836,
+Triaenodon_obesus (2).mp4,Triaenodon obesus,122.0,498.0,271.0,21.0,13.0,13.0,13.0,0.0,31.0,,0.851,
+Triaenodon_obesus (3).mp4,Triaenodon obesus,294.0,379.0,356.0,290.0,251.0,225.0,135.0,0.0,164.0,,0.906,
+Triaenodon_obesus (4).mp4,Triaenodon obesus,544.0,328.0,61.0,0.0,0.0,0.0,0.0,0.0,4.0,,,
+Triaenodon_obesus (5).mp4,Triaenodon obesus,221.0,325.0,221.0,58.0,44.0,39.0,32.0,0.0,43.0,,0.812,
+Triaenodon_obesus (6).mp4,Triaenodon obesus,336.0,1734.0,446.0,17.0,15.0,9.0,4.0,0.0,167.0,,0.632,
+Triaenodon_obesus (7).mp4,Triaenodon obesus,377.0,1176.0,636.0,148.0,119.0,84.0,39.0,0.0,127.0,,0.791,
+Triaenodon_obesus (8).mp4,Triaenodon obesus,297.0,478.0,274.0,41.0,26.0,19.0,16.0,0.0,61.0,,0.772,
+Triaenodon_obesus (9).mp4,Triaenodon obesus,335.0,870.0,476.0,41.0,39.0,35.0,29.0,0.0,91.0,,0.708,
+Triaenodon_obesus (10).mp4,Triaenodon obesus,187.0,1194.0,182.0,13.0,8.0,7.0,7.0,0.0,54.0,,0.677,
+Caretta_caretta.mp4,Caretta caretta,,,,,,,,,,,,not a classifier species: skipped
+Caretta_caretta (2).mp4,Caretta caretta,,,,,,,,,,,,not a classifier species: skipped
+Caretta_caretta (3).mp4,Caretta caretta,,,,,,,,,,,,not a classifier species: skipped
+Caretta_caretta (4).mp4,Caretta caretta,,,,,,,,,,,,not a classifier species: skipped
+Caretta_caretta (5).mp4,Caretta caretta,,,,,,,,,,,,not a classifier species: skipped
+Caretta_caretta (6).mp4,Caretta caretta,,,,,,,,,,,,not a classifier species: skipped
+Caretta_caretta (7).mp4,Caretta caretta,,,,,,,,,,,,not a classifier species: skipped
+Caretta_caretta (8).mp4,Caretta caretta,,,,,,,,,,,,not a classifier species: skipped
+Caretta_caretta (9).mp4,Caretta caretta,,,,,,,,,,,,not a classifier species: skipped
+Caretta_caretta (10).mp4,Caretta caretta,,,,,,,,,,,,not a classifier species: skipped
+Hippocampus_whitei.mp4,Hippocampus whitei,318.0,572.0,507.0,247.0,167.0,161.0,93.0,0.0,88.0,,0.955,
+Hippocampus_whitei (2).mp4,Hippocampus whitei,223.0,244.0,121.0,102.0,96.0,86.0,38.0,0.0,57.0,,0.831,
+Hippocampus_whitei (3).mp4,Hippocampus whitei,374.0,2016.0,1760.0,4.0,3.0,3.0,3.0,0.0,250.0,,0.639,
+Hippocampus_whitei (4).mp4,Hippocampus whitei,106.0,184.0,128.0,1.0,1.0,1.0,1.0,0.0,43.0,,0.615,
+Hippocampus_whitei (5).mp4,Hippocampus whitei,542.0,814.0,672.0,0.0,0.0,0.0,0.0,0.0,117.0,,,
+Hippocampus_whitei (6).mp4,Hippocampus whitei,566.0,937.0,720.0,39.0,38.0,38.0,32.0,0.0,51.0,,0.708,
+Hippocampus_whitei (7).mp4,Hippocampus whitei,147.0,304.0,287.0,16.0,13.0,12.0,11.0,0.0,92.0,,0.634,
+Hippocampus_whitei (8).mp4,Hippocampus whitei,590.0,658.0,637.0,0.0,0.0,0.0,0.0,0.0,27.0,,,
+Hippocampus_whitei (9).mp4,Hippocampus whitei,549.0,596.0,437.0,13.0,13.0,13.0,13.0,0.0,103.0,,0.65,
+Hippocampus_whitei (10).mp4,Hippocampus whitei,607.0,1319.0,753.0,0.0,0.0,0.0,0.0,0.0,18.0,,,
+Aetobatus_narinari.mp4,Aetobatus narinari,545.0,712.0,449.0,141.0,107.0,80.0,59.0,0.0,250.0,,0.76,
+Aetobatus_narinari (2).mp4,Aetobatus narinari,398.0,688.0,492.0,317.0,295.0,261.0,165.0,0.0,207.0,,0.834,
+Aetobatus_narinari (3).mp4,Aetobatus narinari,529.0,1458.0,1118.0,201.0,179.0,168.0,99.0,0.0,119.0,,0.895,
+Aetobatus_narinari (4).mp4,Aetobatus narinari,565.0,2106.0,725.0,153.0,151.0,146.0,77.0,0.0,219.0,,0.783,
+Aetobatus_narinari (5).mp4,Aetobatus narinari,557.0,924.0,749.0,322.0,269.0,208.0,85.0,0.0,250.0,,0.831,
+Aetobatus_narinari (6).mp4,Aetobatus narinari,593.0,674.0,588.0,268.0,228.0,172.0,77.0,0.0,233.0,,0.798,
+Aetobatus_narinari (7).mp4,Aetobatus narinari,567.0,583.0,565.0,121.0,98.0,71.0,31.0,0.0,163.0,,0.832,
+Aetobatus_narinari (8).mp4,Aetobatus narinari,552.0,563.0,393.0,110.0,85.0,61.0,42.0,0.0,122.0,,0.817,
+Aetobatus_narinari (9).mp4,Aetobatus narinari,561.0,980.0,645.0,236.0,224.0,172.0,55.0,0.0,201.0,,0.78,
+Aetobatus_narinari (10).mp4,Aetobatus narinari,357.0,536.0,407.0,335.0,303.0,287.0,99.0,0.0,106.0,,0.959,
+Manicina_areolata (10).mp4,Manicina areolata,,,,,,,,,,,,scene mode (coral): skipped
+Gorgonia_ventalina (9).mp4,Gorgonia ventalina,,,,,,,,,,,,scene mode (coral): skipped
+Gorgonia_ventalina (10).mp4,Gorgonia ventalina,,,,,,,,,,,,scene mode (coral): skipped
+Sarcocheilichthys_nigripinnis_morii (5).mp4,Sarcocheilichthys nigripinnis morii,364.0,377.0,300.0,0.0,0.0,0.0,0.0,0.0,21.0,,,
+Sarcocheilichthys_nigripinnis_morii (6).mp4,Sarcocheilichthys nigripinnis morii,84.0,390.0,331.0,1.0,1.0,1.0,1.0,0.0,98.0,,0.633,
+Misgurnus_mizolepis.mp4,Misgurnus mizolepis (알비노),,,,,,,,,,,,not a classifier species: skipped
+Misgurnus_mizolepis (2).mp4,Misgurnus mizolepis (알비노),,,,,,,,,,,,not a classifier species: skipped
+Misgurnus_mizolepis (3).mp4,Misgurnus mizolepis (알비노),,,,,,,,,,,,not a classifier species: skipped
+Neoglyphidodon_nigroris (10).mp4,Neoglyphidodon nigroris,,,,,,,,,,,,not a classifier species: skipped
+Gymnothorax_moringa (10).mp4,Gymnothorax moringa,531.0,627.0,330.0,64.0,61.0,58.0,52.0,0.0,114.0,,0.736,
+Tachysurus_koreanus (5).mp4,Tachysurus koreanus,541.0,70.0,50.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Tachysurus_koreanus (7).mp4,Tachysurus koreanus,191.0,131.0,46.0,0.0,0.0,0.0,0.0,0.0,4.0,,,
+Tachysurus_koreanus (8).mp4,Tachysurus koreanus,513.0,1060.0,828.0,0.0,0.0,0.0,0.0,0.0,0.0,,,
+Tachysurus_koreanus (9).mp4,Tachysurus koreanus,227.0,234.0,234.0,0.0,0.0,0.0,0.0,0.0,15.0,,,
+Tachysurus_koreanus (10).mp4,Tachysurus koreanus,541.0,1465.0,971.0,1.0,1.0,1.0,1.0,0.0,66.0,,0.612,

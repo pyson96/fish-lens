@@ -5,6 +5,7 @@ Samples
     iNat      dataset/inat_aquarium_crops (crop_inat.py), group = iNat aquarium/location group
     coex      dataset/coex_aquarium/frames (extract_frames.py), group = video
               + hand-made screenshots frames/<Species>/ss_*.png (whole image = the fish), group = species folder
+    web       frames/<Species>/<YYMMDD>_web_*.jpg (web_images.py, box in web_images.csv), training only
               classes: every folder in frames/ is a class, whatever its rank; to leave one out, take its folder out
 Views     every crop is embedded as the canonical classifier input (fish_crop rule: box + 10%, letterboxed)
           plus N_AUG jittered views (each side expanded 0-20% independently, random horizontal flip)
@@ -30,6 +31,7 @@ import json
 import random
 import time
 import warnings
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -127,11 +129,45 @@ def screenshot_samples() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def web_samples() -> pd.DataFrame:
+    """Internet photos frames/<Species>/<YYMMDD>_web_<photo id>.jpg (web_images.py): the box inside the saved crop
+    comes from dataset/coex_aquarium/web_images.csv, the species from the folder the file is in (moved or deleted by
+    hand on the review page -> respected). Training only: source 'web' is in no test fold."""
+    d = ROOT / "dataset" / "coex_aquarium"
+    if not (d / "web_images.csv").exists():
+        return pd.DataFrame()
+    reg = pd.read_csv(d / "web_images.csv", dtype=str, keep_default_na=False).drop_duplicates("file").set_index("file")
+    info, by_dir = species_info()
+    rows = []
+    for p in sorted((d / "frames").glob("*/[0-9][0-9][0-9][0-9][0-9][0-9]_web_*.jpg")):
+        if p.name not in reg.index:
+            continue
+        sp = by_dir.get(p.parent.name)
+        if sp is None:
+            raise SystemExit(f"{p.parent.name}: species not in video_labels.csv / species_info.csv")
+        r = reg.loc[p.name]
+        rows.append(dict(source="web", kind="web", crop_path=p.relative_to(ROOT).as_posix(), species=sp,
+                         rank=info.at[sp, "rank"], family=info.at[sp, "family"], group=f"web_{p.parent.name}",
+                         common_name="", cx0=float(r["cx0"]), cy0=float(r["cy0"]), cx1=float(r["cx1"]),
+                         cy1=float(r["cy1"]), scene=False))
+    return pd.DataFrame(rows)
+
+
+def inat_full_embeddings(image_paths) -> np.ndarray:
+    """L2-normalized full-photo embeddings (linear_probe.py) of these iNat photos, in this order."""
+    full = np.load(ROOT / "output" / "inat_aquarium" / "linear_probe" / "embeddings_all.npy").astype(np.float32)
+    meta = pd.read_csv(ROOT / "output" / "inat_aquarium" / "linear_probe" / "metadata_all.csv", usecols=["image_path"])
+    full = full[pd.Series(np.arange(len(meta)), index=meta["image_path"])[list(image_paths)].to_numpy()]
+    return full / np.linalg.norm(full, axis=1, keepdims=True)
+
+
 def build_samples() -> pd.DataFrame:
     boxes = pd.read_csv(ROOT / "output" / "inat_aquarium" / "crops" / "boxes.csv")
     meta = pd.read_csv(ROOT / "output" / "inat_aquarium" / "linear_probe" / "metadata_all.csv",
                        usecols=["image_path", "family", "korean_name"])
     inat = boxes.merge(meta, on="image_path", how="left", validate="1:1")
+    # a photo deleted from dataset/inat_aquarium/<Species>/ (manual review) leaves training with its crop
+    inat = inat[inat["image_path"].map(lambda p: (ROOT / p).exists())]
     # class names follow the COEX video filenames: iNat names of the same species are renamed (merged) to them
     alias = pd.read_csv(ROOT / "dataset" / "coex_aquarium" / "species_alias.csv", dtype=str, keep_default_na=False)
     inat["species"] = inat["species"].replace(dict(zip(alias["alias"], alias["species"])))
@@ -141,7 +177,7 @@ def build_samples() -> pd.DataFrame:
                              cx0=inat["cx0"], cy0=inat["cy0"], cx1=inat["cx1"], cy1=inat["cy1"], scene=False,
                              no_box=inat["method"] == "none"))
     coex = pd.concat([coex_samples().assign(kind="video"), screenshot_samples()], ignore_index=True)
-    df = pd.concat([inat, coex], ignore_index=True)
+    df = pd.concat([inat, coex, web_samples()], ignore_index=True)
     df["no_box"] = df["no_box"].fillna(False).astype(bool)
     return df
 
@@ -160,18 +196,28 @@ def views_of(img: Image.Image, box, rng: random.Random, n_aug: int):
     return out
 
 
+def row_rng(crop_path: str) -> random.Random:
+    """Jitter RNG of one crop, seeded by its path: a crop's views do not depend on the other rows, so cached
+    views stay valid when crops are added or removed."""
+    return random.Random(f"{SEED}:{crop_path}")
+
+
 @torch.inference_mode()
 def embed_views(df: pd.DataFrame, n_aug: int, device, key: str = KEY) -> np.ndarray:
-    """[len(df), 1 + n_aug, dim] L2-normalized views.
+    """[len(df), 1 + n_aug, dim] L2-normalized views. Decoding and view building run on every CPU core (the GPU
+    otherwise waits on them); the backbone runs on the GPU in batches of 256 views.
     key: another backbone of backbones.BACKBONES (train_crop_backbone.py); the views themselves do not change."""
+    import os
+    from concurrent.futures import ThreadPoolExecutor
     bb = load_backbone(key, device)
     V = 1 + n_aug
     emb = np.zeros((len(df), V, bb.dim), np.float16)
-    rng = random.Random(SEED)
+    if not len(df):
+        return emb
     buf, idx = [], []
 
     def flush():
-        x = torch.stack(buf).to(device)
+        x = torch.stack(buf).to(device, non_blocking=True)
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=bb.amp):
             e = bb.model(x).float()
         e = (e / e.norm(dim=1, keepdim=True)).cpu().numpy()
@@ -180,19 +226,73 @@ def embed_views(df: pd.DataFrame, n_aug: int, device, key: str = KEY) -> np.ndar
         buf.clear()
         idx.clear()
 
-    from concurrent.futures import ThreadPoolExecutor
-    pool = ThreadPoolExecutor(4)
+    def prepare(r):
+        img = F.load_rgb(ROOT / r.crop_path)
+        return [NORM(im) for im in views_of(img, [r.cx0, r.cy0, r.cx1, r.cy1], row_rng(r.crop_path), n_aug)]
+
     rows = list(df.itertuples())
-    loaded = pool.map(lambda r: F.load_rgb(ROOT / r.crop_path), rows)
-    for r, img in tqdm(zip(rows, loaded), total=len(rows), desc="embed views"):
-        box = [r.cx0, r.cy0, r.cx1, r.cy1]
-        for v, im in enumerate(views_of(img, box, rng, n_aug)):
-            buf.append(NORM(im))
-            idx.append((r.Index, v))
-        if len(buf) >= 256:
-            flush()
+    chunk = 256  # bounded read-ahead: decoding every row up front fills the RAM
+    with ThreadPoolExecutor(os.cpu_count() or 4) as pool:
+        pending = pool.map(prepare, rows[:chunk])
+        bar = tqdm(total=len(rows), desc="embed views")
+        for k in range(0, len(rows), chunk):
+            done = list(pending)
+            if k + chunk < len(rows):
+                pending = pool.map(prepare, rows[k + chunk:k + 2 * chunk])  # next chunk decodes while the GPU runs
+            for j, views in enumerate(done):
+                for v, t in enumerate(views):
+                    buf.append(t)
+                    idx.append((k + j, v))
+                if len(buf) >= 256:
+                    flush()
+            bar.update(len(done))
+        bar.close()
     if buf:
         flush()
+    return emb
+
+
+VIEW_KEY = ["crop_path", "cx0", "cy0", "cx1", "cy1"]
+
+
+def cached_views(df: pd.DataFrame, device, re_embed: bool) -> np.ndarray:
+    """Views of every sample, reusing output/classifier_crops/views.npy for crops that did not change: same path,
+    same box, file not modified since the cache was written. Only new or changed crops are embedded."""
+    cache_csv, cache_npy = WORK / "samples.csv", WORK / "views.npy"
+    V = 1 + N_AUG
+    reuse = np.full(len(df), -1)
+    old_emb, n_old = None, -1
+    if not re_embed and cache_csv.exists() and cache_npy.exists():
+        old_emb = np.load(cache_npy)  # in RAM, not memory-mapped: Windows cannot replace a mapped file below
+        old = pd.read_csv(cache_csv, usecols=VIEW_KEY, low_memory=False)
+        n_old = len(old)
+        if old_emb.shape[0] == len(old) and old_emb.shape[1] == V:
+            stamp = cache_npy.stat().st_mtime
+            key = lambda d: list(zip(d["crop_path"], *(d[c].astype(float).round(2) for c in VIEW_KEY[1:])))
+            pos = {k: i for i, k in enumerate(key(old))}
+            for i, (k, path) in enumerate(zip(key(df), df["crop_path"])):
+                j = pos.get(k)
+                if j is not None:
+                    f = ROOT / path
+                    if f.exists() and f.stat().st_mtime < stamp:
+                        reuse[i] = j
+    hit = reuse >= 0
+    todo = np.flatnonzero(~hit)
+    print(f"views: {int(hit.sum())} crops from the cache, {len(todo)} to embed")
+    if hit.all():
+        emb = old_emb[reuse]
+    else:
+        new = embed_views(df.iloc[todo], N_AUG, device)
+        emb = np.zeros((len(df),) + new.shape[1:], np.float16)
+        if hit.any():
+            emb[hit] = old_emb[reuse[hit]]
+        emb[todo] = new
+    del old_emb
+    if not (hit.all() and np.array_equal(reuse, np.arange(n_old))):  # cache already holds exactly these rows
+        tmp = cache_npy.with_name("views_tmp.npy")
+        np.save(tmp, emb)
+        tmp.replace(cache_npy)
+        df.to_csv(cache_csv, index=False, encoding="utf-8")
     return emb
 
 
@@ -272,14 +372,7 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     df = build_samples()
-    cache_csv, cache_npy = WORK / "samples.csv", WORK / "views.npy"
-    if not a.re_embed and cache_csv.exists() and cache_npy.exists() and \
-            pd.read_csv(cache_csv)["crop_path"].tolist() == df["crop_path"].tolist():
-        emb = np.load(cache_npy)
-    else:
-        emb = embed_views(df, N_AUG, device)
-        np.save(cache_npy, emb)
-        df.to_csv(cache_csv, index=False, encoding="utf-8")
+    emb = cached_views(df, device, a.re_embed)
     counts = df.groupby("source").agg(crops=("species", "size"), species=("species", "nunique"), groups=("group", "nunique"))
     print(counts.to_string())
     print(f"classes: {df['species'].nunique()} | views per crop: {emb.shape[1]} | iNat photos without a box: "
@@ -287,12 +380,10 @@ def main():
 
     if not a.no_eval:
         # baseline embeddings: the current model's full-photo input, same photo order as linear_probe
-        full = np.load(ROOT / "output" / "inat_aquarium" / "linear_probe" / "embeddings_all.npy").astype(np.float32)
-        full_meta = pd.read_csv(ROOT / "output" / "inat_aquarium" / "linear_probe" / "metadata_all.csv", usecols=["image_path"])
-        inat = df["source"] == "inat"
-        assert full_meta["image_path"].tolist() == df.loc[inat, "image_path"].tolist()
+        inat = (df["source"] == "inat").to_numpy()
+        full = inat_full_embeddings(df.loc[inat, "image_path"])
         full_emb = np.zeros((len(df), full.shape[1]), np.float32)
-        full_emb[inat.to_numpy()] = full / np.linalg.norm(full, axis=1, keepdims=True)
+        full_emb[inat] = full
         summary, folds = evaluate(df, emb, full_emb)
         (WORK / "eval.json").write_text(json.dumps({"summary": summary, "folds": folds, "C": C, "n_aug": N_AUG,
                                                     "jitter": JITTER}, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -324,10 +415,9 @@ def main():
     y = df["species"].map(cid).to_numpy()
     out = ROOT / "output" / "classifier" / OUT_KEY
     out.mkdir(parents=True, exist_ok=True)
-    full = np.load(ROOT / "output" / "inat_aquarium" / "linear_probe" / "embeddings_all.npy").astype(np.float32)
-    full /= np.linalg.norm(full, axis=1, keepdims=True)
     full_X = emb[:, 0].astype(np.float32).copy()
-    full_X[(df["source"] == "inat").to_numpy()] = full
+    inat = (df["source"] == "inat").to_numpy()
+    full_X[inat] = inat_full_embeddings(df.loc[inat, "image_path"])
     for name, X in (("head.pt", emb[:, 0].astype(np.float32)), ("head_full.pt", full_X)):
         clf = fit(X, y)
         head = torch.nn.Linear(X.shape[1], len(species))
@@ -357,6 +447,7 @@ def main():
         "evaluation_note": "E1-E3 test on label-aware crops (the box was chosen with the label): optimistic. The "
                            "deployable numbers are in output/detector/dinov2_vits14_336/pipeline_strategies.json",
     }
+    config["trained_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
     (out / "config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     print(f"saved {out.relative_to(ROOT).as_posix()}/head.pt + head_full.pt ({len(species)} classes)")
 

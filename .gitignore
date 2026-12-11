@@ -36,13 +36,38 @@ output/inat_aquarium/crops/boxes.csv
 output/classifier_crops/samples.csv
 output/coex_aquarium/**/manifest.csv
 output/coex_aquarium/**/review.html
+output/live_demo/
+output/fish_api_tls/
+
+# Caddy logs (started detached)
+output/caddy/
 
 # Class pattern panels (dataset photos, regenerable: explain_classes.py)
 output/class_patterns/
 # Feature pattern panels (dataset photos, regenerable: explain_features.py)
 output/feature_patterns/
 output/feature_patterns_v2/
+output/backup/
 # ResNet-50 feature panels (dataset photos, regenerable: explain_resnet_features.py, train_crop_backbone.py)
 output/resnet50_visualization/
 # ResNet-50 embedding cache of the crops (regenerable: train_crop_backbone.py)
 output/backbones/resnet50/classifier_crops/
+
+# Local deploy config with the server's public IP (template: Caddyfile.example)
+/Caddyfile
+
+# Web/iNaturalist photo downloads for web_images.py (1.5 GB, regenerable)
+output/web_images/raw/
+
+# Facility-provided photo lists (SEA LIFE COEX, ~65 MB each, embedded photos) and facility inventory lists
+*코엑스제공_생물사진목록*.xlsx
+output/전체어종_코엑스_부산_이름*.xlsx
+output/부산_코엑스_어종_데이터보유여부.xlsx
+
+# Backups of dataset/ files (dataset/ itself is ignored), run timestamps, dry/test runs
+output/*_backup_*.csv
+output/retrain_*.txt
+output/youtube_targets_test.csv
+output/coex_aquarium/**/youtube_dry_run.csv
+# Log of purged frame files (16 MB, informational only)
+output/coex_aquarium/**/purged.csv

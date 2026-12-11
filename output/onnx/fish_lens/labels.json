@@ -5,15 +5,15 @@
     "common_name": "Indo-Pacific sergeant",
     "family": "Pomacentridae",
     "korean_name": "해포리고기",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
     "index": 1,
     "species": "Acanthurus dussumieri",
-    "common_name": "Eyestripe surgeonfish",
+    "common_name": "Eyestripe tang",
     "family": "Acanthuridae",
-    "korean_name": "아이스트라이프탱",
-    "korean_name_source": "proposed"
+    "korean_name": "서전피쉬",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 2,
@@ -21,23 +21,23 @@
     "common_name": "Powder brown tang",
     "family": "Acanthuridae",
     "korean_name": "파우더브라운탱",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
     "index": 3,
     "species": "Acanthurus leucosternon",
-    "common_name": "Powder blue surgeonfish",
+    "common_name": "Powderblue surgeonfish",
     "family": "Acanthuridae",
     "korean_name": "파우더블루탱",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
     "index": 4,
     "species": "Acanthurus olivaceus",
-    "common_name": "Orange shoulder tang",
+    "common_name": "Orangespot surgeonfish",
     "family": "Acanthuridae",
     "korean_name": "무늬양쥐돔",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
     "index": 5,
@@ -45,7 +45,7 @@
     "common_name": "Yellowfin Tang",
     "family": "Acanthuridae",
     "korean_name": "노랑무늬양쥐돔",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
     "index": 6,
@@ -53,7 +53,7 @@
     "common_name": "Korean bitterling",
     "family": "Acheilognathidae",
     "korean_name": "칼납자루",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
     "index": 7,
@@ -61,15 +61,15 @@
     "common_name": "Slender bitterling",
     "family": "Acheilognathidae",
     "korean_name": "납자루",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
     "index": 8,
     "species": "Acipenser sinensis",
-    "common_name": "Chinese sturgeon",
+    "common_name": "Sturgeon",
     "family": "Acipenseridae",
-    "korean_name": "중국철갑상어",
-    "korean_name_source": "proposed"
+    "korean_name": "철갑상어",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 9,
@@ -77,1380 +77,1646 @@
     "common_name": "Bristle-tail file-fish",
     "family": "Monacanthidae",
     "korean_name": "털꼬리쥐치",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
     "index": 10,
     "species": "Acropora sp.",
-    "common_name": "Staghorn coral",
-    "family": "Acroporidae"
+    "common_name": "Acropora coral",
+    "family": "Acroporidae",
+    "korean_name": "아크로포라 코랄",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 11,
     "species": "Aeoliscus strigatus",
-    "common_name": "Razorfish",
+    "common_name": "Shrimpfish",
     "family": "Centriscidae",
     "korean_name": "쉬림프피쉬",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
     "index": 12,
-    "species": "Ambystoma mexicanum",
-    "common_name": "Axolotl",
-    "family": "Ambystomatidae",
-    "korean_name": "아홀로틀",
-    "korean_name_source": "proposed"
+    "species": "Aetobatus narinari",
+    "common_name": "Spotted eagleray",
+    "family": "Aetobatidae",
+    "korean_name": "얼룩매가오리",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 13,
-    "species": "Amphiprion clarkii",
-    "common_name": "Clark's anemonefish",
-    "family": "Pomacentridae",
-    "korean_name": "클라키클라운피시",
-    "korean_name_source": "aquarium_list"
+    "species": "Ambystoma mexicanum",
+    "common_name": "Axolotl",
+    "family": "Ambystomatidae",
+    "korean_name": "멕시코 도롱뇽",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 14,
-    "species": "Amphiprion frenatus",
-    "common_name": "Tomato clownfish",
+    "species": "Amphiprion clarkii",
+    "common_name": "Clarkii clownfish",
     "family": "Pomacentridae",
-    "korean_name": "토마토클라운피시",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "클라키 클라운피쉬",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 15,
-    "species": "Amphiprion melanopus",
-    "common_name": "Fire clownfish",
-    "family": "Pomacentridae"
+    "species": "Amphiprion frenatus",
+    "common_name": "Tomato clownfish",
+    "family": "Pomacentridae",
+    "korean_name": "토마토 클라운피쉬",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 16,
-    "species": "Amphiprion ocellaris",
-    "common_name": "Ocellaris clownfish",
+    "species": "Amphiprion melanopus",
+    "common_name": "Fire clown",
     "family": "Pomacentridae",
-    "korean_name": "오셀라리스 클라운피쉬",
-    "korean_name_source": "proposed"
+    "korean_name": "파이어크라운",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 17,
-    "species": "Amphiprion perideraion",
-    "common_name": "Pink skunk clown",
+    "species": "Amphiprion ocellaris",
+    "common_name": "Clownfish",
     "family": "Pomacentridae",
-    "korean_name": "스컹크 클라운",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "클라운피쉬",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 18,
-    "species": "Anableps anableps",
-    "common_name": "Four-eyed fish",
-    "family": "Anablepidae",
-    "korean_name": "포아이피쉬",
-    "korean_name_source": "proposed"
+    "species": "Amphiprion perideraion",
+    "common_name": "Skunk clownfish",
+    "family": "Pomacentridae",
+    "korean_name": "스컹크 클라운피쉬",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 19,
-    "species": "Aonyx cinereus",
-    "common_name": "Asian small-clawed otter",
-    "family": "Mustelidae",
-    "korean_name": "작은발톱수달",
-    "korean_name_source": "proposed"
+    "species": "Anableps anableps",
+    "common_name": "Four eyed Fish",
+    "family": "Anablepidae",
+    "korean_name": "네눈박이송사리",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 20,
-    "species": "Arapaima gigas",
-    "common_name": "Arapaima",
-    "family": "Arapaimidae",
-    "korean_name": "피라루크",
-    "korean_name_source": "aquarium_list"
+    "species": "Aonyx cinereus",
+    "common_name": "Small-clawed Otter",
+    "family": "Mustelidae",
+    "korean_name": "작은발톱수달",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 21,
-    "species": "Arothron manilensis",
-    "common_name": "Narrow-lined puffer",
-    "family": "Tetraodontidae"
+    "species": "Arapaima gigas",
+    "common_name": "Pirarucu",
+    "family": "Arapaimidae",
+    "korean_name": "피라루쿠",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 22,
-    "species": "Arothron mappa",
-    "common_name": "Map puffer",
-    "family": "Tetraodontidae"
+    "species": "Arothron manilensis",
+    "common_name": "Narrow lined puffer",
+    "family": "Tetraodontidae",
+    "korean_name": "내로우라인드 푸퍼",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 23,
-    "species": "Arothron nigropunctatus",
-    "common_name": "Blackspotted puffer",
-    "family": "Tetraodontidae"
+    "species": "Arothron mappa",
+    "common_name": "Map puffer",
+    "family": "Tetraodontidae",
+    "korean_name": "맵푸퍼",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 24,
+    "species": "Arothron nigropunctatus",
+    "common_name": "Dogface puffer",
+    "family": "Tetraodontidae",
+    "korean_name": "흑점꺼끌복",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 25,
     "species": "Astronotus ocellatus",
     "common_name": "Oscar",
     "family": "Cichlidae",
     "korean_name": "오스카",
-    "korean_name_source": "aquarium_list"
-  },
-  {
-    "index": 25,
-    "species": "Atractosteus spatula",
-    "common_name": "Platinum alligator gar",
-    "family": "Lepisosteidae",
-    "korean_name": "앨리게이터가아",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
     "index": 26,
-    "species": "Aurelia aurita",
-    "common_name": "Moon jellyfish",
-    "family": "Ulmaridae",
-    "korean_name": "보름달물해파리",
-    "korean_name_source": "proposed"
+    "species": "Atractosteus spatula",
+    "common_name": "Platinum alligator gar",
+    "family": "Lepisosteidae",
+    "korean_name": "플래티넘 엘리게이터 가피쉬",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 27,
+    "species": "Aurelia aurita",
+    "common_name": "Moon jellyfish",
+    "family": "Ulmaridae",
+    "korean_name": "보름달 물 해파리",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 28,
     "species": "Bombina orientalis",
     "common_name": "Oriental fire-bellied toad",
     "family": "Bombinatoridae",
     "korean_name": "무당개구리",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 28,
+    "index": 29,
+    "species": "Canthigaster sp.",
+    "common_name": "Canthigaster sp.",
+    "family": "Tetraodontidae",
+    "korean_name": "블루스팟복어",
+    "korean_name_source": "video_labels"
+  },
+  {
+    "index": 30,
     "species": "Canthigaster valentini",
     "common_name": "Black saddled toby",
     "family": "Tetraodontidae",
     "korean_name": "발렌티니 푸퍼",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 29,
+    "index": 31,
     "species": "Caranx ignobilis",
     "common_name": "Giant trevally",
     "family": "Carangidae",
     "korean_name": "자이언트트레벌리",
-    "korean_name_source": "aquarium_list"
-  },
-  {
-    "index": 30,
-    "species": "Carcharhinus melanopterus",
-    "common_name": "Blacktip reef shark",
-    "family": "Carcharhinidae",
-    "korean_name": "흑기흉상어",
-    "korean_name_source": "aquarium_list"
-  },
-  {
-    "index": 31,
-    "species": "Carcharias taurus",
-    "common_name": "Grey nurse shark",
-    "family": "Carchariidae",
-    "korean_name": "샌드타이거상어",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
     "index": 32,
-    "species": "Carettochelys insculpta",
-    "common_name": "Pig-nosed turtle",
-    "family": "Carettochelyidae",
-    "korean_name": "돼지코거북",
-    "korean_name_source": "proposed"
+    "species": "Carassius auratus",
+    "common_name": "Comet goldfish",
+    "family": "Cyprinidae",
+    "korean_name": "코밋",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 33,
-    "species": "Catostylus mosaicus",
-    "common_name": "Jelly blubber",
-    "family": "Catostylidae"
+    "species": "Carcharhinus melanopterus",
+    "common_name": "Black tip reef shark",
+    "family": "Carcharhinidae",
+    "korean_name": "블랙팁리프샤크",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 34,
-    "species": "Centropyge loriculus",
-    "common_name": "Flame angelfish",
-    "family": "Pomacanthidae",
-    "korean_name": "플레임엔젤",
-    "korean_name_source": "proposed"
+    "species": "Carcharhinus plumbeus",
+    "common_name": "Sandbar shark",
+    "family": "Carcharhinidae",
+    "korean_name": "샌드바샤크",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 35,
-    "species": "Ceratophrys sp.",
-    "common_name": "Pacman frog",
-    "family": "Ceratophryidae",
-    "korean_name": "뿔개구리",
-    "korean_name_source": "proposed"
+    "species": "Carcharias taurus",
+    "common_name": "Sandtiger shark",
+    "family": "Carchariidae",
+    "korean_name": "샌드타이거샤크",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 36,
-    "species": "Chaetodon auriga",
-    "common_name": "Threadfin butterflyfish",
-    "family": "Chaetodontidae",
-    "korean_name": "가시나비고기",
-    "korean_name_source": "aquarium_list"
+    "species": "Carettochelys insculpta",
+    "common_name": "Pig nosed turtle",
+    "family": "Carettochelyidae",
+    "korean_name": "돼지코거북",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 37,
-    "species": "Chaetodon lunula",
-    "common_name": "Raccoon butterflyfish",
-    "family": "Chaetodontidae",
-    "korean_name": "라쿤 나비고기",
-    "korean_name_source": "aquarium_list"
+    "species": "Catostylus mosaicus",
+    "common_name": "Color jellyfish",
+    "family": "Catostylidae",
+    "korean_name": "컬러 젤리 해파리",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 38,
-    "species": "Cheilinus undulatus",
-    "common_name": "Maori wrasse",
-    "family": "Labridae",
-    "korean_name": "험프헤드래스",
-    "korean_name_source": "aquarium_list"
+    "species": "Centropyge loriculus",
+    "common_name": "Flame angelfish",
+    "family": "Pomacanthidae",
+    "korean_name": "플레임 엔젤피시",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 39,
-    "species": "Chelodina longicollis",
-    "common_name": "Eastern long-necked turtle",
-    "family": "Chelidae"
+    "species": "Cephalopholis miniata",
+    "common_name": "Coral rock cod",
+    "family": "Serranidae",
+    "korean_name": "코랄락코드",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 40,
-    "species": "Chiloscyllium punctatum",
-    "common_name": "Brown banded bamboo shark",
-    "family": "Hemiscylliidae",
-    "korean_name": "흑점얼룩상어",
-    "korean_name_source": "aquarium_list"
+    "species": "Ceratophrys sp.",
+    "common_name": "Chacoan horned frog",
+    "family": "Ceratophryidae",
+    "korean_name": "차코뿔개구리(팩맨)",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 41,
-    "species": "Chitala ornata",
-    "common_name": "Clown knifefish",
-    "family": "Notopteridae",
-    "korean_name": "클라운나이프피시",
-    "korean_name_source": "proposed"
+    "species": "Chaetodon auriga",
+    "common_name": "Threadfin butterflyfish",
+    "family": "Chaetodontidae",
+    "korean_name": "쓰레드핀버터플라이피쉬",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 42,
+    "species": "Chaetodon lunula",
+    "common_name": "Raccoon butterfly fish",
+    "family": "Chaetodontidae",
+    "korean_name": "라쿤나비고기",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 43,
+    "species": "Chanodichthys erythropterus",
+    "common_name": "Skygazer",
+    "family": "Xenocyprididae",
+    "korean_name": "강준치",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 44,
+    "species": "Cheilinus undulatus",
+    "common_name": "Humphead wrasse",
+    "family": "Labridae",
+    "korean_name": "나폴레옹피쉬",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 45,
+    "species": "Chelodina longicollis",
+    "common_name": "Common snake necked turtles",
+    "family": "Chelidae",
+    "korean_name": "뱀목거북",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 46,
+    "species": "Chelonia mydas",
+    "common_name": "Green sea turtle",
+    "family": "Cheloniidae",
+    "korean_name": "푸른바다거북",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 47,
+    "species": "Chiloscyllium punctatum",
+    "common_name": "Brownbanded bamboo shark",
+    "family": "Hemiscylliidae",
+    "korean_name": "흑점얼룩상어",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 48,
+    "species": "Chitala ornata",
+    "common_name": "Indian knife",
+    "family": "Notopteridae",
+    "korean_name": "인디언나이프",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 49,
     "species": "Choerodon fasciatus",
     "common_name": "Harlequin tuskfish",
     "family": "Labridae",
     "korean_name": "할리퀸 터스크",
-    "korean_name_source": "aquarium_list"
-  },
-  {
-    "index": 43,
-    "species": "Chromis viridis",
-    "common_name": "Blue-green chromis",
-    "family": "Pomacentridae",
-    "korean_name": "그린크로미스",
-    "korean_name_source": "aquarium_list"
-  },
-  {
-    "index": 44,
-    "species": "Chrysaora colorata",
-    "common_name": "Purple-striped jelly",
-    "family": "Pelagiidae"
-  },
-  {
-    "index": 45,
-    "species": "Chrysaora pacifica",
-    "common_name": "Japanese sea nettle",
-    "family": "Pelagiidae"
-  },
-  {
-    "index": 46,
-    "species": "Chrysiptera parasema",
-    "common_name": "Yellowtail Blue Damsel",
-    "family": "Pomacentridae",
-    "korean_name": "엘로우테일 블루담셀",
-    "korean_name_source": "aquarium_list"
-  },
-  {
-    "index": 47,
-    "species": "Chrysiptera springeri",
-    "common_name": "Springer's damselfish",
-    "family": "Pomacentridae"
-  },
-  {
-    "index": 48,
-    "species": "Cichla ocellaris",
-    "common_name": "Butterfly peacock bass",
-    "family": "Cichlidae",
-    "korean_name": "피콕배스",
-    "korean_name_source": "proposed"
-  },
-  {
-    "index": 49,
-    "species": "Colossoma macropomum",
-    "common_name": "Black pacu",
-    "family": "Serrasalmidae",
-    "korean_name": "파쿠",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
     "index": 50,
-    "species": "Coreoleuciscus splendidus",
-    "common_name": "Korean splendid dace",
-    "family": "Gobionidae",
-    "korean_name": "쉬리",
-    "korean_name_source": "proposed"
+    "species": "Chromileptes altivelis",
+    "common_name": "Humpback grouper",
+    "family": "Serranidae",
+    "korean_name": "팬더그루퍼",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 51,
-    "species": "Corythoichthys haematopterus",
-    "common_name": "Messmate pipefish",
-    "family": "Syngnathidae"
+    "species": "Chromis viridis",
+    "common_name": "Green chromis",
+    "family": "Pomacentridae",
+    "korean_name": "그린크로미스",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 52,
+    "species": "Chromobotia macracanthus",
+    "common_name": "Clown loach",
+    "family": "Botiidae",
+    "korean_name": "클라운로치",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 53,
+    "species": "Chrysaora colorata",
+    "common_name": "Purple-striped jellyfish",
+    "family": "Pelagiidae",
+    "korean_name": "보라 줄무늬 해파리",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 54,
+    "species": "Chrysaora pacifica",
+    "common_name": "Japanese sea nettle",
+    "family": "Pelagiidae",
+    "korean_name": "제패니즈 씨네틀",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 55,
+    "species": "Chrysiptera cyanea",
+    "common_name": "Sapphire devil (Blue damsel)",
+    "family": "Pomacentridae",
+    "korean_name": "블루담셀",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 56,
+    "species": "Chrysiptera parasema",
+    "common_name": "Springer's Blue Damsel",
+    "family": "Pomacentridae",
+    "korean_name": "스프링거스 블루 담셀",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 57,
+    "species": "Cichla ocellaris",
+    "common_name": "Peacock bass",
+    "family": "Cichlidae",
+    "korean_name": "아이스팟",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 58,
+    "species": "Cichlidae hybrid",
+    "common_name": "Blood parrot cichlid",
+    "family": "Cichlidae",
+    "korean_name": "혈앵무",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 59,
+    "species": "Colossoma macropomum",
+    "common_name": "Pacu",
+    "family": "Serrasalmidae",
+    "korean_name": "파쿠",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 60,
+    "species": "Coreoleuciscus splendidus",
+    "common_name": "Korean shinner",
+    "family": "Gobionidae",
+    "korean_name": "쉬리",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 61,
+    "species": "Corydoras sterbai",
+    "common_name": "Sterba's cory",
+    "family": "Callichthyidae",
+    "korean_name": "스티바이코리도라스",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 62,
+    "species": "Corythoichthys haematopterus",
+    "common_name": "Reef pipefish",
+    "family": "Syngnathidae",
+    "korean_name": "리프 파이프피쉬",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 63,
     "species": "Crocodylus siamensis",
     "common_name": "Siamese crocodile",
     "family": "Crocodylidae",
     "korean_name": "샴악어",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 53,
-    "species": "Cromileptes altivelis",
-    "common_name": "Humpback grouper",
-    "family": "Serranidae"
-  },
-  {
-    "index": 54,
+    "index": 64,
     "species": "Crossocheilus oblongus",
     "common_name": "Siamese algae eater",
     "family": "Cyprinidae",
-    "korean_name": "샴 알지이터",
-    "korean_name_source": "proposed"
+    "korean_name": "플라잉폭스",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 55,
+    "index": 65,
+    "species": "Cybister brevis",
+    "common_name": "Black diving beetle",
+    "family": "Dytiscidae",
+    "korean_name": "검정물방개",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 66,
     "species": "Cyphotilapia frontosa",
-    "common_name": "Humphead cichlid",
-    "family": "Cichlidae"
+    "common_name": "Humphead",
+    "family": "Cichlidae",
+    "korean_name": "프론토사",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 56,
+    "index": 67,
     "species": "Cyprinus carpio",
-    "common_name": "Common carp",
+    "common_name": "Fancy carp",
     "family": "Cyprinidae",
-    "korean_name": "잉어",
-    "korean_name_source": "proposed"
+    "korean_name": "비단잉어",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 57,
-    "species": "Cyprinus carpio longfin",
-    "common_name": "Longfin koi",
+    "index": 68,
+    "species": "Cyprinus carpio hybrid",
+    "common_name": "Butterfly carp",
     "family": "Cyprinidae",
     "korean_name": "긴날개비단잉어",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 58,
+    "index": 69,
     "species": "Cyprinus carpio nudus",
     "common_name": "Leather carp",
     "family": "Cyprinidae",
     "korean_name": "향어",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 59,
+    "index": 70,
     "species": "Cyprinus rubrofuscus",
-    "common_name": "Koi (Amur carp)",
+    "common_name": "Common carp",
     "family": "Cyprinidae",
-    "korean_name": "비단잉어",
-    "korean_name_source": "proposed"
+    "korean_name": "잉어",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 60,
+    "index": 71,
     "species": "Dascyllus aruanus",
-    "common_name": "Whitetail dascyllus",
-    "family": "Pomacentridae"
+    "common_name": "Three stripe damsel",
+    "family": "Pomacentridae",
+    "korean_name": "쓰리스트라이프담셀",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 61,
+    "index": 72,
     "species": "Dascyllus trimaculatus",
     "common_name": "Domino damsel",
     "family": "Pomacentridae",
-    "korean_name": "세동가리돔",
-    "korean_name_source": "proposed"
+    "korean_name": "도미노댐샐",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 62,
+    "index": 73,
     "species": "Dasyatis matsubarai",
     "common_name": "Pitted stingray",
     "family": "Dasyatidae",
     "korean_name": "흑가오리",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 63,
-    "species": "Dawkinsia denisonii",
-    "common_name": "Red line torpedo barb",
-    "family": "Cyprinidae",
-    "korean_name": "레드라인 토피도 바브",
-    "korean_name_source": "proposed"
-  },
-  {
-    "index": 64,
-    "species": "Diodon holocanthus",
-    "common_name": "Long-spine porcupinefish",
-    "family": "Diodontidae",
-    "korean_name": "가시복",
-    "korean_name_source": "aquarium_list"
-  },
-  {
-    "index": 65,
+    "index": 74,
     "species": "Diodon liturosus",
     "common_name": "Black-blotched porcupinefish",
-    "family": "Diodontidae"
+    "family": "Diodontidae",
+    "korean_name": "블랙블로치드 포큐파인",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 66,
+    "index": 75,
     "species": "Electrophorus electricus",
     "common_name": "Electric eel",
     "family": "Gymnotidae",
     "korean_name": "전기뱀장어",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 67,
+    "index": 76,
     "species": "Emydura subglobosa",
-    "common_name": "Red-bellied short-necked turtle",
-    "family": "Chelidae"
+    "common_name": "Pink bellied side neck turtle",
+    "family": "Chelidae",
+    "korean_name": "핑크벨리 사이드넥 터틀",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 68,
+    "index": 77,
     "species": "Entacmaea quadricolor",
     "common_name": "Bubble-tip anemone",
-    "family": "Actiniidae"
+    "family": "Actiniidae",
+    "korean_name": "버블 말미잘",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 69,
+    "index": 78,
     "species": "Enteroctopus dofleini",
-    "common_name": "Giant Pacific octopus",
+    "common_name": "Giant pacific octopus",
     "family": "Enteroctopodidae",
     "korean_name": "대문어",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 70,
+    "index": 79,
     "species": "Epinephelus lanceolatus",
     "common_name": "Giant grouper",
     "family": "Epinephelidae",
-    "korean_name": "대왕바리",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "자이언트그루퍼",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 71,
-    "species": "Erythroculter erythropterus",
-    "common_name": "Predatory carp",
-    "family": "Xenocyprididae",
-    "korean_name": "강준치",
-    "korean_name_source": "proposed"
+    "index": 80,
+    "species": "Franciscodoras marmoratus",
+    "common_name": "Mottled franciscan",
+    "family": "Doradidae",
+    "korean_name": "가죽메기",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 72,
+    "index": 81,
     "species": "Gnathanodon speciosus",
     "common_name": "Golden trevally",
     "family": "Carangidae",
     "korean_name": "골든트레발리",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 73,
+    "index": 82,
     "species": "Gobiodon okinawae",
-    "common_name": "Yellow clown goby",
-    "family": "Gobiidae"
+    "common_name": "Yellow coralgoby",
+    "family": "Gobiidae",
+    "korean_name": "옐로우 크라운 고비",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 74,
+    "index": 83,
     "species": "Gomphosus varius",
     "common_name": "Bird wrasse",
     "family": "Labridae",
-    "korean_name": "버드레쓰",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "버드래스",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 75,
+    "index": 84,
     "species": "Gorgasia preclara",
-    "common_name": "Splendid garden eel",
+    "common_name": "Garden eel",
     "family": "Congridae",
-    "korean_name": "줄무늬정원장어",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "가든일",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 76,
+    "index": 85,
     "species": "Gymnothorax favagineus",
     "common_name": "Honeycomb moray",
     "family": "Muraenidae",
-    "korean_name": "벌집 곰치",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "벌집곰치",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 77,
+    "index": 86,
     "species": "Gymnothorax javanicus",
     "common_name": "Giant moray",
-    "family": "Muraenidae"
+    "family": "Muraenidae",
+    "korean_name": "자이언트 모레이",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 78,
+    "index": 87,
     "species": "Gymnothorax moringa",
-    "common_name": "Spotted moray",
-    "family": "Muraenidae"
+    "common_name": "Blackspot Moray",
+    "family": "Muraenidae",
+    "korean_name": "블랙스팟 모레이",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 79,
-    "species": "Gyrinocheilus aymonieri",
-    "common_name": "Chinese algae eater",
-    "family": "Gyrinocheilidae",
-    "korean_name": "알지이터",
-    "korean_name_source": "proposed"
-  },
-  {
-    "index": 80,
+    "index": 88,
     "species": "Hemibarbus labeo",
     "common_name": "Steed barbel",
     "family": "Gobionidae",
     "korean_name": "누치",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 81,
+    "index": 89,
     "species": "Hemibarbus mylodon",
     "common_name": "Korean spotted barbel",
     "family": "Gobionidae",
     "korean_name": "어름치",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 82,
+    "index": 90,
     "species": "Hemiscyllium ocellatum",
-    "common_name": "Epaulette shark",
+    "common_name": "Epaulette Shark",
     "family": "Hemiscylliidae",
-    "korean_name": "에퍼렛 샤크",
-    "korean_name_source": "proposed"
+    "korean_name": "견장상어",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 83,
+    "index": 91,
     "species": "Hemitaurichthys polylepis",
     "common_name": "Pyramid butterflyfish",
     "family": "Chaetodontidae",
     "korean_name": "피라미드 버터플라이피시",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 84,
+    "index": 92,
+    "species": "Hemitrygon akajei",
+    "common_name": "Red stingray",
+    "family": "Dasyatidae",
+    "korean_name": "노랑가오리",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 93,
     "species": "Heniochus acuminatus",
     "common_name": "Longfin bannerfish",
     "family": "Chaetodontidae",
     "korean_name": "두동가리돔",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 85,
+    "index": 94,
     "species": "Heteractis magnifica",
-    "common_name": "Magnificent sea anemone",
-    "family": "Stichodactylidae"
+    "common_name": "Ritteri anemone",
+    "family": "Stichodactylidae",
+    "korean_name": "리트리 말미잘",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 86,
+    "index": 95,
     "species": "Heteroconger hassi",
     "common_name": "Spotted garden eel",
     "family": "Congridae",
     "korean_name": "점박이정원장어",
-    "korean_name_source": "aquarium_list"
-  },
-  {
-    "index": 87,
-    "species": "Heterodontus francisci",
-    "common_name": "Horn shark",
-    "family": "Heterodontidae"
-  },
-  {
-    "index": 88,
-    "species": "Himantura uarnak",
-    "common_name": "Honeycomb stingray",
-    "family": "Dasyatidae",
-    "korean_name": "범무늬소녀가오리",
-    "korean_name_source": "aquarium_list"
-  },
-  {
-    "index": 89,
-    "species": "Hippocampus abdominalis",
-    "common_name": "Pot-bellied seahorse",
-    "family": "Syngnathidae",
-    "korean_name": "빅벨리해마",
-    "korean_name_source": "aquarium_list"
-  },
-  {
-    "index": 90,
-    "species": "Hippocampus barbouri",
-    "common_name": "Barbour's seahorse",
-    "family": "Syngnathidae"
-  },
-  {
-    "index": 91,
-    "species": "Hippocampus erectus",
-    "common_name": "Lined Seahorse",
-    "family": "Syngnathidae",
-    "korean_name": "라인드해마",
-    "korean_name_source": "aquarium_list"
-  },
-  {
-    "index": 92,
-    "species": "Hippocampus reidi",
-    "common_name": "Longsnout seahorse",
-    "family": "Syngnathidae",
-    "korean_name": "롱스나웃 해마",
-    "korean_name_source": "proposed"
-  },
-  {
-    "index": 93,
-    "species": "Hippocampus whitei",
-    "common_name": "White's seahorse",
-    "family": "Syngnathidae"
-  },
-  {
-    "index": 94,
-    "species": "Holacanthus ciliaris",
-    "common_name": "Queen angelfish",
-    "family": "Pomacanthidae",
-    "korean_name": "퀸엔젤",
-    "korean_name_source": "proposed"
-  },
-  {
-    "index": 95,
-    "species": "Hoplisoma sterbai",
-    "common_name": "Sterba's corydoras",
-    "family": "Callichthyidae",
-    "korean_name": "스터바이 코리도라스",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
     "index": 96,
-    "species": "Iguana iguana",
-    "common_name": "Green iguana",
-    "family": "Iguanidae",
-    "korean_name": "그린이구아나",
-    "korean_name_source": "proposed"
+    "species": "Heterodontus francisci",
+    "common_name": "Horn shark",
+    "family": "Heterodontidae",
+    "korean_name": "혼샤크",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 97,
-    "species": "Labidochromis caeruleus",
-    "common_name": "Electric Yellow Cichlid",
-    "family": "Cichlidae",
-    "korean_name": "바나나시클리드",
-    "korean_name_source": "aquarium_list"
+    "species": "Himantura uarnak",
+    "common_name": "Honey comb stingray",
+    "family": "Dasyatidae",
+    "korean_name": "범무늬소녀가오리",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 98,
-    "species": "Labroides dimidiatus",
-    "common_name": "Cleaner wrasse",
-    "family": "Labridae",
-    "korean_name": "청소놀래기",
-    "korean_name_source": "aquarium_list"
+    "species": "Hippocampus abdominalis",
+    "common_name": "Big belly seahorse",
+    "family": "Syngnathidae",
+    "korean_name": "빅벨리 해마",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 99,
-    "species": "Lactoria cornuta",
-    "common_name": "Longhorn cowfish",
-    "family": "Ostraciidae",
-    "korean_name": "뿔복",
-    "korean_name_source": "proposed"
+    "species": "Hippocampus barbouri",
+    "common_name": "Barbour's seahorse",
+    "family": "Syngnathidae",
+    "korean_name": "바버해마",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 100,
-    "species": "Lebbeus groenlandicus",
-    "common_name": "Spiny lebbeid",
-    "family": "Thoridae"
+    "species": "Hippocampus erectus",
+    "common_name": "Lined Seahorse",
+    "family": "Syngnathidae",
+    "korean_name": "라인드 해마",
+    "korean_name_source": "species_csv"
   },
   {
     "index": 101,
+    "species": "Hippocampus reidi",
+    "common_name": "Long-snout seahorse",
+    "family": "Syngnathidae",
+    "korean_name": "긴주둥이해마",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 102,
+    "species": "Hippocampus whitei",
+    "common_name": "White's seahorse",
+    "family": "Syngnathidae",
+    "korean_name": "화이트해마",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 103,
+    "species": "Hippolytidae",
+    "common_name": "Blood red fire shrimp",
+    "family": "Hippolytidae",
+    "korean_name": "청소 새우",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 104,
+    "species": "Holacanthus ciliaris",
+    "common_name": "Queen angelfish",
+    "family": "Pomacanthidae",
+    "korean_name": "퀸엔젤피쉬",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 105,
+    "species": "Holocentridae sp.",
+    "common_name": "Squirrel fish",
+    "family": "Holocentridae",
+    "korean_name": "다람쥐물고기",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 106,
+    "species": "Iguana iguana",
+    "common_name": "Iguana",
+    "family": "Iguanidae",
+    "korean_name": "이구아나",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 107,
+    "species": "Koreocobitis rotundicaudata",
+    "common_name": "White nose loach",
+    "family": "Cobitidae",
+    "korean_name": "새코미꾸리",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 108,
+    "species": "Labidochromis caeruleus",
+    "common_name": "Malawi cichlids",
+    "family": "Cichlidae",
+    "korean_name": "말라위 시클리드",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 109,
+    "species": "Labroides dimidiatus",
+    "common_name": "Bluestreak cleaner wrasse",
+    "family": "Labridae",
+    "korean_name": "청소놀래기",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 110,
+    "species": "Laccotrephes japonensis",
+    "common_name": "Water scorpion",
+    "family": "Nepidae",
+    "korean_name": "장구애비",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 111,
+    "species": "Lactoria cornuta",
+    "common_name": "Cowfish",
+    "family": "Ostraciidae",
+    "korean_name": "뿔복",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 112,
+    "species": "Lebbeus groenlandicus",
+    "common_name": "Spiny lebbeid Shrimp",
+    "family": "Thoridae",
+    "korean_name": "가시배새우",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 113,
     "species": "Leiocassis longirostris",
     "common_name": "Longsnout catfish",
     "family": "Bagridae",
     "korean_name": "종어",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 102,
+    "index": 114,
     "species": "Lepomis macrochirus",
     "common_name": "Bluegill",
     "family": "Centrarchidae",
     "korean_name": "블루길",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 103,
+    "index": 115,
     "species": "Leporinus fasciatus",
     "common_name": "Banded leporinus",
     "family": "Anostomidae",
-    "korean_name": "밴디드 레포리누스",
-    "korean_name_source": "proposed"
+    "korean_name": "밴디드 레포리너스",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 104,
+    "index": 116,
     "species": "Lithobates catesbeianus",
     "common_name": "American bullfrog",
     "family": "Ranidae",
     "korean_name": "황소개구리",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 105,
+    "index": 117,
     "species": "Litoria caerulea",
-    "common_name": "White's tree frog",
-    "family": "Pelodryadidae"
+    "common_name": "White tree frog",
+    "family": "Pelodryadidae",
+    "korean_name": "화이트 트리 프로그",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 106,
+    "index": 118,
+    "species": "Loricariidae sp.",
+    "common_name": "Butterfly pleco",
+    "family": "Loricariidae",
+    "korean_name": "나비비파",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 119,
     "species": "Lutjanus kasmira",
-    "common_name": "Bluelined snapper",
+    "common_name": "Bluestripe snapper",
     "family": "Lutjanidae",
     "korean_name": "블루라인스내퍼",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 107,
+    "index": 120,
     "species": "Macrochelys temminckii",
     "common_name": "Alligator snapping turtle",
     "family": "Chelydridae",
     "korean_name": "악어거북",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 108,
+    "index": 121,
+    "species": "Macrodactyla doreensis",
+    "common_name": "Long tentacle anemone",
+    "family": "Actiniidae",
+    "korean_name": "롱텐타클아네모네",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 122,
     "species": "Mastigias papua",
-    "common_name": "Spotted lagoon jelly",
-    "family": "Mastigiidae"
+    "common_name": "Spotted jellyfish",
+    "family": "Mastigiidae",
+    "korean_name": "점박이 라군 해파리",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 109,
-    "species": "Maylandia estherae",
-    "common_name": "Red zebra cichlid",
-    "family": "Cichlidae",
-    "korean_name": "레드 제브라 시클리드",
-    "korean_name_source": "proposed"
-  },
-  {
-    "index": 110,
-    "species": "Megalops atlanticus",
-    "common_name": "Atlantic tarpon",
-    "family": "Megalopidae",
-    "korean_name": "타폰",
-    "korean_name_source": "proposed"
-  },
-  {
-    "index": 111,
+    "index": 123,
     "species": "Melichthys vidua",
-    "common_name": "Pinktail triggerfish",
-    "family": "Balistidae"
+    "common_name": "Pinktail trigger",
+    "family": "Balistidae",
+    "korean_name": "핑크테일트리거",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 112,
+    "index": 124,
+    "species": "Metriaclima estherae",
+    "common_name": "Red Cichlid",
+    "family": "Cichlidae",
+    "korean_name": "레드시클리드",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 125,
     "species": "Microcanthus strigatus",
     "common_name": "Stripey",
     "family": "Microcanthidae",
     "korean_name": "범돔",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 113,
+    "index": 126,
     "species": "Micropterus salmoides",
     "common_name": "Largemouth bass",
     "family": "Centrarchidae",
-    "korean_name": "큰입배스",
-    "korean_name_source": "proposed"
+    "korean_name": "배스",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 114,
-    "species": "Monocentris japanica",
-    "common_name": "Japanese pineconefish",
+    "index": 127,
+    "species": "Monocentris japonica",
+    "common_name": "Pineconefish",
     "family": "Monocentridae",
     "korean_name": "철갑둥어",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 115,
+    "index": 128,
     "species": "Monodactylus argenteus",
     "common_name": "Silver moony",
     "family": "Monodactylidae",
     "korean_name": "모노닥",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 116,
-    "species": "Mugil cephalus",
-    "common_name": "Flathead grey mullet",
-    "family": "Mugilidae",
-    "korean_name": "숭어",
-    "korean_name_source": "proposed"
-  },
-  {
-    "index": 117,
+    "index": 129,
     "species": "Myripristis vittata",
-    "common_name": "Whitetip soldierfish",
-    "family": "Holocentridae"
+    "common_name": "Soldierfish",
+    "family": "Holocentridae",
+    "korean_name": "솔저피쉬",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 118,
+    "index": 130,
     "species": "Naso lituratus",
     "common_name": "Orange spine surgeonfish",
     "family": "Acanthuridae",
     "korean_name": "나소탱",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 119,
+    "index": 131,
     "species": "Naso unicornis",
-    "common_name": "Bluespine unicorn tang",
+    "common_name": "Bluespine unicorntang",
     "family": "Acanthuridae",
-    "korean_name": "유니콘탱",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "블루스핀유니콘탱",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 120,
+    "index": 132,
     "species": "Naso vlamingii",
     "common_name": "Bignose unicornfish",
     "family": "Acanthuridae",
     "korean_name": "블라밍기",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 121,
+    "index": 133,
     "species": "Nebrius ferrugineus",
     "common_name": "Tawny nurse shark",
-    "family": "Ginglymostomatidae"
+    "family": "Ginglymostomatidae",
+    "korean_name": "토니너스샤크",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 122,
+    "index": 134,
+    "species": "Nemateleotris decora",
+    "common_name": "Elegant firefish",
+    "family": "Microdesmidae",
+    "korean_name": "퍼플고비",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 135,
     "species": "Nemateleotris magnifica",
     "common_name": "Fire goby",
     "family": "Gobiidae",
     "korean_name": "파이어고비",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 123,
+    "index": 136,
     "species": "Nimbochromis venustus",
     "common_name": "Giraffe cichlid",
     "family": "Cichlidae",
-    "korean_name": "비너스터스 시클리드",
-    "korean_name_source": "proposed"
+    "korean_name": "비너스투스시클리드",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 124,
+    "index": 137,
     "species": "Nipponocypris temminckii",
     "common_name": "Dark chub",
     "family": "Xenocyprididae",
     "korean_name": "갈겨니",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 125,
+    "index": 138,
     "species": "Odontobutis interrupta",
-    "common_name": "Korean dark sleeper",
+    "common_name": "Dark sleeper",
     "family": "Odontobutidae",
     "korean_name": "얼룩동사리",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 126,
+    "index": 139,
     "species": "Opsariichthys platypus",
     "common_name": "Pale chub",
     "family": "Xenocyprididae",
     "korean_name": "피라미",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 127,
+    "index": 140,
+    "species": "Orectolobus maculatus",
+    "common_name": "Spotted wobbegong",
+    "family": "Orectolobidae",
+    "korean_name": "와베공",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 141,
     "species": "Osphronemus gourami",
-    "common_name": "Giant gourami",
+    "common_name": "Albino giant gourami",
     "family": "Osphronemidae",
-    "korean_name": "자이언트 구라미",
-    "korean_name_source": "proposed"
+    "korean_name": "알비노 자이언트 구라미",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 128,
+    "index": 142,
     "species": "Osteoglossum bicirrhosum",
     "common_name": "Arowana",
     "family": "Osteoglossidae",
     "korean_name": "실버아로와나",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 129,
+    "index": 143,
     "species": "Ostorhinchus compressus",
-    "common_name": "Ochre-striped cardinalfish",
-    "family": "Apogonidae"
+    "common_name": "Blue eye cardinalfish",
+    "family": "Apogonidae",
+    "korean_name": "블루아이카디널피쉬",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 130,
+    "index": 144,
     "species": "Oxycirrhites typus",
     "common_name": "Longnose hawkfish",
     "family": "Cirrhitidae",
-    "korean_name": "롱노즈 호크피쉬",
-    "korean_name_source": "proposed"
+    "korean_name": "롱노즈호크피쉬",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 131,
+    "index": 145,
     "species": "Oxydoras niger",
-    "common_name": "Ripsaw catfish",
+    "common_name": "Niger catfish",
     "family": "Doradidae",
-    "korean_name": "옥시도라스 니거",
-    "korean_name_source": "proposed"
+    "korean_name": "옥시도라스",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 132,
+    "index": 146,
     "species": "Oxymonacanthus longirostris",
-    "common_name": "Harlequin filefish",
-    "family": "Monacanthidae"
+    "common_name": "Orange spotted filefish",
+    "family": "Monacanthidae",
+    "korean_name": "오렌지스팟 파일피쉬",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 133,
+    "index": 147,
     "species": "Pangasianodon hypophthalmus",
-    "common_name": "Iridescent shark",
+    "common_name": "Albino iridescent shark",
     "family": "Pangasiidae",
-    "korean_name": "가이양",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "알비노 가이앙",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 134,
+    "index": 148,
     "species": "Pangasius sanitwongsei",
-    "common_name": "Giant pangasius",
-    "family": "Pangasiidae"
+    "common_name": "Paroon shark",
+    "family": "Pangasiidae",
+    "korean_name": "자이언트 팡가시우스",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 135,
+    "index": 149,
     "species": "Paracanthurus hepatus",
-    "common_name": "Palette surgeonfish",
+    "common_name": "Blue tang",
     "family": "Acanthuridae",
     "korean_name": "블루탱",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 136,
+    "index": 150,
     "species": "Paracheirodon innesi",
     "common_name": "Neon tetra",
     "family": "Acestrorhamphidae",
     "korean_name": "네온테트라",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 137,
+    "index": 151,
     "species": "Paracirrhites arcatus",
     "common_name": "Arc-eye hawkfish",
-    "family": "Cirrhitidae"
+    "family": "Cirrhitidae",
+    "korean_name": "아크아이 호크피쉬",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 138,
+    "index": 152,
     "species": "Pelophylax nigromaculatus",
     "common_name": "Black-spotted pond frog",
     "family": "Ranidae",
     "korean_name": "참개구리",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 139,
+    "index": 153,
     "species": "Phenacogrammus interruptus",
     "common_name": "Congo tetra",
     "family": "Alestidae",
     "korean_name": "콩고테트라",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 140,
+    "index": 154,
     "species": "Phoca vitulina",
     "common_name": "Harbor seal",
     "family": "Phocidae",
-    "korean_name": "잔점박이물범",
-    "korean_name_source": "proposed"
+    "korean_name": "참물범",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 141,
+    "index": 155,
     "species": "Phoxinus kumgangensis",
-    "common_name": "Geumgang fat minnow",
+    "common_name": "Kumkang fatminnow",
     "family": "Leuciscidae",
     "korean_name": "금강모치",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 142,
+    "index": 156,
     "species": "Phractocephalus hemioliopterus",
-    "common_name": "Red tail cat fish",
+    "common_name": "Red tail catfish",
     "family": "Pimelodidae",
-    "korean_name": "레드테일 캣피쉬",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "레드테일캣피쉬",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 143,
+    "index": 157,
     "species": "Phyllopteryx taeniolatus",
-    "common_name": "Weedy sea dragon",
+    "common_name": "Weedy seadragon",
     "family": "Syngnathidae",
-    "korean_name": "풀잎해룡",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "위디 해룡",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 144,
+    "index": 158,
     "species": "Platax orbicularis",
     "common_name": "Orbicular batfish",
-    "family": "Ephippidae"
+    "family": "Ephippidae",
+    "korean_name": "오비큘레이트뱃피쉬",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 145,
+    "index": 159,
     "species": "Platax teira",
     "common_name": "Longfin batfish",
     "family": "Ephippidae",
-    "korean_name": "제비활치",
-    "korean_name_source": "proposed"
+    "korean_name": "깃털제비활치",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 146,
+    "index": 160,
+    "species": "Plectorhinchus chaetodonoides",
+    "common_name": "Harlequin sweetlips",
+    "family": "Serranidae",
+    "korean_name": "할리퀸스윗립",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 161,
+    "species": "Plectropomus leopardus",
+    "common_name": "Leopard coral grouper (Coral trout)",
+    "family": "Serranidae",
+    "korean_name": "코랄트롯",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 162,
     "species": "Pomacanthus annularis",
-    "common_name": "Bluering angelfish",
+    "common_name": "Blue-ringed Angelfish",
     "family": "Pomacanthidae",
-    "korean_name": "블루링 엔젤",
-    "korean_name_source": "proposed"
+    "korean_name": "블루링엔젤피쉬",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 147,
+    "index": 163,
     "species": "Pomacanthus imperator",
     "common_name": "Emperor angelfish",
-    "family": "Pomacanthidae"
-  },
-  {
-    "index": 148,
-    "species": "Pomacanthus maculosus",
-    "common_name": "Yellowbar angelfish",
     "family": "Pomacanthidae",
-    "korean_name": "옐로우바 엔젤",
-    "korean_name_source": "proposed"
+    "korean_name": "엠페러엔젤피쉬",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 149,
+    "index": 164,
+    "species": "Pomacanthus maculosus",
+    "common_name": "Yellow bar angelfish",
+    "family": "Pomacanthidae",
+    "korean_name": "블루문엔젤",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 165,
     "species": "Pomacanthus paru",
     "common_name": "French angelfish",
     "family": "Pomacanthidae",
     "korean_name": "프렌치엔젤 피쉬",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 150,
+    "index": 166,
     "species": "Pomacanthus semicirculatus",
     "common_name": "Koran angelfish",
     "family": "Pomacanthidae",
     "korean_name": "코란엔젤피쉬",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 151,
+    "index": 167,
     "species": "Potamotrygon leopoldi",
-    "common_name": "White-blotched river stingray",
+    "common_name": "Black diamond ray",
     "family": "Potamotrygonidae",
-    "korean_name": "블랙다이아몬드가오리",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "블랙다이아몬드레이",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 152,
+    "index": 168,
     "species": "Potamotrygon motoro",
     "common_name": "Ocellate river stingray",
     "family": "Potamotrygonidae",
     "korean_name": "모토로가오리",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 153,
+    "index": 169,
+    "species": "Protoreaster nodosus",
+    "common_name": "Chocolate chip sea star",
+    "family": "Oreasteridae",
+    "korean_name": "초코칩불가사리",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 170,
     "species": "Pseudobatos productus",
-    "common_name": "Shovelnose guitarfish",
+    "common_name": "Guitarfish",
     "family": "Rhinobatidae",
-    "korean_name": "쇼블노즈 기타피쉬",
-    "korean_name_source": "proposed"
+    "korean_name": "가래상어",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 154,
+    "index": 171,
     "species": "Pseudoplatystoma tigrinum",
-    "common_name": "Tiger shovelnose catfish",
-    "family": "Pimelodidae"
+    "common_name": "Tiger Shovelnose catfish",
+    "family": "Pimelodidae",
+    "korean_name": "타이거 쇼블노우즈 캣피쉬",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 155,
-    "species": "Pseudorasbora parva",
-    "common_name": "Stone moroko",
-    "family": "Gobionidae",
-    "korean_name": "참붕어",
-    "korean_name_source": "proposed"
-  },
-  {
-    "index": 156,
+    "index": 172,
     "species": "Pterapogon kauderni",
     "common_name": "Banggai cardinalfish",
     "family": "Apogonidae",
-    "korean_name": "방가이 카디널 피쉬",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "벵가이카디날",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 157,
-    "species": "Pterois lunulata",
-    "common_name": "Luna lionfish",
-    "family": "Scorpaenidae",
-    "korean_name": "쏠배감펭",
-    "korean_name_source": "proposed"
-  },
-  {
-    "index": 158,
+    "index": 173,
     "species": "Pterois volitans",
-    "common_name": "Red lionfish",
+    "common_name": "Lion fish",
     "family": "Scorpaenidae",
     "korean_name": "쏠배감펭",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 159,
+    "index": 174,
     "species": "Pterophyllum scalare",
-    "common_name": "Freshwater angelfish",
+    "common_name": "Angelfish",
     "family": "Cichlidae",
     "korean_name": "엔젤피쉬",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 160,
+    "index": 175,
     "species": "Pygocentrus nattereri",
     "common_name": "Red-bellied piranha",
     "family": "Serrasalmidae",
     "korean_name": "피라냐",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 161,
+    "index": 176,
     "species": "Pyxicephalus adspersus",
-    "common_name": "African bullfrog",
+    "common_name": "Pixie frog",
     "family": "Pyxicephalidae",
-    "korean_name": "아프리카황소개구리",
-    "korean_name_source": "proposed"
+    "korean_name": "픽시프록",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 162,
-    "species": "Rhina ancylostomus",
+    "index": 177,
+    "species": "Rhina ancylostoma",
     "common_name": "Bowmouth guitarfish",
     "family": "Rhinidae",
     "korean_name": "목탁수구리",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 163,
+    "index": 178,
     "species": "Rhinecanthus aculeatus",
     "common_name": "White-banded triggerfish",
     "family": "Balistidae",
     "korean_name": "피카소트리거",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 164,
+    "index": 179,
     "species": "Rhinoptera bonasus",
     "common_name": "Cownose ray",
     "family": "Rhinopteridae",
     "korean_name": "카우노즈레이",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 165,
+    "index": 180,
     "species": "Rhynchocypris steindachneri",
-    "common_name": "Steindachner's minnow",
+    "common_name": "Korean minnow",
     "family": "Leuciscidae",
     "korean_name": "버들개",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 166,
+    "index": 181,
+    "species": "Sahyadria denisonii",
+    "common_name": "Red line torpedo barb",
+    "family": "Cyprinidae",
+    "korean_name": "로즈라인 바브",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 182,
     "species": "Sarcocheilichthys nigripinnis morii",
-    "common_name": "Darkfin fat minnow",
+    "common_name": "Korean oily shinner",
     "family": "Gobionidae",
     "korean_name": "중고기",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 167,
+    "index": 183,
     "species": "Sarcophyton sp.",
     "common_name": "Leather coral",
-    "family": "Alcyoniidae"
+    "family": "Alcyoniidae",
+    "korean_name": "레더 코랄",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 168,
+    "index": 184,
     "species": "Scarus quoyi",
     "common_name": "Quoy's parrotfish",
-    "family": "Scaridae"
+    "family": "Scaridae",
+    "korean_name": "쿠오이패럿",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 169,
+    "index": 185,
     "species": "Selene vomer",
     "common_name": "Lookdown",
-    "family": "Carangidae"
+    "family": "Carangidae",
+    "korean_name": "룩다운",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 170,
+    "index": 186,
+    "species": "Siganus puellus",
+    "common_name": "Masked spinefoot",
+    "family": "Siganidae",
+    "korean_name": "래빗피쉬",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 187,
     "species": "Siganus virgatus",
-    "common_name": "Barred spinefoot",
-    "family": "Siganidae"
+    "common_name": "Double barred rabbitfish",
+    "family": "Siganidae",
+    "korean_name": "더블바래빗피쉬",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 171,
+    "index": 188,
     "species": "Siganus vulpinus",
-    "common_name": "Foxface rabbitfish",
+    "common_name": "Foxface fish",
     "family": "Siganidae",
     "korean_name": "여우독가시치",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 172,
+    "index": 189,
+    "species": "Silurus asotus",
+    "common_name": "Far Eastern catfish",
+    "family": "",
+    "korean_name": "대왕메기",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 190,
     "species": "Siniperca scherzeri",
     "common_name": "Korean mandarin fish",
     "family": "Sinipercidae",
     "korean_name": "쏘가리",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 173,
+    "index": 191,
     "species": "Sphaeramia nematoptera",
     "common_name": "Pajama cardinalfish",
     "family": "Apogonidae",
-    "korean_name": "파자마 카디널 피쉬",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "파자마카디날",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 174,
+    "index": 192,
     "species": "Spheniscus humboldti",
     "common_name": "Humboldt penguin",
     "family": "Spheniscidae",
     "korean_name": "훔볼트펭귄",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 175,
+    "index": 193,
     "species": "Squalidus gracilis majimae",
-    "common_name": "Squalidus gracilis majimae",
+    "common_name": "Slender gudgeon",
     "family": "Gobionidae",
     "korean_name": "긴몰개",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 176,
-    "species": "Stegostoma tigrinum",
+    "index": 194,
+    "species": "Stegostoma fasciatum",
     "common_name": "Zebra shark",
     "family": "Stegostomatidae",
-    "korean_name": "얼룩말상어",
-    "korean_name_source": "proposed"
+    "korean_name": "제브라상어",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 177,
+    "index": 195,
+    "species": "Stichodactyla haddoni",
+    "common_name": "Carpet anemone",
+    "family": "Stichodactylidae",
+    "korean_name": "카펫 말미잘",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 196,
     "species": "Symphorichthys spilurus",
-    "common_name": "sailfin snapper",
+    "common_name": "Sailfin snapper",
     "family": "Lutjanidae",
     "korean_name": "세일핀스내퍼",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 178,
+    "index": 197,
     "species": "Synchiropus splendidus",
     "common_name": "Mandarin fish",
     "family": "Callionymidae",
     "korean_name": "그린 만다린",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 179,
+    "index": 198,
     "species": "Tachysurus fulvidraco",
-    "common_name": "Yellowhead catfish",
+    "common_name": "Korean bullhead",
     "family": "Bagridae",
     "korean_name": "동자개",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 180,
-    "species": "Taeniurops meyeni",
-    "common_name": "Round ribbontail ray",
+    "index": 199,
+    "species": "Tachysurus koreanus",
+    "common_name": "Black bullhead",
+    "family": "Bagridae",
+    "korean_name": "눈동자개",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 200,
+    "species": "Taeniura meyeni",
+    "common_name": "Blotched fantail Ray",
     "family": "Dasyatidae",
-    "korean_name": "블랙블로치드 스팅레이",
-    "korean_name_source": "proposed"
+    "korean_name": "부채 가오리",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 181,
+    "index": 201,
     "species": "Toxotes jaculatrix",
-    "common_name": "Banded archerfish",
+    "common_name": "Archer fish",
     "family": "Toxotidae",
     "korean_name": "물총고기",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 182,
+    "index": 202,
     "species": "Trachinotus blochii",
     "common_name": "Snubnose pompano",
     "family": "Trachinotidae",
     "korean_name": "폼파노",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 183,
+    "index": 203,
+    "species": "Trachurus japonicus",
+    "common_name": "Japanese jack mackerel",
+    "family": "Carangidae",
+    "korean_name": "전갱이",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 204,
+    "species": "Triaenodon obesus",
+    "common_name": "White tip reef shark",
+    "family": "Carcharhinidae",
+    "korean_name": "화이트팁리프샤크",
+    "korean_name_source": "species_csv"
+  },
+  {
+    "index": 205,
     "species": "Triakis scyllium",
     "common_name": "Banded houndshark",
     "family": "Triakidae",
     "korean_name": "까치상어",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 184,
+    "index": 206,
     "species": "Trigonostigma heteromorpha",
     "common_name": "Harlequin rasbora",
     "family": "Danionidae",
     "korean_name": "할리퀸 라스보라",
-    "korean_name_source": "proposed"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 185,
+    "index": 207,
     "species": "Urticina piscivora",
-    "common_name": "Fish-eating anemone",
-    "family": "Actiniidae"
+    "common_name": "Fish eating anemone",
+    "family": "Actiniidae",
+    "korean_name": "해변 말미잘",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 186,
+    "index": 208,
     "species": "Xenia sp.",
-    "common_name": "Pulse coral",
-    "family": "Xeniidae"
+    "common_name": "Pumping xenia coral",
+    "family": "Xeniidae",
+    "korean_name": "펌핑제니아 코랄",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 187,
+    "index": 209,
     "species": "Zebrasoma flavescens",
     "common_name": "Yellow tang",
     "family": "Acanthuridae",
-    "korean_name": "엘로우탱",
-    "korean_name_source": "aquarium_list"
+    "korean_name": "옐로우탱",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 188,
+    "index": 210,
     "species": "Zebrasoma scopas",
     "common_name": "Brushtail tang",
     "family": "Acanthuridae",
     "korean_name": "브라운탱",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 189,
-    "species": "Zebrasoma velifer",
+    "index": 211,
+    "species": "Zebrasoma veliferum",
     "common_name": "Sailfin tang",
     "family": "Acanthuridae",
     "korean_name": "세일핀 탱",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 190,
+    "index": 212,
     "species": "Zebrasoma xanthurum",
     "common_name": "Purple tang",
     "family": "Acanthuridae",
     "korean_name": "퍼플탱",
-    "korean_name_source": "aquarium_list"
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 191,
+    "index": 213,
     "species": "Zoanthus sp.",
-    "common_name": "Zoanthid",
-    "family": "Zoanthidae"
+    "common_name": "Button coral",
+    "family": "Zoanthidae",
+    "korean_name": "버튼 코랄",
+    "korean_name_source": "species_csv"
   },
   {
-    "index": 192,
+    "index": 214,
     "species": "Zoramia leptacantha",
     "common_name": "Threadfin cardinalfish",
-    "family": "Apogonidae"
+    "family": "Apogonidae",
+    "korean_name": "쓰레드핀카디날",
+    "korean_name_source": "species_csv"
   }
 ]

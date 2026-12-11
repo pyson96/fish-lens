@@ -4,6 +4,7 @@ Make every file name in dataset/coex_aquarium/frames/<Species>/ match its folder
                   <session>_<Species>_m<k>_f<frame>_t<track>.jpg    (crop moved by hand from another video's folder)
     screenshots   ss_<Species>_<YYYYMMDD>_<HHMMSS>[_n].<ext>          ('스크린샷 2026-10-29 100157.png', any other name
                                                                      -> the file's modified time)
+    web photos    <YYMMDD>_web_<photo id>.jpg                        (web_images.py; left as they are)
 A moved video crop's manifest row is pointed at its new path, so train_crop_classifier.py labels it by the folder.
 Folders without a species in video_labels.csv / species_info.csv are reported (training would stop on them).
 
@@ -27,6 +28,7 @@ DATA = ROOT / "dataset" / "coex_aquarium"
 FRAMES = DATA / "frames"
 EXTS = {".jpg", ".jpeg", ".png"}
 VID = re.compile(r"^(\d{6})_(.+)_f(\d{6})_t(\d+)\.jpg$")
+WEB = re.compile(r"^\d{6}_web_\d+\.jpg$")
 SS = re.compile(r"^ss_(.+)_(\d{8})_(\d{6})(?:_\d+)?$")
 KR = re.compile(r"^스크린샷 (\d{4})-(\d{2})-(\d{2}) (\d{6})")
 
@@ -65,6 +67,8 @@ def main():
             if p.suffix.lower() not in EXTS:
                 continue
             new, row = None, None
+            if WEB.match(p.name):  # web_images.py photos: named by collection date + photo id, labelled by folder
+                continue
             m = VID.match(p.name)
             if m:
                 session, mid, fr, tr = m[1], m[2], int(m[3]), int(m[4])

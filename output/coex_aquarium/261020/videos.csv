@@ -15,7 +15,7 @@ video_id,file,species,group,mode,duration,sampled,static_skipped,detections,clea
 261020_Chrysler_pacifica,Chrysler pacifica.mp4,Chrysaora pacifica,jellyfish,object,39.0,167,0,702,38,77,12,0,65,1.0,31,False,
 261020_Cyprus_cardio_nudus,Cyprus cardio nudus.mp4,Cyprinus carpio nudus,fish,object,25.2,108,0,406,78,91,3,2,86,0.69,29,False,
 261020_Diodon_liturosus,Diodon liturosus.mp4,Diodon liturosus,fish,object,17.5,66,0,205,51,62,4,2,56,0.83,26,False,
-261020_Diodon_sp,Diodon sp.mp4,Diodon sp.,fish,object,18.0,77,0,143,59,35,1,0,34,0.81,27,False,
+261020_Diodon_sp,Diodon sp.mp4,Diodon liturosus,fish,object,18.0,77,0,143,59,35,1,0,34,0.81,27,False,
 261020_Entacmaea_quadricolor,Entacmaea quadricolor.mp4,Entacmaea quadricolor,anemone,object,4.3,17,0,17,1,2,1,0,1,1.0,1,False,
 261020_Entacmaea_quadricolor_2,Entacmaea quadricolor_2.mp4,Entacmaea quadricolor,anemone,object,19.2,72,0,67,53,3,1,0,2,0.98,29,False,
 261020_Gobiodon_okinawae,Gobiodon okinawae.mp4,Gobiodon okinawae,fish,object,16.3,70,0,220,138,68,3,2,63,0.48,24,False,
@@ -24,7 +24,7 @@ video_id,file,species,group,mode,duration,sampled,static_skipped,detections,clea
 261020_Holocentridae_sp,Holocentridae sp.mp4,Holocentridae sp.,fish,object,26.0,98,0,283,150,108,4,0,104,0.6,39,False,
 261020_Laconia_cormuta,Laconia cormuta.mp4,Lactoria cornuta,fish,object,22.0,83,0,116,77,16,2,0,14,0.94,33,False,
 261020_Mastigas_papua,Mastigas papua.mp4,Mastigias papua,jellyfish,object,57.2,245,0,1703,591,258,15,10,233,0.26,60,False,main cluster only 26% of detections
-261020_Myripristis_vittata,Myripristis vittata.mp4,Myripristis vittata,fish,object,13.2,57,0,116,82,33,8,3,22,0.43,20,False,
+261020_Myripristis_vittata,Myripristis vittata.mp4,Myripristis berndti,fish,object,13.2,57,0,116,82,33,8,3,22,0.43,20,False,
 261020_Ostorhinchus_compressus,Ostorhinchus compressus.mp4,Ostorhinchus compressus,fish,object,29.8,128,0,265,157,62,5,2,55,0.74,45,False,
 261020_Paracanthurus_hepatus,Paracanthurus hepatus.mp4,Paracanthurus hepatus,fish,object,45.8,196,0,769,260,203,9,2,192,0.55,60,False,
 261020_Paracirrhites_arcatus,Paracirrhites arcatus.mp4,Paracirrhites arcatus,fish,object,20.3,76,0,209,144,23,2,0,21,0.6,30,False,
