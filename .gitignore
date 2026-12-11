@@ -41,3 +41,4 @@ output/coex_aquarium/**/review.html
 output/class_patterns/
 # Feature pattern panels (dataset photos, regenerable: explain_features.py)
 output/feature_patterns/
+output/feature_patterns_v2/
