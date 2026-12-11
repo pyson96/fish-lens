@@ -1,0 +1,2226 @@
+[
+  {
+    "index": 0,
+    "species": "Abudefduf vaigiensis",
+    "family": "Pomacentridae",
+    "common_name": "Indo-Pacific sergeant",
+    "train_crops": 39,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 1,
+    "species": "Acanthurus dussumieri",
+    "family": "Acanthuridae",
+    "common_name": "Eyestripe tang",
+    "train_crops": 75,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 2,
+    "species": "Acanthurus japonicus",
+    "family": "Acanthuridae",
+    "common_name": "Powder brown tang",
+    "train_crops": 45,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 3,
+    "species": "Acanthurus leucosternon",
+    "family": "Acanthuridae",
+    "common_name": "Powder blue surgeonfish",
+    "train_crops": 162,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 4,
+    "species": "Acanthurus olivaceus",
+    "family": "Acanthuridae",
+    "common_name": "Orange shoulder tang",
+    "train_crops": 82,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 5,
+    "species": "Acanthurus xanthopterus",
+    "family": "Acanthuridae",
+    "common_name": "Yellowfin Tang",
+    "train_crops": 90,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 6,
+    "species": "Acheilognathus koreensis",
+    "family": "Acheilognathidae",
+    "common_name": "",
+    "train_crops": 81,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 7,
+    "species": "Acheilognathus lanceolatus",
+    "family": "Acheilognathidae",
+    "common_name": "",
+    "train_crops": 145,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 8,
+    "species": "Acipenser sinensis",
+    "family": "Acipenseridae",
+    "common_name": "",
+    "train_crops": 138,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 9,
+    "species": "Acreichthys tomentosus",
+    "family": "Monacanthidae",
+    "common_name": "Bristle-tail file-fish",
+    "train_crops": 53,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 10,
+    "species": "Acropora sp.",
+    "family": "Acroporidae",
+    "common_name": "",
+    "train_crops": 20,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 11,
+    "species": "Aeoliscus strigatus",
+    "family": "Centriscidae",
+    "common_name": "Razorfish",
+    "train_crops": 61,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 12,
+    "species": "Aetobatus narinari",
+    "family": "Aetobatidae",
+    "common_name": "",
+    "train_crops": 16,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 13,
+    "species": "Ambystoma mexicanum",
+    "family": "Ambystomatidae",
+    "common_name": "",
+    "train_crops": 46,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 14,
+    "species": "Amphiprion clarkii",
+    "family": "Pomacentridae",
+    "common_name": "Clark's anemonefish",
+    "train_crops": 309,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 15,
+    "species": "Amphiprion frenatus",
+    "family": "Pomacentridae",
+    "common_name": "Tomato clownfish",
+    "train_crops": 79,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 16,
+    "species": "Amphiprion melanopus",
+    "family": "Pomacentridae",
+    "common_name": "",
+    "train_crops": 63,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 17,
+    "species": "Amphiprion ocellaris",
+    "family": "Pomacentridae",
+    "common_name": "Clownanemonefish",
+    "train_crops": 790,
+    "sources": [
+      "coex",
+      "inat",
+      "web"
+    ]
+  },
+  {
+    "index": 18,
+    "species": "Amphiprion perideraion",
+    "family": "Pomacentridae",
+    "common_name": "Pink skunk clown",
+    "train_crops": 63,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 19,
+    "species": "Anableps anableps",
+    "family": "Anablepidae",
+    "common_name": "Four eyed Fish",
+    "train_crops": 54,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 20,
+    "species": "Aonyx cinereus",
+    "family": "Mustelidae",
+    "common_name": "",
+    "train_crops": 916,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 21,
+    "species": "Arapaima gigas",
+    "family": "Arapaimidae",
+    "common_name": "Arapaima",
+    "train_crops": 85,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 22,
+    "species": "Arothron manilensis",
+    "family": "Tetraodontidae",
+    "common_name": "",
+    "train_crops": 181,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 23,
+    "species": "Arothron mappa",
+    "family": "Tetraodontidae",
+    "common_name": "",
+    "train_crops": 242,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 24,
+    "species": "Arothron nigropunctatus",
+    "family": "Tetraodontidae",
+    "common_name": "",
+    "train_crops": 57,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 25,
+    "species": "Astronotus ocellatus",
+    "family": "Cichlidae",
+    "common_name": "Oscar",
+    "train_crops": 81,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 26,
+    "species": "Atractosteus spatula",
+    "family": "Lepisosteidae",
+    "common_name": "",
+    "train_crops": 56,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 27,
+    "species": "Aurelia aurita",
+    "family": "Ulmaridae",
+    "common_name": "",
+    "train_crops": 93,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 28,
+    "species": "Bombina orientalis",
+    "family": "Bombinatoridae",
+    "common_name": "",
+    "train_crops": 54,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 29,
+    "species": "Canthigaster sp.",
+    "family": "Tetraodontidae",
+    "common_name": "",
+    "train_crops": 225,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 30,
+    "species": "Canthigaster valentini",
+    "family": "Tetraodontidae",
+    "common_name": "Black saddled toby",
+    "train_crops": 39,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 31,
+    "species": "Caranx ignobilis",
+    "family": "Carangidae",
+    "common_name": "Giant trevally",
+    "train_crops": 143,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 32,
+    "species": "Carassius auratus",
+    "family": "Cyprinidae",
+    "common_name": "",
+    "train_crops": 324,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 33,
+    "species": "Carcharhinus melanopterus",
+    "family": "Carcharhinidae",
+    "common_name": "Blacktip reef shark",
+    "train_crops": 70,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 34,
+    "species": "Carcharhinus plumbeus",
+    "family": "Carcharhinidae",
+    "common_name": "",
+    "train_crops": 13,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 35,
+    "species": "Carcharias taurus",
+    "family": "Carchariidae",
+    "common_name": "Grey nurse shark",
+    "train_crops": 271,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 36,
+    "species": "Carettochelys insculpta",
+    "family": "Carettochelyidae",
+    "common_name": "",
+    "train_crops": 128,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 37,
+    "species": "Catostylus mosaicus",
+    "family": "Catostylidae",
+    "common_name": "",
+    "train_crops": 200,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 38,
+    "species": "Centropyge loriculus",
+    "family": "Pomacanthidae",
+    "common_name": "Flame angelfish",
+    "train_crops": 41,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 39,
+    "species": "Cephalopholis miniata",
+    "family": "Serranidae",
+    "common_name": "",
+    "train_crops": 21,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 40,
+    "species": "Ceratophrys sp.",
+    "family": "Ceratophryidae",
+    "common_name": "",
+    "train_crops": 20,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 41,
+    "species": "Chaetodon auriga",
+    "family": "Chaetodontidae",
+    "common_name": "Threadfin butterflyfish",
+    "train_crops": 113,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 42,
+    "species": "Chaetodon lunula",
+    "family": "Chaetodontidae",
+    "common_name": "Raccoon butterflyfish",
+    "train_crops": 114,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 43,
+    "species": "Chanodichthys erythropterus",
+    "family": "Xenocyprididae",
+    "common_name": "",
+    "train_crops": 124,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 44,
+    "species": "Cheilinus undulatus",
+    "family": "Labridae",
+    "common_name": "Maori wrasse",
+    "train_crops": 133,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 45,
+    "species": "Chelodina longicollis",
+    "family": "Chelidae",
+    "common_name": "",
+    "train_crops": 241,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 46,
+    "species": "Chelonia mydas",
+    "family": "Cheloniidae",
+    "common_name": "",
+    "train_crops": 88,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 47,
+    "species": "Chiloscyllium punctatum",
+    "family": "Hemiscylliidae",
+    "common_name": "Brown banded bamboo shark",
+    "train_crops": 156,
+    "sources": [
+      "coex",
+      "inat",
+      "web"
+    ]
+  },
+  {
+    "index": 48,
+    "species": "Chitala ornata",
+    "family": "Notopteridae",
+    "common_name": "",
+    "train_crops": 38,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 49,
+    "species": "Choerodon fasciatus",
+    "family": "Labridae",
+    "common_name": "Harleqin tuskfish",
+    "train_crops": 57,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 50,
+    "species": "Chromileptes altivelis",
+    "family": "Serranidae",
+    "common_name": "",
+    "train_crops": 16,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 51,
+    "species": "Chromis viridis",
+    "family": "Pomacentridae",
+    "common_name": "Blue-green chromis",
+    "train_crops": 90,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 52,
+    "species": "Chromobotia macracanthus",
+    "family": "Botiidae",
+    "common_name": "",
+    "train_crops": 167,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 53,
+    "species": "Chrysaora colorata",
+    "family": "Pelagiidae",
+    "common_name": "",
+    "train_crops": 314,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 54,
+    "species": "Chrysaora pacifica",
+    "family": "Pelagiidae",
+    "common_name": "",
+    "train_crops": 124,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 55,
+    "species": "Chrysiptera cyanea",
+    "family": "Pomacentridae",
+    "common_name": "",
+    "train_crops": 60,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 56,
+    "species": "Chrysiptera parasema",
+    "family": "Pomacentridae",
+    "common_name": "Yellowtail Blue Damsel",
+    "train_crops": 22,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 57,
+    "species": "Cichla ocellaris",
+    "family": "Cichlidae",
+    "common_name": "Peacock bass",
+    "train_crops": 66,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 58,
+    "species": "Cichlidae hybrid",
+    "family": "Cichlidae",
+    "common_name": "",
+    "train_crops": 410,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 59,
+    "species": "Colossoma macropomum",
+    "family": "Serrasalmidae",
+    "common_name": "Cachama",
+    "train_crops": 71,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 60,
+    "species": "Coreoleuciscus splendidus",
+    "family": "Gobionidae",
+    "common_name": "",
+    "train_crops": 36,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 61,
+    "species": "Corydoras sterbai",
+    "family": "Callichthyidae",
+    "common_name": "Stygobius",
+    "train_crops": 54,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 62,
+    "species": "Corythoichthys haematopterus",
+    "family": "Syngnathidae",
+    "common_name": "",
+    "train_crops": 187,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 63,
+    "species": "Crocodylus siamensis",
+    "family": "Crocodylidae",
+    "common_name": "",
+    "train_crops": 32,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 64,
+    "species": "Crossocheilus oblongus",
+    "family": "Cyprinidae",
+    "common_name": "Siamese algae eater",
+    "train_crops": 57,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 65,
+    "species": "Cybister brevis",
+    "family": "Dytiscidae",
+    "common_name": "",
+    "train_crops": 94,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 66,
+    "species": "Cyphotilapia frontosa",
+    "family": "Cichlidae",
+    "common_name": "",
+    "train_crops": 350,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 67,
+    "species": "Cyprinus carpio",
+    "family": "Cyprinidae",
+    "common_name": "",
+    "train_crops": 88,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 68,
+    "species": "Cyprinus carpio hybrid",
+    "family": "Cyprinidae",
+    "common_name": "",
+    "train_crops": 23,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 69,
+    "species": "Cyprinus carpio nudus",
+    "family": "Cyprinidae",
+    "common_name": "",
+    "train_crops": 29,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 70,
+    "species": "Cyprinus rubrofuscus",
+    "family": "Cyprinidae",
+    "common_name": "",
+    "train_crops": 8,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 71,
+    "species": "Dascyllus aruanus",
+    "family": "Pomacentridae",
+    "common_name": "",
+    "train_crops": 36,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 72,
+    "species": "Dascyllus trimaculatus",
+    "family": "Pomacentridae",
+    "common_name": "Domino damsel",
+    "train_crops": 40,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 73,
+    "species": "Dasyatis matsubarai",
+    "family": "Dasyatidae",
+    "common_name": "",
+    "train_crops": 45,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 74,
+    "species": "Diodon liturosus",
+    "family": "Diodontidae",
+    "common_name": "",
+    "train_crops": 159,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 75,
+    "species": "Electrophorus electricus",
+    "family": "Gymnotidae",
+    "common_name": "Electric eel",
+    "train_crops": 75,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 76,
+    "species": "Emydura subglobosa",
+    "family": "Chelidae",
+    "common_name": "",
+    "train_crops": 161,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 77,
+    "species": "Entacmaea quadricolor",
+    "family": "Actiniidae",
+    "common_name": "",
+    "train_crops": 30,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 78,
+    "species": "Enteroctopus dofleini",
+    "family": "Enteroctopodidae",
+    "common_name": "",
+    "train_crops": 272,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 79,
+    "species": "Epinephelus lanceolatus",
+    "family": "Epinephelidae",
+    "common_name": "Giant grouper",
+    "train_crops": 141,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 80,
+    "species": "Franciscodoras marmoratus",
+    "family": "Doradidae",
+    "common_name": "",
+    "train_crops": 40,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 81,
+    "species": "Gnathanodon speciosus",
+    "family": "Carangidae",
+    "common_name": "Golden trevally",
+    "train_crops": 83,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 82,
+    "species": "Gobiodon okinawae",
+    "family": "Gobiidae",
+    "common_name": "",
+    "train_crops": 24,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 83,
+    "species": "Gomphosus varius",
+    "family": "Labridae",
+    "common_name": "Bird wrasse",
+    "train_crops": 93,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 84,
+    "species": "Gorgasia preclara",
+    "family": "Congridae",
+    "common_name": "Splendid garden eel",
+    "train_crops": 50,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 85,
+    "species": "Gymnothorax favagineus",
+    "family": "Muraenidae",
+    "common_name": "Honeycomb moray",
+    "train_crops": 110,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 86,
+    "species": "Gymnothorax javanicus",
+    "family": "Muraenidae",
+    "common_name": "",
+    "train_crops": 15,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 87,
+    "species": "Gymnothorax moringa",
+    "family": "Muraenidae",
+    "common_name": "",
+    "train_crops": 82,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 88,
+    "species": "Hemibarbus labeo",
+    "family": "Gobionidae",
+    "common_name": "",
+    "train_crops": 35,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 89,
+    "species": "Hemibarbus mylodon",
+    "family": "Gobionidae",
+    "common_name": "",
+    "train_crops": 60,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 90,
+    "species": "Hemiscyllium ocellatum",
+    "family": "Hemiscylliidae",
+    "common_name": "Epaulette Shark",
+    "train_crops": 81,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 91,
+    "species": "Hemitaurichthys polylepis",
+    "family": "Chaetodontidae",
+    "common_name": "Pyramid butterflyfish",
+    "train_crops": 61,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 92,
+    "species": "Hemitrygon akajei",
+    "family": "Dasyatidae",
+    "common_name": "",
+    "train_crops": 21,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 93,
+    "species": "Heniochus acuminatus",
+    "family": "Chaetodontidae",
+    "common_name": "Longfin bannerfish",
+    "train_crops": 75,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 94,
+    "species": "Heteractis magnifica",
+    "family": "Stichodactylidae",
+    "common_name": "",
+    "train_crops": 65,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 95,
+    "species": "Heteroconger hassi",
+    "family": "Congridae",
+    "common_name": "Spotted garden eel",
+    "train_crops": 26,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 96,
+    "species": "Heterodontus francisci",
+    "family": "Heterodontidae",
+    "common_name": "",
+    "train_crops": 176,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 97,
+    "species": "Himantura uarnak",
+    "family": "Dasyatidae",
+    "common_name": "Honeycomb stingray",
+    "train_crops": 133,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 98,
+    "species": "Hippocampus abdominalis",
+    "family": "Syngnathidae",
+    "common_name": "Pot-bellied seahorse",
+    "train_crops": 505,
+    "sources": [
+      "coex",
+      "inat",
+      "web"
+    ]
+  },
+  {
+    "index": 99,
+    "species": "Hippocampus barbouri",
+    "family": "Syngnathidae",
+    "common_name": "",
+    "train_crops": 161,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 100,
+    "species": "Hippocampus erectus",
+    "family": "Syngnathidae",
+    "common_name": "Lined Seahorse",
+    "train_crops": 272,
+    "sources": [
+      "coex",
+      "inat",
+      "web"
+    ]
+  },
+  {
+    "index": 101,
+    "species": "Hippocampus reidi",
+    "family": "Syngnathidae",
+    "common_name": "Long-snout seahorse",
+    "train_crops": 51,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 102,
+    "species": "Hippocampus whitei",
+    "family": "Syngnathidae",
+    "common_name": "",
+    "train_crops": 119,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 103,
+    "species": "Hippolytidae",
+    "family": "Hippolytidae",
+    "common_name": "",
+    "train_crops": 37,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 104,
+    "species": "Holacanthus ciliaris",
+    "family": "Pomacanthidae",
+    "common_name": "Queen angelfish",
+    "train_crops": 96,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 105,
+    "species": "Holocentridae sp.",
+    "family": "Holocentridae",
+    "common_name": "",
+    "train_crops": 39,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 106,
+    "species": "Iguana iguana",
+    "family": "Iguanidae",
+    "common_name": "",
+    "train_crops": 27,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 107,
+    "species": "Koreocobitis rotundicaudata",
+    "family": "Cobitidae",
+    "common_name": "",
+    "train_crops": 102,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 108,
+    "species": "Labidochromis caeruleus",
+    "family": "Cichlidae",
+    "common_name": "Electric Yellow Cichlid",
+    "train_crops": 310,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 109,
+    "species": "Labroides dimidiatus",
+    "family": "Labridae",
+    "common_name": "Cleaner wrasse",
+    "train_crops": 90,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 110,
+    "species": "Laccotrephes japonensis",
+    "family": "Nepidae",
+    "common_name": "",
+    "train_crops": 146,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 111,
+    "species": "Lactoria cornuta",
+    "family": "Ostraciidae",
+    "common_name": "",
+    "train_crops": 22,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 112,
+    "species": "Lebbeus groenlandicus",
+    "family": "Thoridae",
+    "common_name": "",
+    "train_crops": 20,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 113,
+    "species": "Leiocassis longirostris",
+    "family": "Bagridae",
+    "common_name": "",
+    "train_crops": 101,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 114,
+    "species": "Lepomis macrochirus",
+    "family": "Centrarchidae",
+    "common_name": "",
+    "train_crops": 251,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 115,
+    "species": "Leporinus fasciatus",
+    "family": "Anostomidae",
+    "common_name": "Banded leporinus",
+    "train_crops": 75,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 116,
+    "species": "Lithobates catesbeianus",
+    "family": "Ranidae",
+    "common_name": "",
+    "train_crops": 24,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 117,
+    "species": "Litoria caerulea",
+    "family": "Pelodryadidae",
+    "common_name": "",
+    "train_crops": 36,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 118,
+    "species": "Loricariidae sp.",
+    "family": "Loricariidae",
+    "common_name": "",
+    "train_crops": 29,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 119,
+    "species": "Lutjanus kasmira",
+    "family": "Lutjanidae",
+    "common_name": "Bluelined snapper",
+    "train_crops": 144,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 120,
+    "species": "Macrochelys temminckii",
+    "family": "Chelydridae",
+    "common_name": "",
+    "train_crops": 23,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 121,
+    "species": "Macrodactyla doreensis",
+    "family": "Actiniidae",
+    "common_name": "",
+    "train_crops": 28,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 122,
+    "species": "Mastigias papua",
+    "family": "Mastigiidae",
+    "common_name": "",
+    "train_crops": 160,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 123,
+    "species": "Melichthys vidua",
+    "family": "Balistidae",
+    "common_name": "",
+    "train_crops": 31,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 124,
+    "species": "Metriaclima estherae",
+    "family": "Cichlidae",
+    "common_name": "Red Cichlid",
+    "train_crops": 73,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 125,
+    "species": "Microcanthus strigatus",
+    "family": "Microcanthidae",
+    "common_name": "Stripey",
+    "train_crops": 32,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 126,
+    "species": "Micropterus salmoides",
+    "family": "Centrarchidae",
+    "common_name": "",
+    "train_crops": 500,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 127,
+    "species": "Monocentris japonica",
+    "family": "Monocentridae",
+    "common_name": "",
+    "train_crops": 21,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 128,
+    "species": "Monodactylus argenteus",
+    "family": "Monodactylidae",
+    "common_name": "Silver moony",
+    "train_crops": 150,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 129,
+    "species": "Myripristis vittata",
+    "family": "Holocentridae",
+    "common_name": "",
+    "train_crops": 40,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 130,
+    "species": "Naso lituratus",
+    "family": "Acanthuridae",
+    "common_name": "Orange spine surgeonfish",
+    "train_crops": 92,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 131,
+    "species": "Naso unicornis",
+    "family": "Acanthuridae",
+    "common_name": "Bluespine unicorn tang",
+    "train_crops": 132,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 132,
+    "species": "Naso vlamingii",
+    "family": "Acanthuridae",
+    "common_name": "Bignose unicornfish",
+    "train_crops": 96,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 133,
+    "species": "Nebrius ferrugineus",
+    "family": "Ginglymostomatidae",
+    "common_name": "",
+    "train_crops": 25,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 134,
+    "species": "Nemateleotris decora",
+    "family": "Microdesmidae",
+    "common_name": "",
+    "train_crops": 19,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 135,
+    "species": "Nemateleotris magnifica",
+    "family": "Gobiidae",
+    "common_name": "Fire goby",
+    "train_crops": 510,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 136,
+    "species": "Nimbochromis venustus",
+    "family": "Cichlidae",
+    "common_name": "Giraffe cichlid",
+    "train_crops": 81,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 137,
+    "species": "Nipponocypris temminckii",
+    "family": "Xenocyprididae",
+    "common_name": "",
+    "train_crops": 18,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 138,
+    "species": "Odontobutis interrupta",
+    "family": "Odontobutidae",
+    "common_name": "",
+    "train_crops": 70,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 139,
+    "species": "Opsariichthys platypus",
+    "family": "Xenocyprididae",
+    "common_name": "",
+    "train_crops": 32,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 140,
+    "species": "Orectolobus maculatus",
+    "family": "Orectolobidae",
+    "common_name": "",
+    "train_crops": 14,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 141,
+    "species": "Osphronemus gourami",
+    "family": "Osphronemidae",
+    "common_name": "Giant gourami",
+    "train_crops": 100,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 142,
+    "species": "Osteoglossum bicirrhosum",
+    "family": "Osteoglossidae",
+    "common_name": "Arowana",
+    "train_crops": 94,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 143,
+    "species": "Ostorhinchus compressus",
+    "family": "Apogonidae",
+    "common_name": "",
+    "train_crops": 57,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 144,
+    "species": "Oxycirrhites typus",
+    "family": "Cirrhitidae",
+    "common_name": "Longnose hawkfish",
+    "train_crops": 83,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 145,
+    "species": "Oxydoras niger",
+    "family": "Doradidae",
+    "common_name": "Niger catfish",
+    "train_crops": 96,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 146,
+    "species": "Oxymonacanthus longirostris",
+    "family": "Monacanthidae",
+    "common_name": "",
+    "train_crops": 51,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 147,
+    "species": "Pangasianodon hypophthalmus",
+    "family": "Pangasiidae",
+    "common_name": "",
+    "train_crops": 38,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 148,
+    "species": "Pangasius sanitwongsei",
+    "family": "Pangasiidae",
+    "common_name": "",
+    "train_crops": 109,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 149,
+    "species": "Paracanthurus hepatus",
+    "family": "Acanthuridae",
+    "common_name": "Palette surgeonfish",
+    "train_crops": 316,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 150,
+    "species": "Paracheirodon innesi",
+    "family": "Acestrorhamphidae",
+    "common_name": "Neon tetra",
+    "train_crops": 19,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 151,
+    "species": "Paracirrhites arcatus",
+    "family": "Cirrhitidae",
+    "common_name": "",
+    "train_crops": 130,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 152,
+    "species": "Pelophylax nigromaculatus",
+    "family": "Ranidae",
+    "common_name": "",
+    "train_crops": 23,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 153,
+    "species": "Phenacogrammus interruptus",
+    "family": "Alestidae",
+    "common_name": "Congo tetra",
+    "train_crops": 100,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 154,
+    "species": "Phoca vitulina",
+    "family": "Phocidae",
+    "common_name": "",
+    "train_crops": 220,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 155,
+    "species": "Phoxinus kumgangensis",
+    "family": "Leuciscidae",
+    "common_name": "",
+    "train_crops": 55,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 156,
+    "species": "Phractocephalus hemioliopterus",
+    "family": "Pimelodidae",
+    "common_name": "Red tail cat fish",
+    "train_crops": 109,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 157,
+    "species": "Phyllopteryx taeniolatus",
+    "family": "Syngnathidae",
+    "common_name": "Weedy sea dragon",
+    "train_crops": 99,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 158,
+    "species": "Platax orbicularis",
+    "family": "Ephippidae",
+    "common_name": "",
+    "train_crops": 190,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 159,
+    "species": "Platax teira",
+    "family": "Ephippidae",
+    "common_name": "Longfin batfish",
+    "train_crops": 74,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 160,
+    "species": "Plectorhinchus chaetodonoides",
+    "family": "Serranidae",
+    "common_name": "",
+    "train_crops": 41,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 161,
+    "species": "Plectropomus leopardus",
+    "family": "Serranidae",
+    "common_name": "",
+    "train_crops": 30,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 162,
+    "species": "Pomacanthus annularis",
+    "family": "Pomacanthidae",
+    "common_name": "Blue-ringed Angelfish",
+    "train_crops": 69,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 163,
+    "species": "Pomacanthus imperator",
+    "family": "Pomacanthidae",
+    "common_name": "",
+    "train_crops": 71,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 164,
+    "species": "Pomacanthus maculosus",
+    "family": "Pomacanthidae",
+    "common_name": "Yellow bar angelfish",
+    "train_crops": 68,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 165,
+    "species": "Pomacanthus paru",
+    "family": "Pomacanthidae",
+    "common_name": "French angelfish",
+    "train_crops": 89,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 166,
+    "species": "Pomacanthus semicirculatus",
+    "family": "Pomacanthidae",
+    "common_name": "Koran angelfish",
+    "train_crops": 87,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 167,
+    "species": "Potamotrygon leopoldi",
+    "family": "Potamotrygonidae",
+    "common_name": "White-blotched river stingray",
+    "train_crops": 96,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 168,
+    "species": "Potamotrygon motoro",
+    "family": "Potamotrygonidae",
+    "common_name": "Ocellate river stingray",
+    "train_crops": 89,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 169,
+    "species": "Protoreaster nodosus",
+    "family": "Oreasteridae",
+    "common_name": "",
+    "train_crops": 32,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 170,
+    "species": "Pseudobatos productus",
+    "family": "Rhinobatidae",
+    "common_name": "Guitarfish",
+    "train_crops": 54,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 171,
+    "species": "Pseudoplatystoma tigrinum",
+    "family": "Pimelodidae",
+    "common_name": "",
+    "train_crops": 59,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 172,
+    "species": "Pterapogon kauderni",
+    "family": "Apogonidae",
+    "common_name": "Banggai cardinalfish",
+    "train_crops": 120,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 173,
+    "species": "Pterois volitans",
+    "family": "Scorpaenidae",
+    "common_name": "Red lionfish",
+    "train_crops": 102,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 174,
+    "species": "Pterophyllum scalare",
+    "family": "Cichlidae",
+    "common_name": "Pterophyllum scalare gold diamond",
+    "train_crops": 115,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 175,
+    "species": "Pygocentrus nattereri",
+    "family": "Serrasalmidae",
+    "common_name": "Red-bellied piranha",
+    "train_crops": 103,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 176,
+    "species": "Pyxicephalus adspersus",
+    "family": "Pyxicephalidae",
+    "common_name": "",
+    "train_crops": 83,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 177,
+    "species": "Rhina ancylostoma",
+    "family": "Rhinidae",
+    "common_name": "Bowmouth guitarfish",
+    "train_crops": 78,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 178,
+    "species": "Rhinecanthus aculeatus",
+    "family": "Balistidae",
+    "common_name": "White-banded triggerfish",
+    "train_crops": 86,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 179,
+    "species": "Rhinoptera bonasus",
+    "family": "Rhinopteridae",
+    "common_name": "Cownose ray",
+    "train_crops": 172,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 180,
+    "species": "Rhynchocypris steindachneri",
+    "family": "Leuciscidae",
+    "common_name": "",
+    "train_crops": 74,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 181,
+    "species": "Sahyadria denisonii",
+    "family": "Cyprinidae",
+    "common_name": "Red line torpedo barb",
+    "train_crops": 52,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 182,
+    "species": "Sarcocheilichthys nigripinnis morii",
+    "family": "Gobionidae",
+    "common_name": "",
+    "train_crops": 22,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 183,
+    "species": "Sarcophyton sp.",
+    "family": "Alcyoniidae",
+    "common_name": "",
+    "train_crops": 22,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 184,
+    "species": "Scarus quoyi",
+    "family": "Scaridae",
+    "common_name": "",
+    "train_crops": 82,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 185,
+    "species": "Selene vomer",
+    "family": "Carangidae",
+    "common_name": "",
+    "train_crops": 60,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 186,
+    "species": "Siganus puellus",
+    "family": "Siganidae",
+    "common_name": "",
+    "train_crops": 299,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 187,
+    "species": "Siganus virgatus",
+    "family": "Siganidae",
+    "common_name": "",
+    "train_crops": 65,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 188,
+    "species": "Siganus vulpinus",
+    "family": "Siganidae",
+    "common_name": "Foxface rabbitfish",
+    "train_crops": 120,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 189,
+    "species": "Silurus asotus",
+    "family": "",
+    "common_name": "",
+    "train_crops": 10,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 190,
+    "species": "Siniperca scherzeri",
+    "family": "Sinipercidae",
+    "common_name": "",
+    "train_crops": 333,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 191,
+    "species": "Sphaeramia nematoptera",
+    "family": "Apogonidae",
+    "common_name": "Pajama cardinalfish",
+    "train_crops": 132,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 192,
+    "species": "Spheniscus humboldti",
+    "family": "Spheniscidae",
+    "common_name": "",
+    "train_crops": 1095,
+    "sources": [
+      "coex",
+      "web"
+    ]
+  },
+  {
+    "index": 193,
+    "species": "Squalidus gracilis majimae",
+    "family": "Gobionidae",
+    "common_name": "",
+    "train_crops": 57,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 194,
+    "species": "Stegostoma fasciatum",
+    "family": "Stegostomatidae",
+    "common_name": "Zebra shark",
+    "train_crops": 81,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 195,
+    "species": "Stichodactyla haddoni",
+    "family": "Stichodactylidae",
+    "common_name": "",
+    "train_crops": 19,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 196,
+    "species": "Symphorichthys spilurus",
+    "family": "Lutjanidae",
+    "common_name": "sailfin snapper",
+    "train_crops": 97,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 197,
+    "species": "Synchiropus splendidus",
+    "family": "Callionymidae",
+    "common_name": "Mandarin fish",
+    "train_crops": 76,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 198,
+    "species": "Tachysurus fulvidraco",
+    "family": "Bagridae",
+    "common_name": "",
+    "train_crops": 135,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 199,
+    "species": "Tachysurus koreanus",
+    "family": "Bagridae",
+    "common_name": "",
+    "train_crops": 16,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 200,
+    "species": "Taeniura meyeni",
+    "family": "Dasyatidae",
+    "common_name": "Black-blotched fantail Ray",
+    "train_crops": 106,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 201,
+    "species": "Toxotes jaculatrix",
+    "family": "Toxotidae",
+    "common_name": "",
+    "train_crops": 403,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 202,
+    "species": "Trachinotus blochii",
+    "family": "Trachinotidae",
+    "common_name": "Pompano",
+    "train_crops": 107,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 203,
+    "species": "Trachurus japonicus",
+    "family": "Carangidae",
+    "common_name": "",
+    "train_crops": 72,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 204,
+    "species": "Triaenodon obesus",
+    "family": "Carcharhinidae",
+    "common_name": "",
+    "train_crops": 25,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 205,
+    "species": "Triakis scyllium",
+    "family": "Triakidae",
+    "common_name": "",
+    "train_crops": 29,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 206,
+    "species": "Trigonostigma heteromorpha",
+    "family": "Danionidae",
+    "common_name": "Harlequin rasbora",
+    "train_crops": 21,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 207,
+    "species": "Urticina piscivora",
+    "family": "Actiniidae",
+    "common_name": "",
+    "train_crops": 29,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 208,
+    "species": "Xenia sp.",
+    "family": "Xeniidae",
+    "common_name": "",
+    "train_crops": 20,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 209,
+    "species": "Zebrasoma flavescens",
+    "family": "Acanthuridae",
+    "common_name": "Yellow tang",
+    "train_crops": 121,
+    "sources": [
+      "coex",
+      "inat"
+    ]
+  },
+  {
+    "index": 210,
+    "species": "Zebrasoma scopas",
+    "family": "Acanthuridae",
+    "common_name": "Brushtail tang",
+    "train_crops": 67,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 211,
+    "species": "Zebrasoma veliferum",
+    "family": "Acanthuridae",
+    "common_name": "Sailfin tang",
+    "train_crops": 90,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 212,
+    "species": "Zebrasoma xanthurum",
+    "family": "Acanthuridae",
+    "common_name": "Purple tang",
+    "train_crops": 79,
+    "sources": [
+      "inat"
+    ]
+  },
+  {
+    "index": 213,
+    "species": "Zoanthus sp.",
+    "family": "Zoanthidae",
+    "common_name": "",
+    "train_crops": 22,
+    "sources": [
+      "coex"
+    ]
+  },
+  {
+    "index": 214,
+    "species": "Zoramia leptacantha",
+    "family": "Apogonidae",
+    "common_name": "",
+    "train_crops": 76,
+    "sources": [
+      "coex"
+    ]
+  }
+]

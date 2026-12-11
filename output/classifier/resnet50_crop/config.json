@@ -1,0 +1,49 @@
+{
+  "backbone": {
+    "key": "resnet50",
+    "label": "ResNet-50 (IN-1k V2)",
+    "source": "torchvision resnet50, ResNet50_Weights.IMAGENET1K_V2 (ImageNet-1k, supervised); fc -> Identity",
+    "torchvision": [
+      "resnet50",
+      "IMAGENET1K_V2"
+    ]
+  },
+  "embedding_dim": 2048,
+  "num_classes": 215,
+  "input": {
+    "crop (head.pt)": "fish_crop.classifier_input(photo, box): box expanded by 10% per side (clamped), letterboxed to 224x224 with the ImageNet-mean color, bicubic; then ImageNet mean / std (the same input as dinov2_vits14_crop/head.pt)"
+  },
+  "backbone_state": "frozen, eval mode (BatchNorm running statistics are used and never updated)",
+  "embedding_postprocess": "L2-normalize, then head; probabilities = softmax(logits)",
+  "training": {
+    "crops": 23747,
+    "rows_of_samples_csv": 23937,
+    "views_used": "canonical only",
+    "C": 10.0,
+    "class_weight": "balanced",
+    "solver": "sklearn LogisticRegression (lbfgs), max_iter 3000",
+    "training_accuracy": 0.976123299785236,
+    "sources": [
+      {
+        "source": "coex",
+        "crops": 16753,
+        "species": 166,
+        "groups": 280
+      },
+      {
+        "source": "inat",
+        "crops": 6195,
+        "species": 96,
+        "groups": 1600
+      },
+      {
+        "source": "web",
+        "crops": 799,
+        "species": 27,
+        "groups": 27
+      }
+    ]
+  },
+  "note": "no photo head (head_full.pt): this head exists for the comparison with dinov2_vits14_crop/head.pt and for explain_resnet_features.py; it is not exported to the app",
+  "trained_at": "2026-12-09T19:04:04+09:00"
+}

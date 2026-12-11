@@ -42,3 +42,7 @@ output/class_patterns/
 # Feature pattern panels (dataset photos, regenerable: explain_features.py)
 output/feature_patterns/
 output/feature_patterns_v2/
+# ResNet-50 feature panels (dataset photos, regenerable: explain_resnet_features.py, train_crop_backbone.py)
+output/resnet50_visualization/
+# ResNet-50 embedding cache of the crops (regenerable: train_crop_backbone.py)
+output/backbones/resnet50/classifier_crops/

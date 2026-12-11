@@ -161,8 +161,10 @@ def views_of(img: Image.Image, box, rng: random.Random, n_aug: int):
 
 
 @torch.inference_mode()
-def embed_views(df: pd.DataFrame, n_aug: int, device) -> np.ndarray:
-    bb = load_backbone(KEY, device)
+def embed_views(df: pd.DataFrame, n_aug: int, device, key: str = KEY) -> np.ndarray:
+    """[len(df), 1 + n_aug, dim] L2-normalized views.
+    key: another backbone of backbones.BACKBONES (train_crop_backbone.py); the views themselves do not change."""
+    bb = load_backbone(key, device)
     V = 1 + n_aug
     emb = np.zeros((len(df), V, bb.dim), np.float16)
     rng = random.Random(SEED)

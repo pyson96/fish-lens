@@ -1,7 +1,7 @@
 """
 Backbone registry: every model is used frozen (eval mode, no gradients) as an image -> embedding function.
 
-Add a backbone by adding one entry to BACKBONES (torch.hub DINOv2 or any timm model name).
+Add a backbone by adding one entry to BACKBONES (torch.hub DINOv2, any timm model name, or a torchvision model).
 
     from backbones import load_backbone
     bb = load_backbone("siglip2_so400m", device)
@@ -70,6 +70,14 @@ BACKBONES = {
         source="timm eva02_large_patch14_448.mim_m38m_ft_in22k_in1k",
         amp=True,
     ),
+    # CNN counterpart of the crop classifier (train_crop_backbone.py) and the model of explain_resnet_features.py.
+    # Not part of the default comparison (compare_backbones.py / run_backbones.sh name their backbones).
+    "resnet50": dict(
+        label="ResNet-50 (IN-1k V2)",
+        torchvision=("resnet50", "IMAGENET1K_V2"),
+        source="torchvision resnet50, ResNet50_Weights.IMAGENET1K_V2 (ImageNet-1k, supervised); fc -> Identity",
+        amp=False,
+    ),
 }
 
 
@@ -129,6 +137,18 @@ def load_backbone(key: str, device: torch.device) -> Backbone:
         model = torch.hub.load(*spec["hub"], trust_repo=True)
         dim = model.embed_dim
         tfms, desc = _make_transforms(224, IMAGENET_MEAN, IMAGENET_STD, "bicubic", 224 / 256)
+    elif "torchvision" in spec:
+        import torchvision.models as tvm
+        name, tag = spec["torchvision"]
+        weights = tvm.get_model_weights(name)[tag]
+        model = tvm.get_model(name, weights=weights)
+        model.fc = torch.nn.Identity()  # the ImageNet head goes: forward() returns the pooled embedding
+        model.eval()
+        with torch.no_grad():  # the embedding size is read from a real forward pass, not assumed
+            dim = model(torch.zeros(1, 3, 224, 224)).shape[1]
+        pre = weights.transforms()
+        tfms, desc = _make_transforms(pre.crop_size[0], tuple(pre.mean), tuple(pre.std), pre.interpolation.value,
+                                      pre.crop_size[0] / pre.resize_size[0])
     else:
         import timm
         model = timm.create_model(spec["timm"], pretrained=True, num_classes=0)  # num_classes=0 -> pooled embedding
