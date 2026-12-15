@@ -1,57 +1,57 @@
 iNat test photos, 5 folds split by aquarium (mean ± std):
   experiment                      top1           top5           macro-F1
-  E0_full_photo                   0.901 ± 0.005  0.983 ± 0.003  0.890 ± 0.006
-  E1_crop                         0.920 ± 0.007  0.989 ± 0.003  0.912 ± 0.009
-  E2_crop_jitter                  0.925 ± 0.006  0.989 ± 0.003  0.917 ± 0.009
-  E3_crop_jitter_plus_coex        0.914 ± 0.009  0.984 ± 0.005  0.911 ± 0.013
+  E0_full_photo                   0.903 ± 0.017  0.984 ± 0.004  0.893 ± 0.020
+  E1_crop                         0.921 ± 0.013  0.988 ± 0.003  0.913 ± 0.015
+  E2_crop_jitter                  0.925 ± 0.009  0.988 ± 0.003  0.918 ± 0.010
+  E3_crop_jitter_plus_coex        0.909 ± 0.011  0.980 ± 0.006  0.910 ± 0.012
 
-E4 coex video crops of the 47 shared species (4466 crops), trained on iNat only:
-  full-photo model : top1 0.780  top5 0.941
-  crop model       : top1 0.779  top5 0.933
+E4 coex video crops of the 47 shared species (6771 crops), trained on iNat only:
+  full-photo model : top1 0.822  top5 0.960
+  crop model       : top1 0.819  top5 0.954
     Acanthurus leucosternon      0.716 (n=81)
     Aeoliscus strigatus          1.000 (n=35)
     Amphiprion clarkii           0.680 (n=259)
     Amphiprion frenatus          0.967 (n=30)
-    Amphiprion ocellaris         0.779 (n=711)
+    Amphiprion ocellaris         0.775 (n=711)
     Amphiprion perideraion       0.800 (n=35)
     Arapaima gigas               0.286 (n=21)
-    Caranx ignobilis             0.478 (n=92)
+    Caranx ignobilis             0.511 (n=92)
     Carcharhinus melanopterus    0.850 (n=20)
-    Carcharias taurus            0.706 (n=218)
+    Carcharias taurus            0.702 (n=218)
     Chaetodon auriga             0.960 (n=50)
-    Chaetodon lunula             0.912 (n=34)
+    Chaetodon lunula             0.882 (n=34)
     Cheilinus undulatus          0.804 (n=46)
     Chiloscyllium punctatum      1.000 (n=43)
-    Chromis viridis              0.545 (n=44)
-    Colossoma macropomum         0.375 (n=24)
+    Chromis viridis              0.523 (n=44)
+    Colossoma macropomum         0.333 (n=24)
     Electrophorus electricus     1.000 (n=22)
     Epinephelus lanceolatus      0.983 (n=60)
-    Gnathanodon speciosus        0.857 (n=28)
+    Gnathanodon speciosus        0.893 (n=28)
     Gomphosus varius             0.931 (n=29)
-    Gorgasia preclara            0.515 (n=33)
+    Gorgasia preclara            0.818 (n=148)
     Gymnothorax favagineus       1.000 (n=33)
-    Himantura uarnak             0.579 (n=38)
-    Hippocampus abdominalis      0.978 (n=413)
-    Hippocampus erectus          0.406 (n=197)
-    Labidochromis caeruleus      0.720 (n=264)
-    Labroides dimidiatus         1.000 (n=46)
-    Lutjanus kasmira             0.903 (n=93)
+    Himantura uarnak             0.553 (n=38)
+    Hippocampus abdominalis      0.981 (n=413)
+    Hippocampus erectus          0.493 (n=416)
+    Labidochromis caeruleus      0.913 (n=2150)
+    Labroides dimidiatus         0.978 (n=46)
+    Lutjanus kasmira             0.914 (n=93)
     Monodactylus argenteus       0.574 (n=108)
     Naso unicornis               0.909 (n=44)
-    Nemateleotris magnifica      0.849 (n=458)
+    Nemateleotris magnifica      0.841 (n=458)
     Osphronemus gourami          0.750 (n=4)
     Paracanthurus hepatus        0.786 (n=257)
     Phenacogrammus interruptus   0.941 (n=51)
-    Phractocephalus hemioliopterus 0.882 (n=17)
+    Phractocephalus hemioliopterus 0.824 (n=17)
     Phyllopteryx taeniolatus     1.000 (n=38)
     Potamotrygon leopoldi        1.000 (n=20)
-    Pterapogon kauderni          0.435 (n=62)
-    Pterois volitans             0.800 (n=30)
+    Pterapogon kauderni          0.419 (n=62)
+    Pterois volitans             0.867 (n=30)
     Pterophyllum scalare         0.800 (n=25)
     Pygocentrus nattereri        0.179 (n=28)
-    Rhinoptera bonasus           0.897 (n=87)
+    Rhinoptera bonasus           0.917 (n=84)
     Siganus vulpinus             1.000 (n=32)
-    Sphaeramia nematoptera       0.941 (n=68)
-    Taeniura meyeni              0.385 (n=13)
+    Sphaeramia nematoptera       0.926 (n=68)
+    Taeniura meyeni              0.802 (n=101)
     Trachinotus blochii          0.908 (n=65)
-    Zebrasoma flavescens         0.767 (n=60)
+    Zebrasoma flavescens         0.750 (n=60)

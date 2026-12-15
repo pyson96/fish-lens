@@ -9,30 +9,30 @@
     ]
   },
   "embedding_dim": 2048,
-  "num_classes": 215,
+  "num_classes": 234,
   "input": {
     "crop (head.pt)": "fish_crop.classifier_input(photo, box): box expanded by 10% per side (clamped), letterboxed to 224x224 with the ImageNet-mean color, bicubic; then ImageNet mean / std (the same input as dinov2_vits14_crop/head.pt)"
   },
   "backbone_state": "frozen, eval mode (BatchNorm running statistics are used and never updated)",
   "embedding_postprocess": "L2-normalize, then head; probabilities = softmax(logits)",
   "training": {
-    "crops": 23747,
-    "rows_of_samples_csv": 23937,
+    "crops": 35180,
+    "rows_of_samples_csv": 35180,
     "views_used": "canonical only",
     "C": 10.0,
     "class_weight": "balanced",
     "solver": "sklearn LogisticRegression (lbfgs), max_iter 3000",
-    "training_accuracy": 0.976123299785236,
+    "training_accuracy": 0.977515633882888,
     "sources": [
       {
         "source": "coex",
-        "crops": 16753,
-        "species": 166,
-        "groups": 280
+        "crops": 28180,
+        "species": 185,
+        "groups": 576
       },
       {
         "source": "inat",
-        "crops": 6195,
+        "crops": 6201,
         "species": 96,
         "groups": 1600
       },
@@ -45,5 +45,5 @@
     ]
   },
   "note": "no photo head (head_full.pt): this head exists for the comparison with dinov2_vits14_crop/head.pt and for explain_resnet_features.py; it is not exported to the app",
-  "trained_at": "2026-12-09T19:04:04+09:00"
+  "trained_at": "2026-12-14T18:38:00+09:00"
 }

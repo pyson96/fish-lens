@@ -7,7 +7,7 @@
     ]
   },
   "embedding_dim": 384,
-  "num_classes": 215,
+  "num_classes": 234,
   "input": {
     "crop (head.pt)": "fish_crop.classifier_input(photo, box): box expanded by 10% per side (clamped), letterboxed to 224x224 with the ImageNet-mean color, bicubic; box = detector main box, or the whole photo",
     "photo (head_full.pt)": "whole photo: Resize(256, bicubic) -> CenterCrop(224)"
@@ -15,20 +15,20 @@
   "prediction": "probabilities = (softmax(head(crop embedding)) + softmax(head_full(photo embedding))) / 2",
   "embedding_postprocess": "L2-normalize, then head; probabilities = softmax(logits)",
   "training": {
-    "crops": 23937,
+    "crops": 35180,
     "views_used": "canonical only",
     "C": 10.0,
     "class_weight": "balanced",
     "sources": [
       {
         "source": "coex",
-        "crops": 16943,
-        "species": 166,
-        "groups": 281
+        "crops": 28180,
+        "species": 185,
+        "groups": 576
       },
       {
         "source": "inat",
-        "crops": 6195,
+        "crops": 6201,
         "species": 96,
         "groups": 1600
       },
@@ -38,63 +38,74 @@
         "species": 27,
         "groups": 27
       }
+    ],
+    "data_until": "261204",
+    "coex_sessions": [
+      "261020",
+      "261023",
+      "261027",
+      "261103",
+      "261104",
+      "261119",
+      "261201",
+      "261204"
     ]
   },
   "evaluation": {
     "E0_full_photo": {
       "top1": [
-        0.9006680321114271,
-        0.005298532796205514
+        0.9031454838655584,
+        0.01663574727205954
       ],
       "top5": [
-        0.9829673513873486,
-        0.0027985814182070593
+        0.9836922921719833,
+        0.004113404751417622
       ],
       "macro_f1": [
-        0.8900190228863503,
-        0.006476025350223906
+        0.8925173559158871,
+        0.02044527578443726
       ]
     },
     "E1_crop": {
       "top1": [
-        0.9203618205907214,
-        0.0067817505322991
+        0.9206525722593527,
+        0.012608843599186669
       ],
       "top5": [
-        0.9893132221732284,
-        0.00269259240928435
+        0.9882218005608235,
+        0.0029943224842274856
       ],
       "macro_f1": [
-        0.9117872454081667,
-        0.009293722807960593
+        0.9126434537675431,
+        0.014967260168449716
       ]
     },
     "E2_crop_jitter": {
       "top1": [
-        0.9254275436803105,
-        0.005905677010643684
+        0.9251618645997638,
+        0.0088949095026321
       ],
       "top5": [
-        0.9889648439028311,
-        0.0026544784227602197
+        0.9881939211089004,
+        0.0026133651874242843
       ],
       "macro_f1": [
-        0.9168014903220201,
-        0.009480014754146386
+        0.9183392071897737,
+        0.01034144077756359
       ]
     },
     "E3_crop_jitter_plus_coex": {
       "top1": [
-        0.9143256800868997,
-        0.008601844616090405
+        0.9085297018588919,
+        0.01053108306155363
       ],
       "top5": [
-        0.9837740063826462,
-        0.004544240236413332
+        0.9803909213037876,
+        0.005818870118740726
       ],
       "macro_f1": [
-        0.9111600440356138,
-        0.013307962004072903
+        0.9100738965587644,
+        0.012269698213661362
       ]
     },
     "E4_coex_shared_species": {
@@ -147,16 +158,16 @@
         "Trachinotus blochii",
         "Zebrasoma flavescens"
       ],
-      "n_crops": 4466,
+      "n_crops": 6771,
       "model_full_photo_on_coex_crops": {
-        "top1": 0.7798925212718316,
-        "top5": 0.9413345275414241,
-        "macro_f1": 0.76807388644875
+        "top1": 0.8215920838871659,
+        "top5": 0.9599763698124354,
+        "macro_f1": 0.785776830239637
       },
       "model_crop_on_coex_crops": {
-        "top1": 0.7787729511867443,
-        "top5": 0.9330497089117779,
-        "macro_f1": 0.7724959382784028
+        "top1": 0.8192290651307045,
+        "top5": 0.9536257569044454,
+        "macro_f1": 0.7860514357100888
       },
       "per_species_crop_model": [
         {
@@ -181,7 +192,7 @@
         },
         {
           "species": "Amphiprion ocellaris",
-          "mean": 0.779,
+          "mean": 0.775,
           "size": 711
         },
         {
@@ -196,7 +207,7 @@
         },
         {
           "species": "Caranx ignobilis",
-          "mean": 0.478,
+          "mean": 0.511,
           "size": 92
         },
         {
@@ -206,7 +217,7 @@
         },
         {
           "species": "Carcharias taurus",
-          "mean": 0.706,
+          "mean": 0.702,
           "size": 218
         },
         {
@@ -216,7 +227,7 @@
         },
         {
           "species": "Chaetodon lunula",
-          "mean": 0.912,
+          "mean": 0.882,
           "size": 34
         },
         {
@@ -231,12 +242,12 @@
         },
         {
           "species": "Chromis viridis",
-          "mean": 0.545,
+          "mean": 0.523,
           "size": 44
         },
         {
           "species": "Colossoma macropomum",
-          "mean": 0.375,
+          "mean": 0.333,
           "size": 24
         },
         {
@@ -251,7 +262,7 @@
         },
         {
           "species": "Gnathanodon speciosus",
-          "mean": 0.857,
+          "mean": 0.893,
           "size": 28
         },
         {
@@ -261,8 +272,8 @@
         },
         {
           "species": "Gorgasia preclara",
-          "mean": 0.515,
-          "size": 33
+          "mean": 0.818,
+          "size": 148
         },
         {
           "species": "Gymnothorax favagineus",
@@ -271,32 +282,32 @@
         },
         {
           "species": "Himantura uarnak",
-          "mean": 0.579,
+          "mean": 0.553,
           "size": 38
         },
         {
           "species": "Hippocampus abdominalis",
-          "mean": 0.978,
+          "mean": 0.981,
           "size": 413
         },
         {
           "species": "Hippocampus erectus",
-          "mean": 0.406,
-          "size": 197
+          "mean": 0.493,
+          "size": 416
         },
         {
           "species": "Labidochromis caeruleus",
-          "mean": 0.72,
-          "size": 264
+          "mean": 0.913,
+          "size": 2150
         },
         {
           "species": "Labroides dimidiatus",
-          "mean": 1.0,
+          "mean": 0.978,
           "size": 46
         },
         {
           "species": "Lutjanus kasmira",
-          "mean": 0.903,
+          "mean": 0.914,
           "size": 93
         },
         {
@@ -311,7 +322,7 @@
         },
         {
           "species": "Nemateleotris magnifica",
-          "mean": 0.849,
+          "mean": 0.841,
           "size": 458
         },
         {
@@ -331,7 +342,7 @@
         },
         {
           "species": "Phractocephalus hemioliopterus",
-          "mean": 0.882,
+          "mean": 0.824,
           "size": 17
         },
         {
@@ -346,12 +357,12 @@
         },
         {
           "species": "Pterapogon kauderni",
-          "mean": 0.435,
+          "mean": 0.419,
           "size": 62
         },
         {
           "species": "Pterois volitans",
-          "mean": 0.8,
+          "mean": 0.867,
           "size": 30
         },
         {
@@ -366,8 +377,8 @@
         },
         {
           "species": "Rhinoptera bonasus",
-          "mean": 0.897,
-          "size": 87
+          "mean": 0.917,
+          "size": 84
         },
         {
           "species": "Siganus vulpinus",
@@ -376,13 +387,13 @@
         },
         {
           "species": "Sphaeramia nematoptera",
-          "mean": 0.941,
+          "mean": 0.926,
           "size": 68
         },
         {
           "species": "Taeniura meyeni",
-          "mean": 0.385,
-          "size": 13
+          "mean": 0.802,
+          "size": 101
         },
         {
           "species": "Trachinotus blochii",
@@ -391,12 +402,12 @@
         },
         {
           "species": "Zebrasoma flavescens",
-          "mean": 0.767,
+          "mean": 0.75,
           "size": 60
         }
       ]
     }
   },
   "evaluation_note": "E1-E3 test on label-aware crops (the box was chosen with the label): optimistic. The deployable numbers are in output/detector/dinov2_vits14_336/pipeline_strategies.json",
-  "trained_at": "2026-12-03T09:02:39+09:00"
+  "trained_at": "2026-12-14T17:59:43+09:00"
 }

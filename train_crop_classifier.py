@@ -21,6 +21,8 @@ Evaluation (same 5 StratifiedGroupKFold folds over iNat aquarium groups as linea
 Usage:
     python train_crop_classifier.py            # evaluate + train final head
     python train_crop_classifier.py --no-eval
+    python train_crop_classifier.py --until 261204   # only data collected up to 2026-12-04: coex sessions, dated
+                                                      # screenshots and web photos after it are left out
 Outputs:
     output/classifier/dinov2_vits14_crop/{head.pt, labels.json, config.json}
     output/classifier_crops/{samples.csv, views.npy, eval.json, eval_summary.txt}
@@ -29,6 +31,7 @@ Outputs:
 import argparse
 import json
 import random
+import re
 import time
 import warnings
 from datetime import datetime
@@ -70,13 +73,23 @@ def species_info() -> tuple[pd.DataFrame, dict]:
     return info, {species_dir(s): s for s in info.index}
 
 
-def coex_samples() -> pd.DataFrame:
+def collected_on(name: str) -> str | None:
+    """YYMMDD a frames/ file was collected on, from its name: screenshot ss_<Species>_YYYYMMDD_HHMMSS.png or web photo
+    YYMMDD_web_<id>.jpg; None when the name carries no date."""
+    m = re.search(r"_(\d{8})_\d{6}\.", name) if name.startswith("ss_") else re.match(r"(\d{6})_web_", name)
+    return None if m is None else m.group(1)[-6:]
+
+
+def coex_samples(until: str | None = None) -> pd.DataFrame:
     """Selected video crops that are still in frames/. The species is the folder the crop is in (a crop moved by hand
-    to another species folder takes that folder's label; a deleted crop is dropped); the box comes from the manifest."""
+    to another species folder takes that folder's label; a deleted crop is dropped); the box comes from the manifest.
+    until: YYMMDD, sessions named after it are left out (their crops stay in frames/, they are only not read)."""
     labels = pd.read_csv(ROOT / "dataset" / "coex_aquarium" / "video_labels.csv", dtype=str, keep_default_na=False)
     info, by_dir = species_info()
     rows = []
     for session in sorted(labels["session"].unique()):
+        if until and session > until:
+            continue
         out = ROOT / "output" / "coex_aquarium" / session
         man = pd.read_csv(out / "manifest.csv", keep_default_na=False, low_memory=False)
         man = man[(man["selected"].astype(str) == "True") & man["dest"].str.contains("frames")]
@@ -110,14 +123,17 @@ def coex_samples() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def screenshot_samples() -> pd.DataFrame:
+def screenshot_samples(until: str | None = None) -> pd.DataFrame:
     """Hand-made screenshots dataset/coex_aquarium/frames/<Species>/ss_*.png: already cropped to the fish, so the box
     is the whole image. The folder gives the species (video_labels.csv, or species_info.csv for species without a
-    video). Group = species folder: the screenshots of a species usually come from the same footage."""
+    video). Group = species folder: the screenshots of a species usually come from the same footage.
+    until: YYMMDD, screenshots dated after it are left out (an undated name is kept)."""
     d = ROOT / "dataset" / "coex_aquarium"
     info, by_dir = species_info()
     rows = []
     for p in sorted(q for q in (d / "frames").glob("*/ss_*") if q.suffix.lower() in (".png", ".jpg", ".jpeg")):
+        if until and (collected_on(p.name) or "") > until:
+            continue
         sp = by_dir.get(p.parent.name)
         if sp is None:
             raise SystemExit(f"{p.parent.name}: species not in video_labels.csv / species_info.csv")
@@ -129,10 +145,11 @@ def screenshot_samples() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def web_samples() -> pd.DataFrame:
+def web_samples(until: str | None = None) -> pd.DataFrame:
     """Internet photos frames/<Species>/<YYMMDD>_web_<photo id>.jpg (web_images.py): the box inside the saved crop
     comes from dataset/coex_aquarium/web_images.csv, the species from the folder the file is in (moved or deleted by
-    hand on the review page -> respected). Training only: source 'web' is in no test fold."""
+    hand on the review page -> respected). Training only: source 'web' is in no test fold.
+    until: YYMMDD, photos fetched after it are left out."""
     d = ROOT / "dataset" / "coex_aquarium"
     if not (d / "web_images.csv").exists():
         return pd.DataFrame()
@@ -140,7 +157,7 @@ def web_samples() -> pd.DataFrame:
     info, by_dir = species_info()
     rows = []
     for p in sorted((d / "frames").glob("*/[0-9][0-9][0-9][0-9][0-9][0-9]_web_*.jpg")):
-        if p.name not in reg.index:
+        if p.name not in reg.index or (until and collected_on(p.name) > until):
             continue
         sp = by_dir.get(p.parent.name)
         if sp is None:
@@ -161,7 +178,7 @@ def inat_full_embeddings(image_paths) -> np.ndarray:
     return full / np.linalg.norm(full, axis=1, keepdims=True)
 
 
-def build_samples() -> pd.DataFrame:
+def build_samples(until: str | None = None) -> pd.DataFrame:
     boxes = pd.read_csv(ROOT / "output" / "inat_aquarium" / "crops" / "boxes.csv")
     meta = pd.read_csv(ROOT / "output" / "inat_aquarium" / "linear_probe" / "metadata_all.csv",
                        usecols=["image_path", "family", "korean_name"])
@@ -176,8 +193,8 @@ def build_samples() -> pd.DataFrame:
                              group="inat_" + inat["place_group"].astype(str), common_name=inat["korean_name"],
                              cx0=inat["cx0"], cy0=inat["cy0"], cx1=inat["cx1"], cy1=inat["cy1"], scene=False,
                              no_box=inat["method"] == "none"))
-    coex = pd.concat([coex_samples().assign(kind="video"), screenshot_samples()], ignore_index=True)
-    df = pd.concat([inat, coex, web_samples()], ignore_index=True)
+    coex = pd.concat([coex_samples(until).assign(kind="video"), screenshot_samples(until)], ignore_index=True)
+    df = pd.concat([inat, coex, web_samples(until)], ignore_index=True)
     df["no_box"] = df["no_box"].fillna(False).astype(bool)
     return df
 
@@ -367,11 +384,19 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-eval", action="store_true")
     ap.add_argument("--re-embed", action="store_true")
+    ap.add_argument("--until", metavar="YYMMDD", help="leave out data collected after this day (sessions under "
+                                                      "review); the files stay where they are")
     a = ap.parse_args()
+    if a.until and not re.fullmatch(r"\d{6}", a.until):
+        ap.error("--until takes YYMMDD, e.g. 261204")
     WORK.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    df = build_samples()
+    df = build_samples(a.until)
+    if a.until:
+        video = df["kind"] == "video"
+        print(f"data until {a.until}: coex sessions "
+              f"{', '.join(sorted(df.loc[video, 'group'].str[:6].unique()))}")
     emb = cached_views(df, device, a.re_embed)
     counts = df.groupby("source").agg(crops=("species", "size"), species=("species", "nunique"), groups=("group", "nunique"))
     print(counts.to_string())
@@ -441,7 +466,8 @@ def main():
         "prediction": "probabilities = (softmax(head(crop embedding)) + softmax(head_full(photo embedding))) / 2",
         "embedding_postprocess": "L2-normalize, then head; probabilities = softmax(logits)",
         "training": {"crops": int(len(df)), "views_used": "canonical only", "C": C,
-                     "class_weight": "balanced", "sources": counts.reset_index().to_dict("records")},
+                     "class_weight": "balanced", "sources": counts.reset_index().to_dict("records"),
+                     "data_until": a.until, "coex_sessions": sorted(df.loc[df["kind"] == "video", "group"].str[:6].unique())},
         "evaluation": json.loads((WORK / "eval.json").read_text(encoding="utf-8"))["summary"]
         if (WORK / "eval.json").exists() else None,
         "evaluation_note": "E1-E3 test on label-aware crops (the box was chosen with the label): optimistic. The "

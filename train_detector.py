@@ -46,11 +46,16 @@ SEED = 42
 
 # ----------------------------------------------------------------------------------------------- data
 
-def prepare():
+def prepare(add_new: bool = True):
     """Letterbox every training image once; boxes in letterbox pixels. Incremental: coex videos that are not in
-    the index yet (e.g. a new session in video_labels.csv) are added, everything else is reused."""
+    the index yet (e.g. a new session in video_labels.csv) are added, everything else is reused.
+    add_new=False: the index as it is, nothing is decoded or written (eval_pipeline.py only needs the split)."""
     index = DATA / "index.json"
     items = json.loads(index.read_text(encoding="utf-8")) if index.exists() else []
+    if not add_new:
+        if not items:
+            raise SystemExit(f"{index.relative_to(ROOT).as_posix()} is missing: run train_detector.py first")
+        return [it for it in items if it["source"] != "inat" or (ROOT / it["image_path"]).exists()]
     (DATA / "inat").mkdir(parents=True, exist_ok=True)
     (DATA / "coex").mkdir(parents=True, exist_ok=True)
     if not any(it["source"] == "inat" for it in items):

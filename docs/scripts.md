@@ -114,6 +114,7 @@ crop 이미지를 보고 어종을 맞히는 모델입니다.
 - **출력**: `output/classifier/dinov2_vits14_crop/` (head.pt, head_full.pt, labels.json)
 - **특징 캐시**: `output/classifier_crops/views.npy`에 사진별 특징을 저장해 두고, 다음 학습에서는 새로 들어오거나 바뀐 사진만 계산합니다(경로·박스가 같고 파일이 캐시보다 오래된 사진은 재사용). 전부 다시 계산하려면 `--re-embed`.
 - **옵션**: `--no-eval` — 5-fold 검증을 건너뛰고 최종 헤드만 학습(정확도 수치는 안 나옴)
+- **옵션**: `--until YYMMDD` — 그날까지 수집한 데이터만 사용. 더 나중 세션(`video_labels.csv`의 session)의 영상 crop, 더 나중 날짜의 스크린샷(`ss_..._YYYYMMDD_...`)·웹 사진(`YYMMDD_web_...`)은 읽지 않습니다. 파일은 frames/에 그대로 있고, 그 세션에만 있는 종은 이번 학습의 클래스에서 빠집니다. 검수 중인 세션을 빼고 학습할 때 씁니다(예: 261208 검수 중 → `--until 261204`). 사용한 날짜와 세션 목록은 config.json의 `training.data_until`, `training.coex_sessions`에 남습니다.
 
 ### `train_detector.py` — 검출기
 사진에서 물고기 위치(박스)를 찾는 모델입니다. 별도 박스 라벨 없이, OWLv2가 찾은 박스를 정답으로 써서 작은 모델로 옮겨 배웁니다.
@@ -128,6 +129,7 @@ crop 이미지를 보고 어종을 맞히는 모델입니다.
 ### `eval_pipeline.py`
 앱과 같은 방식(검출 → crop → 분류)으로 학습에 쓰지 않은 iNat 사진에서 top-1/top-5 정확도를 잽니다.
 사진 전체 모델과 박스 모델을 합치는 방식 등 여러 조합을 비교합니다.
+검출기 데이터 목록(`output/detector/data/index.json`)은 읽기만 합니다. 새 세션 영상을 검출기 데이터에 넣는 것은 `train_detector.py`만 합니다.
 
 ### 학습 한 번에 돌리기
 
@@ -137,6 +139,8 @@ python train_crop_classifier.py > output/run_1_classifier.log 2>&1
 python train_detector.py        > output/run_2_detector.log   2>&1
 python eval_pipeline.py         > output/run_3_eval.log       2>&1
 ```
+
+`train_detector.py`에는 날짜 옵션이 없습니다. `video_labels.csv`에 있는 영상 중 아직 검출기 데이터에 없는 것을 모두 추가하므로, 검수 중인 세션이 있을 때는 돌리지 말고 기존 검출기를 그대로 쓰세요.
 
 ## 6. 앱 내보내기
 

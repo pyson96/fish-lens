@@ -57,7 +57,8 @@ def main():
     species = sorted(samples["species"].unique())
     n = len(species)
     y = samples["species"].map({s: i for i, s in enumerate(species)}).to_numpy()
-    _, val_photos = split(prepare())
+    # the detector's own index (no new videos added here): val_photos are the fold-0 iNat photos either way
+    _, val_photos = split(prepare(add_new=False))
     is_val = samples["image_path"].isin(val_photos).to_numpy()
     inat = (samples["source"] == "inat").to_numpy()
     crop_head = fit(views[~is_val, 0].astype(np.float32), y[~is_val])
