@@ -107,6 +107,10 @@ def main():
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     df = pd.read_csv(WORK / "samples.csv", low_memory=False)
     emb = np.load(WORK / "views.npy")[:, 0].astype(np.float32)
+    have = np.array([(ROOT / p).exists() for p in df["crop_path"]])
+    if not have.all():  # crops removed by hand since the head was trained
+        print(f"samples.csv: {int((~have).sum())} of {len(df)} crops are no longer on the disk, skipped", flush=True)
+        df, emb = df[have].reset_index(drop=True), emb[have]
     labels = json.loads((CLS / "labels.json").read_text(encoding="utf-8"))
     sd = torch.load(CLS / "head.pt", map_location=dev, weights_only=True)
     W, B = sd["weight"], sd["bias"]

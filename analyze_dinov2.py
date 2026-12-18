@@ -420,8 +420,10 @@ SCENE_EXCLUDE = {"market_or_food", "other"}
 def scene_filter(data_dir: Path, species_names: list[str]) -> pd.DataFrame:
     """Classify every image as aquarium / non-aquarium. Cached in <data_dir>/scene_filter.csv."""
     cache = data_dir / "scene_filter.csv"
+    # dataset/inat_aquarium: iNat photos only (<photo id>.jpg); its species folders also hold screenshots, web
+    # photos, internet-video crops and uploads (data_sites.py), which train_crop_classifier.py reads by name
     paths = [p for s in species_names for p in sorted((data_dir / folder_name(s)).iterdir())
-             if p.suffix.lower() in IMAGE_EXTS]
+             if p.suffix.lower() in IMAGE_EXTS and (data_dir != AQUARIUM_DIR or p.stem.isdigit())]
     rel = [p.relative_to(ROOT).as_posix() for p in paths]
     if cache.exists():
         df = pd.read_csv(cache)
@@ -589,6 +591,7 @@ def select_images(data_dir: Path, species_names: list[str], keep: set | None = N
     for species in species_names:
         d = data_dir / folder_name(species)
         available[species] = sorted(p for p in d.iterdir() if p.suffix.lower() in IMAGE_EXTS
+                                    and (data_dir != AQUARIUM_DIR or p.stem.isdigit())  # iNat photos only
                                     and (keep is None or p.relative_to(ROOT).as_posix() in keep))
 
     # Equal count per species where possible

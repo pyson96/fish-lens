@@ -20,10 +20,14 @@ COEX 아쿠아리움 영상에서 어종별 학습 이미지를 만들고, 모�
 | 파일 | 내용 |
 |---|---|
 | `dataset/coex_aquarium/species.csv` | **종 이름의 기준 목록**(한국이름, 영어이름, 학명 등). 학명·영어·한글 이름은 모두 이 파일을 따릅니다. |
-| `dataset/coex_aquarium/video_labels.csv` | 영상 파일마다 어떤 종이 찍혔는지 |
+| `dataset/coex_aquarium/video_labels.csv` | 영상 파일마다 어떤 종이 찍혔는지. 모든 세션의 라벨이 여기 있고, `site` 열(coex / busan / common)이 그 세션의 영상·crop이 있는 곳입니다. |
 | `dataset/coex_aquarium/species_info.csv` | 영상 없이 스크린샷만 있는 종 |
 | `dataset/coex_aquarium/species_alias.csv` | iNaturalist에서 철자가 다른 학명 → species.csv 학명 |
-| `dataset/coex_aquarium/frames/<학명>/` | 학습 이미지. **폴더 하나가 학습 클래스 하나**입니다. 빼고 싶은 종은 폴더를 빼면 됩니다. |
+| `dataset/coex_aquarium/` | COEX에서 찍은 영상: `videos/<세션>/`, 학습 crop `frames/<학명>/`, 학습 제외 crop `review/` |
+| `dataset/busan_aquarium/` | 부산 아쿠아리움에서 찍은 영상(세션 261208). 폴더 구성은 COEX와 같음 |
+| `dataset/inat_aquarium/<학명>/` | **공통(자체수집) 폴더**: iNaturalist 사진, 스크린샷 `ss_*`, 웹 사진 `<YYMMDD>_web_*`, YouTube 영상 crop `261204_*`, 검수 페이지에서 올린 사진 `<YYMMDD>_up_*`. 폴더에 있으면 학습에 쓰이고, 뺀 사진은 `dataset/_removed/<날짜>/dataset/inat_aquarium/`에 있습니다. YouTube 원본 영상은 `_videos/<세션>/` |
+
+학습 클래스는 종 폴더 이름(학명)입니다. 위치를 정하는 코드는 `data_sites.py` 한 곳에 있습니다.
 
 ---
 
@@ -32,7 +36,8 @@ COEX 아쿠아리움 영상에서 어종별 학습 이미지를 만들고, 모�
 ### `extract_frames.py`
 영상에서 라벨 어종이 나오는 장면만 골라 crop 이미지로 저장합니다.
 
-- **입력**: `dataset/coex_aquarium/videos/<세션>/*.mp4` + `video_labels.csv`
+- **입력**: `dataset/<사이트>/videos/<세션>/*.mp4` + `video_labels.csv` (사이트 = 세션의 `site`: COEX는 `coex_aquarium`, 부산은 `busan_aquarium`).
+  공통 폴더로 옮긴 인터넷 영상 세션(261204)은 손으로 정리한 결과가 지워지지 않게 실행을 거부합니다.
 - **동작**
   1. 초당 4장 디코딩, 거의 변하지 않는 프레임은 건너뜀
   2. OWLv2로 물고기·가오리·상어·물범·펭귄 등 박스 검출
@@ -41,8 +46,8 @@ COEX 아쿠아리움 영상에서 어종별 학습 이미지를 만들고, 모�
   5. 영상에서 가장 많이 나오는 개체, 다른 종 대표 이미지, 기존 분류기 판단을 함께 보고 라벨 어종인지 판정
   6. 서로 다른 장면 위주로 영상당 20~60장 선택(영상 길이에 비례)
 - **출력**
-  - `frames/<학명>/` 학습용 crop
-  - `review/` 애매한 crop, `review/_held/` 분류기 판단과 크게 달라 보류한 영상
+  - `dataset/<사이트>/frames/<학명>/` 학습용 crop
+  - `dataset/<사이트>/review/` 애매한 crop, `review/_held/` 분류기 판단과 크게 달라 보류한 영상
   - `output/coex_aquarium/<세션>/` manifest·tracks·videos CSV
 - **예시**: `python extract_frames.py --session 261104`
 - 번호가 붙은 영상(`Lutjanus_kasmira2.mp4` 등)은 같은 종 폴더로 들어갑니다.
@@ -77,11 +82,11 @@ python sync_species_names.py --apply   # 실제 수정
 ```
 
 ### `normalize_frames.py`
-`frames/` 폴더를 돌면서 파일명을 폴더 이름에 맞춥니다.
+COEX·부산의 `frames/` 폴더를 돌면서 파일명을 폴더 이름에 맞춥니다.
 
 - 스크린샷: `스크린샷 2026-11-17 155809.png` → `ss_<학명>_20261117_155809.png`
 - 다른 영상 폴더에서 손으로 옮긴 crop: `<세션>_<학명>_m<k>_...jpg`로 바꾸고 manifest 경로도 갱신
-- 라벨 파일에 없는 폴더는 경고(그대로 두면 학습이 멈춤)
+- 라벨 파일과 `species.csv`에 모두 없는 폴더는 경고(그대로 두면 학습이 멈춤)
 
 ```
 python normalize_frames.py             # 바뀔 내용만 출력
@@ -92,12 +97,21 @@ python normalize_frames.py --apply     # 실제 변경
 
 ### `review_frames.py`
 `frames/`를 종별로 보여 주는 검수 웹페이지입니다. 같은 망의 다른 PC에서도 접속할 수 있습니다.
+상단 데이터 선택: **COEX**(`/`), **부산**(`/?set=busan`), **자체수집(공통)**(`/?set=inat`), **전체**(`/?set=all`, 셋을 학습 클래스별로 합침).
 
 - 위쪽: 학습에 들어가는 사진 → 선택 후 **삭제**하면 `review/_deleted/`로 이동(복구 가능)
 - 아래쪽: 학습에 안 들어간 사진(review, 보류, 제외, 삭제) → **frames로 이동**
+- **선택한 사진 어종 옮기기**: 잘못 분류된 사진을 다른 어종 폴더로 옮깁니다. 창에서 학명·국명·영명으로 검색해 어종을 누르면(또는 ↑↓ + Enter) 바로 이동합니다.
+  - 모은 곳은 바뀌지 않습니다: COEX 사진은 COEX, 부산 사진은 부산, 자체수집 사진은 `dataset/inat_aquarium/` 안의 새 어종 폴더로 이동
+  - 제외 사진은 새 어종의 '제외' 칸으로 가고(제외 사유 유지), 창에서 **학습 사진으로 넣기**를 체크하면 학습 사진이 됩니다.
+  - 학습은 폴더 이름으로 어종을 정하므로 옮긴 사진은 다음 학습부터 새 어종으로 들어갑니다. 파일 이름은 그대로이며, COEX·부산 crop 이름은 `normalize_frames.py --apply`로 맞출 수 있습니다.
+  - 어종 목록은 `species.csv`와 라벨 파일에서 옵니다. 목록에 없는 어종은 `species.csv`에 추가한 뒤 페이지를 새로고침하면 나옵니다.
+- **사진올리기**: 어종 이름 옆을 체크하고 사진 파일을 페이지에 끌어다 놓으면 올릴 곳(COEX / 부산 / 자체수집)과 날짜를 묻습니다. 그곳에 이미 있는 날짜가 장수와 함께 나오고, 다른 날짜를 직접 넣을 수도 있습니다.
+  - 저장 위치: COEX·부산은 `frames/<학명>/`, 자체수집은 `dataset/inat_aquarium/<학명>/`. 이름은 `<고른 날짜>_up_<원래 이름>`이라 날짜 선택에서 그 날짜로 묶입니다(자체수집 화면은 날짜가 아니라 제외 사유로 나누므로 파일 이름에만 남음).
+  - 올린 사진은 다음 학습부터 쓰입니다(물고기 위치는 학습할 때 자동으로 찾음, 아래 `train_crop_classifier.py`).
 - 날짜 선택: 한 촬영 세션의 영상 어종과 사진만 보기
 - 주소: `http://localhost:8765`, `http://<PC IP>:8765`
-- **iNat 보기**: 상단 데이터 선택에서 `iNat`(주소 `/?set=inat`)을 고르면 `dataset/inat_aquarium`을 같은 방식으로 봅니다.
+- **자체수집(공통) 보기**: `/?set=inat`은 `dataset/inat_aquarium`을 같은 방식으로 봅니다.
   - 위쪽: 폴더에 남아 있는 사진(학습에 쓰임) → **삭제**하면 `dataset/_removed/<오늘 날짜>/dataset/inat_aquarium/<종>/`으로 이동하고 그날 `removed.csv`에 `removed_by_hand`로 기록
   - 아래쪽: 제외된 사진(`dataset/_removed/*/`) → **되돌리기**하면 원래 폴더로 복귀하고 `removed.csv`에서 빠짐
   - 날짜 선택 자리는 **제외 사유** 선택이 됩니다(물고기가 작음, 흐림 등). 사진에 마우스를 올리면 사유가 보입니다.
@@ -108,13 +122,14 @@ python normalize_frames.py --apply     # 실제 변경
 ### `train_crop_classifier.py` — 분류기
 crop 이미지를 보고 어종을 맞히는 모델입니다.
 
-- **데이터**: `frames/`의 모든 폴더(영상 crop + 스크린샷) + iNaturalist 수족관 사진 crop
+- **데이터**: COEX·부산 `frames/`의 영상 crop + 공통 폴더의 YouTube crop·스크린샷·웹 사진 + iNaturalist 수족관 사진 crop
+- **검수 페이지에서 올린 사진** `<YYMMDD>_up_*`: 세 폴더 어디에 있든 읽습니다. 물고기 위치는 지금 검출기로 찾고(여러 마리면 검출 점수 × 크기 × 그 어종일 확률이 가장 높은 박스), 못 찾거나 산호면 사진 전체를 씁니다. 박스가 사진의 15%보다 작으면, 짧은 변이 64px 이상이고 분류기가 사진 전체보다 그 어종에 더 가깝다고 볼 때만 박스를 씁니다(바짝 자른 스크린샷에서 지느러미나 다른 물고기를 고르는 것을 막음). 찾은 박스는 `output/classifier_crops/upload_boxes.csv`에 남아 다음 학습에 다시 쓰입니다.
 - **모델**: 고정된 DINOv2 ViT-S/14 특징 → 선형 분류 헤드 2개(crop용, 사진 전체용)
 - **평가**: iNat 사진을 수족관 단위로 나눈 5-fold 교차검증, COEX 영상 crop 정확도(E4)
 - **출력**: `output/classifier/dinov2_vits14_crop/` (head.pt, head_full.pt, labels.json)
 - **특징 캐시**: `output/classifier_crops/views.npy`에 사진별 특징을 저장해 두고, 다음 학습에서는 새로 들어오거나 바뀐 사진만 계산합니다(경로·박스가 같고 파일이 캐시보다 오래된 사진은 재사용). 전부 다시 계산하려면 `--re-embed`.
 - **옵션**: `--no-eval` — 5-fold 검증을 건너뛰고 최종 헤드만 학습(정확도 수치는 안 나옴)
-- **옵션**: `--until YYMMDD` — 그날까지 수집한 데이터만 사용. 더 나중 세션(`video_labels.csv`의 session)의 영상 crop, 더 나중 날짜의 스크린샷(`ss_..._YYYYMMDD_...`)·웹 사진(`YYMMDD_web_...`)은 읽지 않습니다. 파일은 frames/에 그대로 있고, 그 세션에만 있는 종은 이번 학습의 클래스에서 빠집니다. 검수 중인 세션을 빼고 학습할 때 씁니다(예: 261208 검수 중 → `--until 261204`). 사용한 날짜와 세션 목록은 config.json의 `training.data_until`, `training.coex_sessions`에 남습니다.
+- **옵션**: `--until YYMMDD` — 그날까지 수집한 데이터만 사용. 더 나중 세션(`video_labels.csv`의 session)의 영상 crop, 더 나중 날짜의 스크린샷(`ss_..._YYYYMMDD_...`)·웹 사진(`YYMMDD_web_...`)·올린 사진(`YYMMDD_up_...`)은 읽지 않습니다. 파일은 그대로 있고, 그 세션에만 있는 종은 이번 학습의 클래스에서 빠집니다. 검수 중인 세션을 빼고 학습할 때 씁니다(예: 261208 검수 중 → `--until 261204`). 사용한 날짜와 세션 목록은 config.json의 `training.data_until`, `training.coex_sessions`에 남습니다.
 
 ### `train_detector.py` — 검출기
 사진에서 물고기 위치(박스)를 찾는 모델입니다. 별도 박스 라벨 없이, OWLv2가 찾은 박스를 정답으로 써서 작은 모델로 옮겨 배웁니다.
@@ -188,7 +203,7 @@ python install_app_models.py --list
 | 스크립트 | 내용 | 출력 |
 |---|---|---|
 | `explain_classes.py` | DINOv2 분류기: 어종 점수가 이미지의 어느 영역에 의존하는지(occlusion) | `output/class_patterns/` |
-| `explain_features.py` | DINOv2 백본 내부 유닛이 반응하는 패턴(SmoothGrad · feature mask · occlusion · activation maximization · ablation) — [feature_visualization.md](feature_visualization.md) | `output/feature_patterns_v2/` (1차 결과: `output/feature_patterns/`) |
+| `explain_features.py` | DINOv2 백본 내부 유닛이 반응하는 패턴(guided projection · SmoothGrad · feature mask · occlusion · activation maximization · ablation) — [feature_visualization.md](feature_visualization.md) | `output/feature_patterns_v3/` (이전 이미지 집합: `output/feature_patterns_v2/`, `output/feature_patterns/`) |
 | `train_crop_backbone.py` | 다른 고정 백본(기본 `resnet50`)으로 같은 crop·같은 클래스·같은 분할에서 선형 헤드를 학습하고 DINOv2와 비교. `samples.csv`와 DINOv2 파일은 읽기만 함 | `output/classifier/resnet50_crop/`, `output/backbones/resnet50/`, `output/resnet50_visualization/backbone_comparison/` |
 | `explain_resnet_features.py` | ResNet-50 feature map의 DeconvNet 방식 투영, Backprop·Guided Backprop 비교, occlusion·deletion — [resnet_feature_visualization.md](resnet_feature_visualization.md) | `output/resnet50_visualization/` |
 

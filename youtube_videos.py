@@ -7,14 +7,16 @@ the results are scored by title (genus + epithet, common name, Korean name, aqua
 words count against; a title that does not name the species is out) and duration, and the best --per-species videos
 are downloaded, video only, H.264 mp4 <= --max-height, and cut to --clip seconds from the middle of the video (whole
 video when it is short) into
-    dataset/coex_aquarium/videos/<session>/<Species_slug>.mp4, <Species_slug> (2).mp4, ...
-and labelled in dataset/coex_aquarium/video_labels.csv (note = youtube url | title | cut), single_species left empty
+    dataset/inat_aquarium/_videos/<session>/<Species_slug>.mp4, <Species_slug> (2).mp4, ...   (common folder)
+and labelled in dataset/coex_aquarium/video_labels.csv (site = common, note = youtube url | title | cut),
+single_species left empty
 so extract_frames.py removes other species by its main-cluster logic. Videos up to --full-max seconds are downloaded
 whole (fast) and cut locally with ffmpeg -c copy; longer ones are fetched as a range (slow). Species are processed by
 --workers threads. Re-runnable: a species is topped up to --per-species videos, videos already in the session are not
 fetched again, labels are written after every species. output/coex_aquarium/<session>/youtube.csv lists every
 candidate and the choice.
-Then:  python extract_frames.py --session <session> --fps 2   and   python mine_frames.py --session <session>
+Session 261204's crops were sorted by hand into the common folder's species folders. extract_frames.py and
+mine_frames.py write only the aquarium sites' layout (frames/ + review pools), so they refuse a common-folder session.
 
 ffmpeg: venv/Scripts/ffmpeg.exe, copied from the imageio-ffmpeg package on first use (pip install imageio-ffmpeg).
 
@@ -40,10 +42,12 @@ from pathlib import Path
 
 import pandas as pd
 
+import data_sites as S
 from extract_frames import DATA, ROOT, species_dir
 
 LABELS = DATA / "video_labels.csv"
-LABEL_COLS = ["session", "file", "species", "rank", "group", "family", "common_name", "korean_name", "note", "single_species"]
+LABEL_COLS = ["session", "file", "species", "rank", "group", "family", "common_name", "korean_name", "note", "single_species",
+              "site"]
 CONTEXT = re.compile(r"aquarium|aquascape|tank|reef|diving|dive|underwater|snorkel|수족관|아쿠아리움|수조|어항|다이빙|수중|관상어|열대어", re.I)
 BAD = re.compile(r"fishing|catch|cooking|cook|recipe|eating|mukbang|fillet|grill|낚시|요리|레시피|먹방|손질|조림|매운탕|구이|회뜨기|"
                  r"unboxing|언박싱|tutorial|how to draw|drawing|그리기|asmr|lego|toy|장난감|game|게임", re.I)
@@ -210,7 +214,8 @@ class State:
 
     def add_labels(self, rows: list[dict]):
         with self.lock:
-            self.labels = pd.concat([self.labels, pd.DataFrame(rows)], ignore_index=True)[LABEL_COLS]
+            # every column kept (sync_species_names.py adds the per-aquarium name columns)
+            self.labels = pd.concat([self.labels, pd.DataFrame(rows)], ignore_index=True).fillna("")
             self.labels.to_csv(LABELS, index=False, encoding="utf-8")
 
 
@@ -251,7 +256,7 @@ def fetch_species(i: int, n_total: int, r: dict, got: int, a, vdir: Path, ffmpeg
         got += 1
         rows.append(dict(session=a.session, file=path.name, species=sp, rank=r.get("rank", "species"),
                          group=r.get("group", "fish"), family=r.get("family", ""), common_name=r.get("common_name", ""),
-                         korean_name=r.get("korean_name", ""), single_species="",
+                         korean_name=r.get("korean_name", ""), single_species="", site="common",
                          note=f"youtube {c['url']} | {c['title']} | cut {start:.0f}-{end:.0f}s of {c['duration']:.0f}s"))
         log(f"  -> {path.name} ({dur:.0f}s)")
         time.sleep(0.5)
@@ -294,8 +299,8 @@ def main():
     if not rows:
         raise SystemExit("nothing to do: give --targets or --species")
 
-    vdir = DATA / "videos" / a.session
-    out = ROOT / "output" / "coex_aquarium" / a.session
+    vdir = S.video_dir("common", a.session)
+    out = S.session_out(a.session)
     vdir.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     labels = pd.read_csv(LABELS, dtype=str, keep_default_na=False)

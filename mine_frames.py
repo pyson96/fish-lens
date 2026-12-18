@@ -6,7 +6,7 @@ video densely and lets the trained pipeline confirm the target species box by bo
     frames @ --fps -> on-device detector (output/detector/dinov2_vits14_336) -> every box
     -> crop classifier (output/classifier/dinov2_vits14_crop, crop head) -> keep if p(label species) >= --min-p
     -> quality (not small / truncated / blurry) -> near-duplicate removal (DINOv2 cosine >= --dedup)
-    -> dataset/coex_aquarium/frames/<Species>/<prefix>_f<frame>_t<90000+i>.jpg (extract_frames' name format and
+    -> dataset/<site>/frames/<Species>/<prefix>_f<frame>_t<90000+i>.jpg (site of the session: data_sites.py) (extract_frames' name format and
        box + 20% margin) + manifest.csv rows (verdict 'mined', selected), so train_crop_classifier.py,
        review_frames.py and normalize_frames.py treat them like any other video crop.
 Species the classifier does not know cannot be confirmed and are skipped (their extract_frames crops stay).
@@ -34,6 +34,7 @@ import torch
 from PIL import Image
 from tqdm import tqdm
 
+import data_sites as S
 import fish_crop as F
 from extract_frames import (CROP_PAD, DATA, EDGE_PX, MIN_SIDE, MINED, ROOT, crop_prefixes, farthest_point,
                             iter_frames, pad_box, same_taxon, sharpness, slug, species_dir)
@@ -184,7 +185,7 @@ def write_crops(path: Path, df: pd.DataFrame, sel, prefix: str, a):
             s = min(1.0, a.max_side / max(crop.shape[:2]))
             if s < 1:
                 crop = cv2.resize(crop, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
-            p = DATA / "frames" / species_dir(df.at[i, "target"]) / f"{prefix}_f{fi:06d}_t{MINED_TRACK + j}.jpg"
+            p = a.frames / species_dir(df.at[i, "target"]) / f"{prefix}_f{fi:06d}_t{MINED_TRACK + j}.jpg"
             p.parent.mkdir(parents=True, exist_ok=True)
             cv2.imencode(".jpg", crop, [cv2.IMWRITE_JPEG_QUALITY, 95])[1].tofile(str(p))
             dests[i] = str(p.relative_to(ROOT))
@@ -209,11 +210,13 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="count only, write nothing")
     a = ap.parse_args()
 
-    out = ROOT / "output" / "coex_aquarium" / a.session
-    vdir = DATA / "videos" / a.session
+    all_labels = S.read_labels()
+    site = S.aquarium_site(a.session, all_labels)
+    frames = a.frames = S.frames_dir(site)
+    out = S.session_out(a.session)
+    vdir = S.video_dir(site, a.session)
     if not (out / "manifest.csv").exists():
         raise SystemExit(f"{out / 'manifest.csv'} missing: run extract_frames.py --session {a.session} first")
-    all_labels = pd.read_csv(DATA / "video_labels.csv", dtype=str, keep_default_na=False)
     session_labels = all_labels[(all_labels["session"] == a.session) & (all_labels["species"] != "")]
     prefixes = crop_prefixes(session_labels)
     labels = session_labels[session_labels["file"].isin(a.only)] if a.only else session_labels
@@ -222,7 +225,7 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     pipe = Pipeline(device, a.det_thr)
     # --others: only species that already have a frames/ folder (filmed at this aquarium)
-    others_ok = {s for s in pipe.species if (DATA / "frames" / species_dir(s)).is_dir()} if a.others else set()
+    others_ok = {s for s in pipe.species if (frames / species_dir(s)).is_dir()} if a.others else set()
     report, new_rows, done = [], [], set()
     for r in tqdm(list(labels.itertuples()), desc="videos"):
         stem = Path(r.file).stem

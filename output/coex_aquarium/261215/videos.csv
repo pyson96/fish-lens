@@ -1,0 +1,42 @@
+video_id,file,species,group,mode,duration,sampled,static_skipped,detections,clean,tracklets,keep,review,reject,main_share,selected,held,warning
+261215_Amphiprion_melanopus,Amphiprion melanopus.mp4,Amphiprion melanopus,fish,object,69.1,414,0,2452,1269,616,33,0,583,0.25,115,False,main cluster only 25% of detections
+261215_Astronotus_ocellatus,Astronotus ocellatus.mp4,Astronotus ocellatus,fish,object,65.2,391,0,1243,600,335,40,9,286,0.77,254,False,
+261215_Atractosteus_tropicus,Atractosteus tropicus.mp4,Atractosteus tropicus,fish,object,36.9,221,0,870,500,84,3,0,81,0.25,61,False,main cluster only 25% of detections
+261215_Canthigaster_solandri,Canthigaster solandri.mp4,Canthigaster solandri,fish,object,29.8,179,0,368,275,21,1,1,19,0.98,70,False,
+261215_Canthigaster_solandri2,Canthigaster solandri2.mp4,Canthigaster solandri,fish,object,52.6,315,5,464,334,54,3,3,48,0.77,50,False,
+261215_Carassius_auratus,Carassius auratus.mp4,Carassius auratus,fish,object,22.8,137,0,613,261,61,6,1,54,0.71,53,False,
+261215_Carcharhinus_plumbeus,Carcharhinus plumbeus.mp4,Carcharhinus plumbeus,shark,object,16.9,102,0,511,173,60,2,0,58,0.26,15,False,main cluster only 26% of detections
+261215_Carcharhinus_plumbeus2,Carcharhinus plumbeus2.mp4,Carcharhinus plumbeus,shark,object,3.2,20,0,62,35,11,1,0,10,0.56,12,False,
+261215_Carcharhinus_plumbeus3,Carcharhinus plumbeus3.mp4,Carcharhinus plumbeus,shark,object,2.5,16,0,33,16,9,1,0,8,0.97,8,False,
+261215_Chaetodon_collare,Chaetodon collare.mp4,Chaetodon collare,fish,object,33.2,199,0,425,232,95,5,2,88,0.94,55,False,
+261215_Chaetodon_ephippium,Chaetodon ephippium.mp4,Chaetodon ephippium,fish,object,67.4,404,0,1285,693,140,3,9,128,0.69,183,False,
+261215_Chelmon_rostratus,Chelmon rostratus.mp4,Chelmon rostratus,fish,object,44.9,270,0,617,368,140,4,1,135,0.73,116,False,
+261215_Chelonia_mydas,Chelonia mydas.mp4,Chelonia mydas,turtle,object,40.4,243,0,247,217,7,2,0,5,1.0,43,False,
+261215_Crocodylus_siamensis,Crocodylus siamensis.mp4,Crocodylus siamensis,crocodile,object,19.7,119,6,113,102,1,1,0,0,1.0,12,False,
+261215_Cyphotilapia_frontosa,Cyphotilapia frontosa.mp4,Cyphotilapia frontosa,fish,object,49.6,298,0,334,255,42,3,0,39,0.95,48,False,
+261215_Cyprinus_carpio_nudus,Cyprinus carpio nudus.mp4,Cyprinus carpio nudus,fish,object,42.2,254,0,550,313,135,3,2,130,0.82,167,False,
+261215_Cyprinus_rubrofuscus,Cyprinus rubrofuscus.mp4,Cyprinus rubrofuscus,fish,object,37.7,226,0,405,188,121,5,0,116,0.75,75,False,
+261215_Diodon_holocanthus,Diodon holocanthus.mp4,Diodon holocanthus,fish,object,58.7,353,0,781,438,241,4,4,233,0.67,171,False,
+261215_Diodon_holocanthus2,Diodon holocanthus2.mp4,Diodon holocanthus,fish,object,10.4,63,0,158,104,44,3,0,41,0.49,42,False,
+261215_Diodon_liturosus,Diodon liturosus.mp4,Diodon liturosus,fish,object,39.2,235,0,456,283,132,6,1,125,0.61,95,False,
+261215_Epinephelus_lanceolatus,Epinephelus lanceolatus.mp4,Epinephelus lanceolatus,fish,object,19.8,119,0,191,117,36,2,0,34,0.92,70,False,
+261215_Etroplus_suratensis_2,Etroplus suratensis (2).mp4,Etroplus suratensis,fish,object,44.5,267,0,695,329,69,6,0,63,0.94,72,False,
+261215_Etroplus_suratensis,Etroplus suratensis.mp4,Etroplus suratensis,fish,object,15.7,95,0,298,157,55,4,1,50,0.69,23,False,
+261215_Iguana_iguana,Iguana iguana.mp4,Iguana iguana,lizard,object,37.1,222,0,252,181,16,8,0,8,1.0,169,False,
+261215_Iguana_iguana2,Iguana iguana2.mp4,Iguana iguana,lizard,object,46.1,277,0,281,165,22,10,0,12,0.99,162,False,
+261215_Labroides_dimidiatus,Labroides dimidiatus.mp4,Labroides dimidiatus,fish,object,58.7,353,0,1450,730,491,18,7,466,0.15,76,False,main cluster only 15% of detections
+261215_Lactoria_cornuta,Lactoria cornuta.mp4,Lactoria cornuta,fish,object,63.3,380,0,732,461,146,2,0,144,0.72,292,False,
+261215_Odonus_niger,Odonus niger.mp4,Odonus niger,fish,object,35.8,215,0,343,209,115,4,0,111,0.64,92,False,
+261215_Platax_orbicularis,Platax orbicularis.mp4,Platax orbicularis,fish,object,53.8,323,0,570,288,114,4,0,110,0.95,237,False,
+261215_Plectorhinchus_vittatus,Plectorhinchus vittatus.mp4,Plectorhinchus vittatus,fish,object,52.9,318,0,2838,1386,791,23,0,768,0.15,112,False,main cluster only 15% of detections
+261215_Protoreaster_nodosus,Protoreaster nodosus.mp4,Protoreaster nodosus,starfish,object,11.4,69,0,21,17,10,3,2,5,0.78,8,False,
+261215_Pseudanthias_squamipinnis,Pseudanthias squamipinnis.mp4,Pseudanthias squamipinnis,fish,object,55.5,334,0,1512,771,353,18,0,335,0.54,218,False,
+261215_Pseudobalistes_flavimarginatus,Pseudobalistes flavimarginatus.mp4,Pseudobalistes flavimarginatus,fish,object,30.8,185,0,565,254,121,4,1,116,0.75,124,False,
+261215_Scolopsis_bilineata,Scolopsis bilineata.mp4,Scolopsis bilineata,fish,object,34.4,206,0,446,195,99,6,2,91,0.72,82,False,
+261215_Silurus_asotus,Silurus asotus.mp4,Silurus asotus,fish,object,34.8,209,0,791,184,205,5,5,195,0.68,90,False,
+261215_Silurus_asotus2,Silurus asotus2.mp4,Silurus asotus,fish,object,50.6,304,0,1221,384,351,13,4,334,0.68,134,False,
+261215_Trachurus_japonicus,Trachurus japonicus.mp4,Trachurus japonicus,fish,object,20.2,122,0,1210,326,112,27,1,84,0.86,234,False,
+261215_Trachurus_japonicus2,Trachurus japonicus2.mp4,Trachurus japonicus,fish,object,23.2,139,0,709,512,83,9,2,72,0.67,0,False,
+261215_Triaenodon_obesus,Triaenodon obesus.mp4,Triaenodon obesus,shark,object,25.7,154,0,369,191,61,4,0,57,0.61,42,False,
+261215_Triaenodon_obesus2,Triaenodon obesus2.mp4,Triaenodon obesus,shark,object,17.5,106,0,794,318,91,1,0,90,0.39,41,False,
+261215_Zebrasoma_xanthurum,Zebrasoma xanthurum.mp4,Zebrasoma xanthurum,fish,object,52.0,312,0,2624,964,276,5,4,267,0.24,148,False,main cluster only 24% of detections

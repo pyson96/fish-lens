@@ -1,12 +1,14 @@
 """
-Make every file name in dataset/coex_aquarium/frames/<Species>/ match its folder, in the formats training reads:
+Make every file name in the aquarium sites' frames/<Species>/ (dataset/coex_aquarium, dataset/busan_aquarium:
+data_sites.py) match its folder, in the formats training reads:
     video crops   <session>_<Species>[_k]_f<frame>_t<track>.jpg     (own video of the folder's label)
                   <session>_<Species>_m<k>_f<frame>_t<track>.jpg    (crop moved by hand from another video's folder)
     screenshots   ss_<Species>_<YYYYMMDD>_<HHMMSS>[_n].<ext>          ('스크린샷 2026-10-29 100157.png', any other name
                                                                      -> the file's modified time)
     web photos    <YYMMDD>_web_<photo id>.jpg                        (web_images.py; left as they are)
+    uploads       <YYMMDD>_up_<file name>                            (review_frames.py; left as they are)
 A moved video crop's manifest row is pointed at its new path, so train_crop_classifier.py labels it by the folder.
-Folders without a species in video_labels.csv / species_info.csv are reported (training would stop on them).
+Folders without a species in video_labels.csv / species_info.csv / species.csv are reported (training would stop on them).
 
 Usage:
     python normalize_frames.py            # dry run
@@ -21,14 +23,14 @@ from pathlib import Path
 
 import pandas as pd
 
+import data_sites as S
 from extract_frames import crop_prefixes, slug, species_dir
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "dataset" / "coex_aquarium"
-FRAMES = DATA / "frames"
 EXTS = {".jpg", ".jpeg", ".png"}
 VID = re.compile(r"^(\d{6})_(.+)_f(\d{6})_t(\d+)\.jpg$")
 WEB = re.compile(r"^\d{6}_web_\d+\.jpg$")
+UP = re.compile(r"^\d{6}_up_")
 SS = re.compile(r"^ss_(.+)_(\d{8})_(\d{6})(?:_\d+)?$")
 KR = re.compile(r"^스크린샷 (\d{4})-(\d{2})-(\d{2}) (\d{6})")
 
@@ -38,10 +40,9 @@ def main():
     ap.add_argument("--apply", action="store_true")
     a = ap.parse_args()
 
-    labels = pd.read_csv(DATA / "video_labels.csv", dtype=str, keep_default_na=False)
+    labels = S.read_labels()
     labels = labels[labels["species"] != ""]
-    info = pd.read_csv(DATA / "species_info.csv", dtype=str, keep_default_na=False)
-    known = {species_dir(s) for s in pd.concat([labels["species"], info["species"]])}
+    known = {species_dir(s) for s in S.species_table().index}
     prefixes, own_dir = {}, {}
     for s, lab in labels.groupby("session"):
         prefixes.update(crop_prefixes(lab))
@@ -57,24 +58,25 @@ def main():
                 by_name[Path(d.replace("\\", "/")).name.lower()] = (f.parent.name, i)
 
     stats, changed, plan = Counter(), set(), {}
-    for folder in sorted(p for p in FRAMES.iterdir() if p.is_dir()):
+    for folder in sorted(p for s in S.SITES for p in S.frames_dir(s).iterdir() if p.is_dir()):
+        FRAMES = folder.parent
         sp = folder.name
         if sp not in known:
-            print(f"!! {sp}: no species in video_labels.csv / species_info.csv")
+            print(f"!! {sp}: no species in video_labels.csv / species_info.csv / species.csv")
             stats["unknown folder"] += 1
         taken = {p.name.lower() for p in folder.iterdir()}
         for p in sorted(folder.iterdir()):
             if p.suffix.lower() not in EXTS:
                 continue
             new, row = None, None
-            if WEB.match(p.name):  # web_images.py photos: named by collection date + photo id, labelled by folder
+            if WEB.match(p.name) or UP.match(p.name):  # named by date, labelled by folder (web_images.py, review page)
                 continue
             m = VID.match(p.name)
             if m:
                 session, mid, fr, tr = m[1], m[2], int(m[3]), int(m[4])
                 row = by_name.get(p.name.lower())
                 if row is None:
-                    print(f"?? no manifest row: {p.relative_to(DATA)}")
+                    print(f"?? no manifest row: {p.relative_to(ROOT)}")
                     stats["video crop without manifest row"] += 1
                     continue
                 if re.sub(r"_(m?\d+)$", "", mid) == sp:

@@ -1,0 +1,171 @@
+{
+ "_notes": {
+  "_": "2026-12-17, picked by eye from the pass-1 cache; track ids belong to this cache (re-run with --pass2-only only). Crop-level removals were done after the last pass 2 (see removed_crops.csv).",
+  "261215_Amphiprion_melanopus": "biggest cluster was butterflyfish; the clownfish (no head bar, as in 261103/261201) is in these tracks",
+  "261215_Atractosteus_tropicus": "dark gar only; the rest are redtail catfish, peacock bass and a white fish",
+  "261215_Canthigaster_solandri": "t2 t4 are other puffers",
+  "261215_Canthigaster_solandri2": "t1 t28 t39 are other fish",
+  "261215_Carassius_auratus": "t3 is a rock",
+  "261215_Carcharhinus_plumbeus": "t21 t14 sand tiger shark, t48 ray, t4 not clear",
+  "261215_Carcharhinus_plumbeus2": "t1 dark shark, not clear; t9 nothing",
+  "261215_Chaetodon_collare": "t66 another fish",
+  "261215_Chaetodon_ephippium": "t15 coral",
+  "261215_Iguana_iguana": "t0 t6 t12 t14 branches and scenery",
+  "261215_Plectorhinchus_vittatus": "biggest cluster was surgeonfish and damsels; the striped sweetlips are these tracks",
+  "261215_Pseudanthias_squamipinnis": "tracks with the pink/orange anthias; blue damsels inside them removed crop by crop",
+  "261215_Silurus_asotus": "t107 other fish",
+  "261215_Silurus_asotus2": "rejected tracks are carp, sturgeon and headless pieces",
+  "261215_Trachurus_japonicus2": "no horse mackerel in the video: giant trevally, golden trevally, rays",
+  "261215_Triaenodon_obesus": "t5 t8 t10 blacktip reef shark, t6 t11 shadows, t14 t16 t27 rays",
+  "261215_Triaenodon_obesus2": "t66 shark with dark fin tips, t21 not clear"
+ },
+ "only_track": {
+  "261215_Amphiprion_melanopus": [
+   291,
+   0,
+   205,
+   565,
+   541,
+   133,
+   267,
+   292,
+   192,
+   201,
+   320,
+   287,
+   586,
+   572,
+   289,
+   283,
+   600,
+   186,
+   188,
+   603,
+   599,
+   609,
+   280,
+   104,
+   122,
+   258,
+   255,
+   234,
+   275,
+   299,
+   462,
+   533,
+   412
+  ],
+  "261215_Plectorhinchus_vittatus": [
+   699,
+   197,
+   76,
+   299,
+   320,
+   138,
+   186,
+   497,
+   243,
+   208,
+   770,
+   363,
+   572,
+   230,
+   247,
+   191,
+   93,
+   227,
+   236,
+   255,
+   334,
+   265,
+   295
+  ],
+  "261215_Atractosteus_tropicus": [
+   1,
+   19,
+   22
+  ],
+  "261215_Pseudanthias_squamipinnis": [
+   0,
+   7,
+   133,
+   157,
+   166,
+   190,
+   221,
+   222,
+   224,
+   258,
+   264,
+   271,
+   289,
+   294,
+   283,
+   6,
+   124,
+   19
+  ],
+  "261215_Triaenodon_obesus": [
+   0,
+   4,
+   36,
+   55
+  ],
+  "261215_Triaenodon_obesus2": [
+   0
+  ],
+  "261215_Carcharhinus_plumbeus": [
+   0,
+   7
+  ],
+  "261215_Carcharhinus_plumbeus2": [
+   0
+  ]
+ },
+ "reject_track": {
+  "261215_Canthigaster_solandri": [
+   2,
+   4
+  ],
+  "261215_Canthigaster_solandri2": [
+   1,
+   28,
+   39
+  ],
+  "261215_Carassius_auratus": [
+   3
+  ],
+  "261215_Chaetodon_collare": [
+   66
+  ],
+  "261215_Chaetodon_ephippium": [
+   15
+  ],
+  "261215_Iguana_iguana": [
+   0,
+   6,
+   12,
+   14
+  ],
+  "261215_Silurus_asotus": [
+   107
+  ],
+  "261215_Silurus_asotus2": [
+   8,
+   25,
+   45,
+   96,
+   100,
+   102,
+   118,
+   179,
+   195,
+   221,
+   230,
+   238
+  ]
+ },
+ "skip": [
+  "261215_Trachurus_japonicus2"
+ ]
+}

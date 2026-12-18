@@ -10,7 +10,7 @@ For every downloaded photo:
     -> keep if p >= --min-p, or the label is in the classifier's top --top-k on a detector box (the iNat label is
        community-checked; the model, which knows these species mostly from aquarium video, must not object)
     -> near-duplicate removal -> at most --per-species diverse photos (farthest point)
-    -> dataset/coex_aquarium/frames/<Species>/<YYMMDD>_web_<photo id>.jpg   (box + 20% margin, like video crops)
+    -> dataset/inat_aquarium/<Species>/<YYMMDD>_web_<photo id>.jpg       (common folder; box + 20% margin)
        dataset/coex_aquarium/web_images.csv                                registry: box inside the saved crop,
                                                                            license, attribution, p
 <YYMMDD> is the collection date (today), so review_frames.py lists them under that date.
@@ -37,6 +37,7 @@ import torch
 from tqdm import tqdm
 
 import fish_crop as F
+import data_sites as S
 from extract_frames import DATA, ROOT, farthest_point, same_taxon, species_dir
 from mine_frames import Pipeline
 
@@ -163,7 +164,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
-    labels = pd.read_csv(DATA / "video_labels.csv", dtype=str, keep_default_na=False)
+    labels = S.read_labels()
+    alias, common = S.aliases(), S.common_folders()
     if a.species:
         species = a.species
     elif a.session:
@@ -236,7 +238,7 @@ def main():
             if s < 1:
                 crop = crop.resize((round(crop.width * s), round(crop.height * s)), resample=3)
             name = f"{a.date}_web_{x['photo_id']}.jpg"
-            dst = DATA / "frames" / species_dir(sp) / name
+            dst = S.COMMON / S.common_folder_for(species_dir(sp), common, alias) / name
             dst.parent.mkdir(parents=True, exist_ok=True)
             crop.save(dst, quality=95)
             new_rows.append(dict(file=name, species=sp, collected=a.date, source="inaturalist",

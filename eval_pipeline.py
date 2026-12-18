@@ -29,6 +29,7 @@ from tqdm import tqdm
 import fish_crop as F
 from backbones import load_backbone
 from predict import DETECTOR_DIR, Detector
+from data_sites import inat_photos
 from train_crop_classifier import NORM, inat_full_embeddings
 from train_detector import prepare, split
 
@@ -74,8 +75,9 @@ def main():
     te = np.flatnonzero(is_val)
     P = {k: [] for k in ("full", "main", "maxconf", "full+main", "full+maxconf", "oracle")}
     n_boxes = []
+    now = inat_photos(samples["image_path"].dropna())  # where a photo moved to another species folder is
     for i in tqdm(te, desc="val photos"):
-        img = F.load_rgb(ROOT / samples.at[i, "image_path"])
+        img = F.load_rgb(ROOT / now[samples.at[i, "image_path"]])
         _, boxes, scores = det(img)
         w, h = img.size
         order = np.argsort(-(scores * np.sqrt((boxes[:, 2] - boxes[:, 0]) * (boxes[:, 3] - boxes[:, 1]) / (w * h))))[:N_BOX] \

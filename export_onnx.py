@@ -109,7 +109,7 @@ def main_legacy():
     sess8 = ort.InferenceSession(str(int8), providers=["CPUExecutionProvider"])
     run = lambda s, x: s.run(None, {"image": x[None]})[0][0]
     rng = np.random.default_rng(0)
-    pool = sorted((ROOT / "dataset" / "inat_aquarium").rglob("*.jpg"))
+    pool = sorted(p for p in (ROOT / "dataset" / "inat_aquarium").glob("*/*.jpg") if p.stem.isdigit())  # iNat photos
     check = [ROOT / p for p in TEST_IMAGES] + [pool[i] for i in rng.choice(len(pool), N_CHECK, replace=False)]
 
     stats = {"max_abs_fp32": 0.0, "top1_fp32": 0, "top1_int8": 0, "top5_int8_contains_top1": 0,
@@ -287,8 +287,9 @@ def main_pipeline():
     bb_ref, head_ref, _ = load_classifier(CROP_CLS, cpu)
     detector_ref = Detector(bb_ref.model, cpu)
     rng = np.random.default_rng(0)
-    pool = sorted((ROOT / "dataset" / "inat_aquarium").rglob("*.jpg"))
-    photos = sorted((ROOT / "dataset" / "coex_aquarium" / "videos").glob("*/*.jpg"))  # unlabeled coex photos (not signs)
+    pool = sorted(p for p in (ROOT / "dataset" / "inat_aquarium").glob("*/*.jpg") if p.stem.isdigit())  # iNat photos
+    photos = sorted(p for d in ("coex_aquarium", "busan_aquarium")  # unlabeled aquarium photos (not signs)
+                    for p in (ROOT / "dataset" / d / "videos").glob("*/*.jpg"))
     tests = [ROOT / p for p in TEST_IMAGES]
     check = tests + photos + [pool[i] for i in rng.choice(len(pool), N_CHECK, replace=False)]
     st = dict(iou32=[], iou8=[], presence32=0, top1_32=0, top1_8=0, max_abs32=0.0)

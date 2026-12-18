@@ -46,6 +46,14 @@ SEED = 42
 
 # ----------------------------------------------------------------------------------------------- data
 
+def on_disk(items):
+    """The items without the iNat photos that were deleted from dataset/inat_aquarium after the index was built (a photo
+    moved to another species folder stays: image_path is its key, data_sites.inat_photos says where it is)."""
+    from data_sites import inat_photos
+    now = inat_photos(it["image_path"] for it in items if it["source"] == "inat")
+    return [it for it in items if it["source"] != "inat" or it["image_path"] in now]
+
+
 def prepare(add_new: bool = True):
     """Letterbox every training image once; boxes in letterbox pixels. Incremental: coex videos that are not in
     the index yet (e.g. a new session in video_labels.csv) are added, everything else is reused.
@@ -55,15 +63,14 @@ def prepare(add_new: bool = True):
     if not add_new:
         if not items:
             raise SystemExit(f"{index.relative_to(ROOT).as_posix()} is missing: run train_detector.py first")
-        return [it for it in items if it["source"] != "inat" or (ROOT / it["image_path"]).exists()]
+        return on_disk(items)
     (DATA / "inat").mkdir(parents=True, exist_ok=True)
     (DATA / "coex").mkdir(parents=True, exist_ok=True)
     if not any(it["source"] == "inat" for it in items):
         items += prepare_inat()
     items += prepare_coex({it["group"] for it in items if it["source"] == "coex"})
     index.write_text(json.dumps(items), encoding="utf-8")
-    # iNat photos deleted from dataset/inat_aquarium after the index was built stay out of training
-    return [it for it in items if it["source"] != "inat" or (ROOT / it["image_path"]).exists()]
+    return on_disk(items)
 
 
 def prepare_inat():
@@ -85,13 +92,14 @@ def prepare_inat():
 
 
 def prepare_coex(done_videos):
+    import data_sites as sites
     from extract_frames import iter_frames, slug
     items = []
-    labels = pd.read_csv(ROOT / "dataset" / "coex_aquarium" / "video_labels.csv", dtype=str, keep_default_na=False)
+    labels = sites.read_labels()  # every site's sessions (coex, busan, internet video in the common folder)
     todo = [r for r in labels[(labels["species"] != "") & (labels["group"] != "coral")].itertuples()
             if f"{r.session}_{slug(Path(r.file).stem)}" not in done_videos]
     for r in tqdm(todo, desc="coex frames"):
-        cache = ROOT / "output" / "coex_aquarium" / r.session / "cache"
+        cache = sites.session_out(r.session) / "cache"
         stem = Path(r.file).stem
         det = pd.read_csv(cache / f"{stem}.csv")
         if det.empty:  # no detections in the video (iter_frames would read every frame)
@@ -100,7 +108,7 @@ def prepare_coex(done_videos):
         frames = sorted(det["frame"].unique())[::2]
         by = det.groupby("frame")
         vid = f"{r.session}_{slug(stem)}"
-        for fi, bgr in iter_frames(ROOT / "dataset" / "coex_aquarium" / "videos" / r.session / r.file, 1, wanted=set(frames)):
+        for fi, bgr in iter_frames(sites.video_dir(r.site, r.session) / r.file, 1, wanted=set(frames)):
             img = Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
             lb, s, (ox, oy) = F.letterbox(img, S)
             dst = DATA / "coex" / f"{vid}_f{fi:06d}.jpg"
@@ -303,6 +311,7 @@ def pipeline_eval(bb, val, preds, thr, val_photos, device):
     """Classify the validation iNat photos with a head trained without them, crop by crop source."""
     from sklearn.linear_model import LogisticRegression
     import warnings
+    from data_sites import inat_photos
     from train_crop_classifier import NORM
     samples = pd.read_csv(ROOT / "output" / "classifier_crops" / "samples.csv", low_memory=False)
     views = np.load(ROOT / "output" / "classifier_crops" / "views.npy")
@@ -322,10 +331,11 @@ def pipeline_eval(bb, val, preds, thr, val_photos, device):
     boxes_csv = pd.read_csv(ROOT / "output" / "inat_aquarium" / "crops" / "boxes.csv").set_index("image_path")
     vi = {it["image_path"]: (it, p) for it, p in zip(val, preds) if it["source"] == "inat"}
     te = np.flatnonzero(is_val)
+    now = inat_photos(samples["image_path"].dropna())
     inputs = {"owlv2_label_aware (training crops)": [], "owlv2_main_box": [], "student_main_box": [], "whole_photo_letterbox": []}
     for i in te:
         r = samples.iloc[i]
-        img = F.load_rgb(ROOT / r["image_path"])
+        img = F.load_rgb(ROOT / now[r["image_path"]])
         w, h = img.size
         lb_s = S / max(w, h)
         ox, oy = (S - round(w * lb_s)) // 2, (S - round(h * lb_s)) // 2

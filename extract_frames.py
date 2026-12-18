@@ -19,10 +19,13 @@ Usage:
     python extract_frames.py --pass2-only --k 40      # re-decide / re-select from the cache
     python extract_frames.py --apply-review review_decisions_261020.json
     python extract_frames.py --session 261204 --det-thr 0.25 --static-diff 0.5 --main-min-score 0.3 --k 250 --k-per-sec 0  # YouTube
+        (how 261204 was made; its crops now lie hand-sorted in the common folder, so it is no longer run)
     python extract_frames.py --session 261208 --fps 6 --k 100000 --k-per-sec 0 --dedup 0.93 --novel-labels --big-ok 0.1  # every crop that differs
+The session's site (video_labels.csv `site`: coex | busan, see data_sites.py) decides <site> below:
+dataset/coex_aquarium or dataset/busan_aquarium. Internet-video sessions of the common folder are not run.
 Inputs:
-    dataset/coex_aquarium/videos/<session>/*.mp4
-    dataset/coex_aquarium/video_labels.csv     file -> species, rank, group (rows without species are skipped);
+    dataset/<site>/videos/<session>/*.mp4
+    dataset/coex_aquarium/video_labels.csv     file -> species, rank, group, site (rows without species are skipped);
                                                single_species=1: every fish in the video is the label, so no
                                                other-species removal (quality flags still apply);
                                                single_species=mixed: several species filmed together and the label
@@ -39,10 +42,10 @@ Inputs:
          "trust_label": [video, ...],           the main cluster is the label although the classifier disagrees
          "skip": [video, ...]}                  nothing usable: select nothing
 Outputs:
-    dataset/coex_aquarium/frames/<Species>/<session>_<Species>[_k]_f<frame>_t<track>.jpg   training crops (auto keep);
+    dataset/<site>/frames/<Species>/<session>_<Species>[_k]_f<frame>_t<track>.jpg   training crops (auto keep);
         crops moved by hand to another species folder are labelled by that folder (train_crop_classifier.py)
-    dataset/coex_aquarium/review/<Species>/...                                   crops of 'review' tracklets
-    dataset/coex_aquarium/review/_rejected/<Species>/...                         crops of 'reject' tracklets
+    dataset/<site>/review/<Species>/...                                   crops of 'review' tracklets
+    dataset/<site>/review/_rejected/<Species>/...                         crops of 'reject' tracklets
     output/coex_aquarium/<session>/{manifest.csv, tracks.csv, videos.csv, review.html, thumbs/, cache/}
 """
 
@@ -62,8 +65,10 @@ from scipy.optimize import linear_sum_assignment
 from sklearn.cluster import AgglomerativeClustering
 from tqdm import tqdm
 
+import data_sites as S
+
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "dataset" / "coex_aquarium"
+DATA = S.COEX  # species tables (species.csv, video_labels.csv, ...); videos and crops: data_sites per session
 OWL_ID = "google/owlv2-base-patch16-ensemble"
 CLASSIFIER_KEY = "dinov2_vits14"
 
@@ -598,7 +603,7 @@ def decide(videos: list[dict], cls_species: list[str], a):
 
 
 def write_outputs(videos, tracks, out: Path, a):
-    frames_dir, review_dir = DATA / "frames", DATA / "review"
+    frames_dir, review_dir = S.frames_dir(a.site), S.review_dir(a.site)
     thumbs = out / "thumbs"
     thumbs.mkdir(parents=True, exist_ok=True)
     for f in thumbs.glob("*.jpg"):
@@ -842,7 +847,7 @@ def apply_review(path: Path):
             if not src.exists():
                 continue
             if x["decision"] == "keep" and "review" in src.parts:
-                dst = DATA / "frames" / src.parent.name / src.name
+                dst = S.frames_dir(S.aquarium_site(d["session"])) / src.parent.name / src.name
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.move(src, dst)
                 man.at[i, "dest"], man.at[i, "selected"] = str(dst.relative_to(ROOT)), True
@@ -908,11 +913,13 @@ def main():
         return apply_review(a.apply_review)
     DET_THRESHOLD, STATIC_DIFF = a.det_thr, a.static_diff
 
-    vdir = DATA / "videos" / a.session
-    out = ROOT / "output" / "coex_aquarium" / a.session
+    all_labels = S.read_labels()
+    a.site = S.aquarium_site(a.session, all_labels)
+    vdir = S.video_dir(a.site, a.session)
+    out = S.session_out(a.session)
     cache = out / "cache"
     cache.mkdir(parents=True, exist_ok=True)
-    labels = pd.read_csv(DATA / "video_labels.csv", dtype=str, keep_default_na=False)
+    labels = all_labels
     labels = labels[(labels["session"] == a.session) & (labels["species"] != "")]
     if a.only:
         labels = labels[labels["file"].isin(a.only)]
@@ -949,7 +956,6 @@ def main():
     # Raw embeddings are anisotropic (any two aquarium crops score ~0.8 with SigLIP 2); subtracting the
     # session mean and re-normalizing spreads species apart. The mean is over every labelled video.
     loaded = {Path(r.file).stem: load_cache(cache, Path(r.file).stem, a.embed_backbone) for r in labels.itertuples()}
-    all_labels = pd.read_csv(DATA / "video_labels.csv", dtype=str, keep_default_na=False)
     session_labels = all_labels[(all_labels["session"] == a.session) & (all_labels["species"] != "")]
     stems = [Path(f).stem for f in session_labels["file"]]
     prefixes = crop_prefixes(session_labels)
