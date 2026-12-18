@@ -5,6 +5,7 @@
 - 기준: 2026-12-09 실행 결과 (`output/feature_patterns/`, 분석 이미지 23,747장, 215종)
 - 작성일: 2026-12-09
 - 2차 개선(SmoothGrad, Feature Mask Optimization, internal feature occlusion, Activation Maximization 확장)은 2026-12-10에 더했고 [14절](#v2)에 있습니다. 1~13절은 1차 버전의 기록 그대로입니다.
+- 3차 개선(guided projection: ResNet의 Guided Backprop처럼 선명한 그림, `--pick`)은 2026-12-16에 더했고 [15절](#v3)에 있습니다.
 - 모델 구조는 [model_architecture.md](model_architecture.md), 다른 스크립트는 [scripts.md](scripts.md)를 참고하세요.
 - 이 문서의 수치는 모두 위 실행에서 실제로 나온 값입니다. 각 실행의 인자·시간·검사 결과는 `output/feature_patterns/config.json`의 `runs`에 남아 있습니다.
 
@@ -1268,3 +1269,76 @@ feature 11개, top-9 이미지에서 본 것입니다. 전체 feature에 대한 
 | 실행 | `run`, `selftest`, `tree_digest`, `main` | 방법별 단계와 시간·메모리 기록, 62개 항목 self test, 1차 폴더 불변 확인, 명령행 인자 |
 
 바꾸지 않은 것: `Hooks`, `Net`, 순위 계산(`collect`, `ensure_ranks`), `ablate`, `ablation_table`의 계산. 다른 파일은 `.gitignore`(출력 폴더 한 줄)와 `docs/scripts.md`(설명 한 줄)만 고쳤고, `explain_classes.py`와 백본·헤드 가중치는 건드리지 않았습니다.
+
+<a id="v3"></a>
+## 15. 3차 개선: guided projection (`--guided`, `--pick`)
+
+- 기준: 2026-12-16 실행 (`output/feature_patterns_v3/`, 분석 이미지 34,960장, 234종). 이미지 집합이 달라져 1·2차의 feature 순위·수치와 직접 비교할 수 없습니다.
+
+### 15.1 왜 ViT 그림만 흐렸나
+
+[ResNet 문서](resnet_feature_visualization.md)의 선명한 그림은 **Guided Backprop** 줄입니다. 이 스크립트에는 일반 gradient와 SmoothGrad만 있었고, ResNet도 일반 gradient로 그리면 잡음처럼 보입니다. 즉 큰 차이는 모델이 아니라 역전파 규칙이었습니다. 여기에 ViT 고유의 이유(14 px 패치 격자, attention으로 넓게 퍼지는 영향)와, feature 123이 반응이 뚜렷하지 않은 유닛이라는 점이 더해졌습니다(새 집합에서 Block 12 MLP 123의 상위 9장 평균 z는 7.9, 그 Block의 중앙값은 17.2).
+
+### 15.2 방법
+
+Guided 규칙을 ViT에 그대로 옮기면 깨끗해 보이지만 깊은 Block에서 틀린 곳을 가리킵니다. Block 12 MLP 518에서 상위 1% 칸을 지웠을 때 activation 하락은 일반 gradient 94%, guided 규칙만 쓴 지도 5%였습니다. 그래서 두 질문을 나눠 답합니다.
+
+| 질문 | 가져오는 곳 |
+|---|---|
+| **어디** (패치별 비중) | 일반 gradient의 패치별 L1 비율. 모델의 실제 미분 |
+| **모양** (패치 안의 픽셀) | guided 역전파: GELU는 양의 신호와 양의 입력만 통과, attention 가중치와 LayerNorm의 scale은 상수로 취급 |
+
+이미지를 한 패치 안에서 7×7가지로 옮겨(2 px 간격) 각각 계산하고, 되돌려서 그 위치의 activation으로 가중 평균합니다. 이미지 구조는 남고 14 px 격자와 패치마다 반복되는 무늬는 사라집니다. 그림은 지도 질량의 70%가 들어가는 가장 작은 정사각형(window)으로 확대해 원본의 같은 영역과 나란히 놓습니다.
+
+`--pick N`은 feature를 번호로 고르는 대신, 상위 이미지의 최대값이 전체 분포에서 가장 두드러지는(평균 z가 큰) N개를 Block마다 고릅니다. 최대 패치가 몇 자리에 몰리거나 절반 넘게 한 행·한 열에 있는 feature는 위치에 묶인 것으로 보고 뺍니다.
+
+### 15.3 실행과 출력
+
+```
+python explain_features.py --blocks 2 4 6 8 10 12 --mode both --pick 8 --diverse --guided --out output/feature_patterns_v3
+python explain_features.py --blocks 12 --mode mlp --features 1399 --diverse --guided --out output/feature_patterns_v3
+```
+
+학습 crop이 바뀌었으므로 기존 폴더(`feature_patterns_v2`)에는 이어 쓸 수 없습니다. `--out`을 지정하세요.
+
+| 파일 | 내용 |
+|---|---|
+| `guided_projection/<id>_<sel>.jpg` | 논문 배치: 왼쪽 투영, 오른쪽 원본의 같은 영역 |
+| `guided_projection/<id>_<sel>_methods.jpg` | 같은 이미지에서 activation map · raw gradient · guided projection · 확대를 줄로 비교 |
+| `guided_projection/<id>_<sel>.npz` | 투영(이미지별 최댓값으로 나눈 float16) |
+| `index.html` | 카드마다 투영 그림과 수치. 위쪽 `guided` 체크박스로 거르기 |
+
+시간은 feature당 약 2초(9장, Block 12는 약 3초), 순위 계산 63초, 분포 계산 59초이고 GPU 메모리는 최대 1.75 GB입니다. 저장 용량은 feature당 약 10 MB입니다.
+
+### 15.4 결과
+
+`--pick 8`로 고른 96개 feature의 평균입니다. 하락은 지도 상위 1% 칸(8 px)을 레터박스 색으로 지웠을 때 잃은 activation의 비율입니다.
+
+| | raw gradient | guided projection | 윤곽선 대조 | 무작위 칸 |
+|---|---|---|---|---|
+| 전체 | 92% | 96% | 95% | 5% |
+| MLP, Block 12 | 71% | 88% | 90% | 8% |
+| token, Block 12 | 87% | 97% | 96% | 5% |
+
+그림에서 읽히는 것의 예입니다. 상위 9장을 눈으로 본 해석이며 대조 실험으로 확인한 이름이 아닙니다.
+
+| 유닛 | 상위 이미지에서 공통으로 강조된 것 |
+|---|---|
+| Block 6 MLP 1261 | 둥근 점과 고리(가오리의 흰 점, 눈, 빨판) |
+| Block 6 MLP 1222 | 가는 세로 막대가 가로선과 만나는 곳 |
+| Block 8 MLP 799 | 한 점에서 퍼지는 방사형 줄무늬 |
+| Block 8 MLP 844 | 좌우 대칭 구조의 중심(정면 얼굴, 위에서 본 머리, 불가사리) |
+| Block 12 MLP 1399 | 사람의 손·손가락·팔다리 |
+| Block 12 token 58 | 수초의 잎 |
+| Block 12 token 71 | 블루탱의 몸통 무늬 |
+
+### 15.5 해석할 때 주의할 점
+
+- **선의 모양은 상당 부분 사진의 윤곽선입니다.** 네트워크를 쓰지 않는 윤곽선(원본 − Gaussian blur)을 같은 비중으로 채운 대조 지도와의 cosine이 평균 0.73이고, 삭제 실험 점수도 대조 지도와 거의 같습니다(96%와 95%). feature를 구별하는 정보는 **어느 부분이 강조되었는가**에 있습니다. 그림을 feature가 기억하는 무늬의 원형으로 읽으면 안 됩니다.
+- token feature에서는 guided 모양이 feature를 거의 구별하지 않습니다. 같은 비중을 주면 다른 feature의 모양과 cosine이 0.96~1.0입니다(Block 4~12, 각 5개). MLP neuron은 0.58~0.86입니다.
+- 질감이 없는 부위에 값이 몰린 이미지에서는 점 무늬가 남습니다(Block 12 token 121).
+- 카드 제목의 z가 낮은 feature는 이 방법으로도 공통 패턴이 잘 보이지 않을 수 있습니다.
+
+### 15.6 코드
+
+`GuidedGELU` · `frozen_norm` · `frozen_attention` · `guided_feat`(forward 값은 모델과 같고 역전파 규칙만 다름), `guided_projection`(두 지도의 결합과 이동 평균), `mass_window` · `paper_sheet` · `add_guided`(그림·수치·저장), `pick_features`(`--pick`). self test에 9개 항목을 더해 71개이고 모두 통과했습니다.

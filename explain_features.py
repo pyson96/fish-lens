@@ -17,6 +17,11 @@ laid over the picture):
     top-K images       the images where the feature is highest (max over the patches), whatever their label;
                        pure = by activation only, --diverse = the best image of each video / aquarium group
   for ONE activation of each top image - feature f at one patch (its maximum, or --patch) - in pixel space:
+    --guided           guided projection: a picture in the style of Guided Backprop (the clear row of
+                       explain_resnet_features.py). WHERE comes from the plain gradient, the SHAPE inside a patch from
+                       a backward pass with the guided rule; see guided_projection(). The shape is largely the
+                       photo's own outline (measured: edge_cos), so it shows which parts of the image drive the
+                       feature, not a template of the feature
     --smoothgrad       (= --gradient) the input gradient averaged over noisy copies of the image (signed mean, and the
                        mean magnitude, which is something else); the plain gradient is kept beside it (--raw-gradient
                        = only that). Sensitivity of the activation to pixels, not a reconstruction
@@ -38,6 +43,7 @@ laid over the picture):
 Indexing
     --blocks     ONE-based: block 1 = model.blocks[0], block 12 = the last block
     --features   ZERO-based tensor index: 0..383 for token features, 0..1535 for MLP neurons ("0-31", "all")
+    --pick N     instead of --features: the N features of every block whose top images stand out most
     --patch      ZERO-based "row,col" on the patch grid, row 0 = top, col 0 = left (pixels [14 row, 14 row + 14))
 
 Passes over the images
@@ -52,6 +58,7 @@ Passes over the images
 Usage:
     python explain_features.py --blocks 8 --mode token --top-k 9        # all 384 token features of block 8
     python explain_features.py --blocks 8 --features 68 --diverse --smoothgrad --feature-mask --occlusion
+    python explain_features.py --blocks 4 8 12 --mode mlp --pick 8 --diverse --guided   # clear pictures
     python explain_features.py --blocks 8 --mode mlp --features 123 --maximize --am-target patch --am-param fourier
     python explain_features.py --blocks 1 4 8 12 --mode mlp --features 123 --diverse --smoothgrad --feature-mask \
         --occlusion --controls --maximize --ablation                    # everything, side by side
@@ -61,6 +68,8 @@ Outputs: output/feature_patterns_v2/   (output/feature_patterns/ holds the resul
     index.html, summary.csv, config.json
     block_XX/{token_features,mlp_neurons}/<f|n>NNNN_<pure|diverse>.{jpg,json,npz}   panel, numbers, activation maps
     raw_gradient/, smoothgrad/           full-size sheets and the raw tensors (.npz)
+    guided_projection/                   <id>_<sel>.jpg = projections beside the image regions they belong to (the
+                                         layout of the paper), _methods.jpg = beside the plain gradient, .npz
     feature_mask/, extracted_patterns/   one result per (feature, baseline, resolution): masks, curves, steps, numbers
     internal_occlusion/, activation_maximization/, feature_ablation/
     comparison/                          the panel at full resolution, agreement of the methods, controls
@@ -106,6 +115,7 @@ MASK_WEIGHTS = dict(region=(300.0, 0.5), blend=(1.0, 2.0))  # default (--mask-ar
 STATUS = ("ok", "no_reduction", "not_met", "no_margin")
 MEANC = np.asarray(IMAGENET_MEAN, np.float32)[:, None, None]  # the zero of the model's normalized input
 SCOPES, REPL = ("patch", "cls", "all"), ("zero", "mean")
+GUIDED = dict(edge_sigma=1.5, window_share=0.7, window_min=56, window_step=2, frac=(0.01, 0.1))
 HOT = np.stack([np.clip(np.linspace(0, 3, 256) - k, 0, 1) for k in range(3)], 1)  # black - red - yellow - white
 
 
@@ -778,14 +788,14 @@ def pool(v, P):
 DELETE = dict(cell=8, frac=0.1, random=10)
 
 
-def deletion(net, kind, b, f, x, patch, maps, rng):
+def deletion(net, kind, b, f, x, patch, maps, rng, frac=None):
     """Which saliency map points at pixels the activation needs? The input is cut into cells of `cell` pixels; the
-    `frac` of them that hold the most saliency are replaced by the letterbox color and the activation is measured
+    `frac` (DELETE) of them that hold the most saliency are replaced by the letterbox color and the activation is measured
     again (a real forward pass), next to `random` random sets of as many cells. maps {name: [K, S, S] >= 0}.
     Returns {name: activation after the deletion [K]} and 'random': [K, random]."""
     dev, K, cell = x.device, len(x), DELETE["cell"]
     n = net.size // cell
-    k, names = max(1, round(DELETE["frac"] * n * n)), list(maps)
+    k, names = max(1, round((frac or DELETE["frac"]) * n * n)), list(maps)
     sel = torch.zeros(K, len(names) + DELETE["random"], n * n, dtype=torch.bool, device=dev)
     for j, name in enumerate(names):
         sal = torch.as_tensor(maps[name], device=dev).reshape(K, n, cell, n, cell).sum((2, 4)).reshape(K, -1)
@@ -798,6 +808,148 @@ def deletion(net, kind, b, f, x, patch, maps, rng):
     out = measure(net, kind, b, f, x.repeat_interleave(V, 0) * (1 - m) + net.fill * m, patch.repeat_interleave(V))
     out = out.view(K, V).cpu().numpy()
     return {**{name: out[:, j] for j, name in enumerate(names)}, "random": out[:, len(names):]}
+
+
+# ----------------------------------------------------------------------------------------------- guided projection
+
+class GuidedGELU(torch.autograd.Function):
+    """GELU forward; backward the rule of Guided Backprop (Springenberg et al., 2015) instead of GELU's derivative:
+    only positive signals pass, and only through units whose input is positive."""
+
+    @staticmethod
+    def forward(ctx, x):
+        ctx.save_for_backward(x)
+        return nnf.gelu(x)
+
+    @staticmethod
+    def backward(ctx, g):
+        return g.clamp_min(0) * (ctx.saved_tensors[0] > 0)
+
+
+def frozen_norm(ln, x):
+    """A LayerNorm whose scale (1 / sd of the token) is a constant of the backward pass."""
+    x = x - x.mean(-1, keepdim=True)
+    return x / (x.pow(2).mean(-1, keepdim=True) + ln.eps).sqrt().detach() * ln.weight + ln.bias
+
+
+def frozen_attention(at, x):
+    """Self-attention whose weights are constants of the backward pass: the signal goes back through the values only,
+    to the tokens the model attended to."""
+    B, N, C = x.shape
+    q, k, v = at.qkv(x).reshape(B, N, 3, at.num_heads, C // at.num_heads).permute(2, 0, 3, 1, 4).unbind(0)
+    w = ((q * at.scale) @ k.transpose(-2, -1)).softmax(-1).detach()
+    return at.proj((w @ v).transpose(1, 2).reshape(B, N, C))
+
+
+def guided_feat(net, x01, kind, b):
+    """Net.feat with the three backward rules above. The forward values are the model's own (self test)."""
+    t = net.model.prepare_tokens_with_masks((x01 - net.mean) / net.std)
+    for i, blk in enumerate(net.blocks[:b + 1]):
+        t = t + blk.ls1(frozen_attention(blk.attn, frozen_norm(blk.norm1, t)))
+        h = GuidedGELU.apply(blk.mlp.fc1(frozen_norm(blk.norm2, t)))
+        if kind == "mlp" and i == b:
+            return h
+        t = t + blk.ls2(blk.mlp.fc2(h))
+    return frozen_norm(net.model.norm, t) if net.norm == "final" else t
+
+
+def guided_gradient(net, kind, b, f, x01, patch):
+    """The input "gradient" of activation[image, patch, f] under the guided rules. -> (g [K, 3, S, S], activation)"""
+    x = x01.detach().clone().requires_grad_(True)
+    act = guided_feat(net, x, kind, b)[torch.arange(len(x), device=x.device), net.pre + patch, f]
+    (g,) = torch.autograd.grad(act.sum(), x)
+    return g.detach(), act.detach()
+
+
+def edges(x):
+    """The image's own outlines, no network involved (image - Gaussian blur): the control for the projection's shape."""
+    return x - baseline_of(x, "blur", GUIDED["edge_sigma"], None)
+
+
+def patch_mass(g, P):
+    """[K, 3, S, S] -> [K, 1, G, G]: the L1 mass of every patch."""
+    return nnf.avg_pool2d(g.abs().sum(1, keepdim=True), P) * P * P
+
+
+def shift_offsets(n, P):
+    """n offsets (pixels) spread evenly over one patch, symmetric around 0."""
+    return [int(np.floor((i + 0.5) * P / n - P / 2 + 0.5)) for i in range(n)]
+
+
+def guided_projection(net, kind, b, f, x01, patch, n, bs):
+    """A clear picture of what drives ONE activation per image. A ViT has no ReLU / pooling network to run backwards,
+    and the guided rule alone is not to be trusted here: in the deep blocks it puts its mass on patches the
+    activation does not need. So the two questions are answered by two backward passes:
+        where   the share of the PLAIN gradient's L1 mass in every patch (the model's true derivative)
+        shape   the guided gradient inside the patch, scaled to that share
+    and both are averaged over n x n shifts of the image by less than a patch, every map shifted back: the 14-pixel
+    grid of the patch embedding averages out, the image's structure stays. A shift counts with the activation it
+    leaves at the target patch (the patch stays the same, its content moves by up to half a patch). Returns
+        map   [K, 3, S, S]  the projection (relative values; its mass per patch is the plain gradient's)
+        edge  [K, 3, S, S]  the same 'where' filled with the image's own outlines instead: the control for 'shape'
+        act   [n * n, K]    the activation at every shift"""
+    K, dev, P, S = len(x01), x01.device, net.patch, net.size
+    off, m = shift_offsets(n, P), P // 2 + 1
+    pad = nnf.pad(x01, (m,) * 4, mode="replicate")
+    tot, edge, acts = torch.zeros_like(x01), torch.zeros_like(x01), torch.zeros(n * n, K, device=dev)
+    near = lambda v: nnf.interpolate(v, size=(S, S), mode="nearest")
+
+    def step(lo, hi):
+        j = torch.arange(lo, hi, device=dev)
+        i, k = j // K, j % K
+        at = [(m - off[s // n], m - off[s % n]) for s in i.tolist()]
+        xs = torch.stack([pad[q, :, y:y + S, x:x + S] for q, (y, x) in zip(k.tolist(), at)])
+        raw, act = gradients(net, kind, b, f, xs, patch[k])
+        where = patch_mass(raw, P)
+        where = where / where.sum((2, 3), keepdim=True).clamp_min(1e-30) * act.clamp_min(0).view(-1, 1, 1, 1)
+        for out, shape in ((tot, guided_gradient(net, kind, b, f, xs, patch[k])[0]), (edge, edges(xs))):
+            g = nnf.pad(shape * near(where / patch_mass(shape, P).clamp_min(1e-30)), (m,) * 4)
+            back = torch.stack([g[q, :, 2 * m - y:2 * m - y + S, 2 * m - x:2 * m - x + S] for q, (y, x) in enumerate(at)])
+            out.index_add_(0, k, back)
+        acts[i, k] = act
+    guarded(step, n * n * K, [bs])
+    return dict(map=tot / n ** 2, edge=edge / n ** 2, act=acts)
+
+
+def mass_window(m, P):
+    """The smallest square window (sides are multiples of the patch size) that holds GUIDED['window_share'] of a map's
+    mass; of several, the one centred best on the map (its weighted median). m [S, S] >= 0 -> (x0, y0, side). A
+    compact pattern is enlarged by it; a spread one keeps the whole image."""
+    S, tot = len(m), float(m.sum())
+    if tot <= 0:
+        return 0, 0, S
+    cy, cx = (int(np.searchsorted(m.sum(ax, dtype=np.float64).cumsum(), tot / 2)) for ax in (1, 0))
+    c = np.pad(m.astype(np.float64).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    for side in range(GUIDED["window_min"], S, P):
+        o = np.unique(np.r_[np.arange(0, S - side + 1, GUIDED["window_step"]), S - side])
+        w = c[np.ix_(o + side, o + side)] - c[np.ix_(o, o + side)] - c[np.ix_(o + side, o)] + c[np.ix_(o, o)]
+        if w.max() >= GUIDED["window_share"] * tot:
+            far = (o[:, None] + side / 2 - cy) ** 2 + (o[None] + side / 2 - cx) ** 2
+            y, x = np.unravel_index(int(np.where(w >= GUIDED["window_share"] * tot, far, np.inf).argmin()), w.shape)
+            return int(o[x]), int(o[y]), side
+    return 0, 0, S
+
+
+def cut(tile, win, size):
+    """The window (x0, y0, side) of a tile at the input resolution, enlarged to size x size."""
+    x, y, n = win
+    return np.asarray(Image.fromarray(tile[y:y + n, x:x + n]).resize((size, size), Image.LANCZOS))
+
+
+def outline(tile, win):
+    """The window drawn on a tile at the input resolution (nothing when it is the whole image)."""
+    x, y, n = win
+    if n >= len(tile):
+        return tile
+    im = Image.fromarray(tile)
+    ImageDraw.Draw(im).rectangle([x, y, x + n - 1, y + n - 1], outline=(255, 220, 0))
+    return np.asarray(im)
+
+
+def guided_tiles(arr):
+    """Projections [K, 3, S, S] -> uint8 tiles, 0 = neutral gray, every tile on its own scale (99.5th percentile of
+    |value|: a little more contrast than the gradient rows, so that thin outlines stay visible)."""
+    return [grad_draw(v, "signed", max(float(np.quantile(np.abs(v), 0.995)), 1e-20)) for v in arr]
 
 
 # ----------------------------------------------------------------------------------------------- feature mask
@@ -1805,6 +1957,14 @@ def panel(rec, tiles, maps, grid, arr=None, xs=None, views=("signed",), shared=F
             cells, _ = grad_row(sg["mean"], xs, v, sg["mag"], shared, scale if v == "signed" else None)
             rows.append((f"SmoothGrad\n{GRAD_LABEL[v]}", cells, None if n else [
                 [f"3x3 share {pct(i['in_3x3'])}", f"cos(raw) {i['cos_raw']:.2f}"] for i in info["images"]]))
+    if "guided" in arr:
+        gp, cells = rec["guided"], guided_tiles(arr["guided"])
+        wins = [i["window"] for i in gp["images"]]
+        rows += [("guided\nprojection", cells, [["1% deleted:", f"loses {pct(i['drop_rel']['guided'][0])}"]
+                                                if i["drop_rel"] else ["no margin"] for i in gp["images"]]),
+                 ("image,\nwindow of\nthe pattern", [cut(t, w, size) for t, w in zip(u8img(xs), wins)], None),
+                 ("projection,\nsame window", [cut(t, w, size) for t, w in zip(cells, wins)],
+                  [[f"{w[2]} x {w[2]} px"] for w in wins])]
     if "mask" in arr:
         mk, v = rec["mask"], mask_views(xs, arr["mask"], arr["base"])
         cap = lambda fn: [fn(r) if r["status"] != "no_margin" else ["no margin"] for r in mk["images"]]
@@ -1871,6 +2031,10 @@ hidden 유닛(0~@@HID1@@). Block 번호는 1부터, feature·neuron 번호와 �
  <ul><li><b>raw grad</b>: 그 activation을 입력 픽셀로 미분한 값(회색 = 0, 밝으면 +, 어두우면 −). <b>SmoothGrad</b>: 노이즈를 더한 복사본들의
  gradient를 부호째 평균한 것. 'mean of |.|'는 크기를 먼저 구해 평균한 것으로 서로 다른 양입니다. 둘 다 국소 민감도이지 복원이 아닙니다.
  SmoothGrad가 깨끗해 보인다고 더 충실한 것은 아니므로, 각 지도가 가리킨 상위 10% 셀을 지웠을 때 activation이 얼마나 떨어지는지를 함께 적었습니다.</li>
+ <li><b>guided projection</b>: 그 activation을 켠 이미지 부분을 선명하게 그린 것. <u>어느 패치인지</u>는 실제 gradient의 패치별 비율에서,
+ <u>패치 안의 모양</u>은 양의 신호만 통과시키는 guided 역전파에서 가져오고, 이미지를 한 패치 안에서 조금씩 옮겨 평균 내 14px 격자를 없앴습니다.
+ 선의 모양은 상당 부분 <u>사진 자체의 윤곽선</u>입니다('윤곽선 유사도'가 1에 가까울수록 그렇습니다). 따라서 '이 feature가 이미지의 어디에 반응했는가'로
+ 읽어야 하며, feature가 기억하는 무늬의 원형으로 읽으면 안 됩니다. 'window'는 패턴의 70%가 들어가는 가장 작은 정사각형입니다.</li>
  <li><b>mask</b>: 그 activation을 목표 비율만큼 유지하는 가장 작은 영역을 최적화로 찾은 것(흰색 = 남김). 기본 방식(영역)은 면적 예산마다
  이진에 가까운 마스크를 하나씩 최적화해, 목표를 지킨 것 중 가장 작은 예산의 마스크를 씁니다. 마스크는 표시된 해상도의 격자에서 최적화하고
  가우시안으로 흐린 뒤 224로 확대한 것이므로 윤곽은 그 해상도·흐림 폭보다 정확하지 않습니다. 흐림이 없으면 최적화는 흩어진 점 무늬를 내놓고,
@@ -1903,6 +2067,7 @@ activation이 그 패치 픽셀에서만 온 것도 아닙니다(self-attention)
 <option value="ab">ablation 점수 하락 큰 순 (patch+CLS)</option><option value="abp">ablation 점수 하락 큰 순 (patch)</option>
 <option value="abx">ablation: 무작위 대비 큰 순</option><option value="ns">어종 수 적은 순</option>
 <option value="nsd">어종 수 많은 순</option></select>
+<label><input type="checkbox" id="hg"> guided</label>
 <label><input type="checkbox" id="hs"> SmoothGrad</label><label><input type="checkbox" id="hm"> mask</label>
 <label><input type="checkbox" id="ho"> occlusion</label><label><input type="checkbox" id="ha"> act. max.</label>
 <label><input type="checkbox" id="hb"> ablation</label>
@@ -1923,7 +2088,7 @@ const A=(d,k)=>d.ab?d.ab[k]:null,M=d=>d.m.length?d.m[0]:null,KEY={mx:d=>d.mx,z:d
  marea:d=>M(d)&&M(d).ok&&M(d).area!=null?-M(d).area:null,mdrop:d=>M(d)&&M(d).drop,mat:d=>M(d)&&M(d).at,
  mdrx:d=>M(d)&&M(d).drop!=null&&M(d).rd!=null?M(d).drop-M(d).rd:null};
 function apply(){const k=$('kind').value,b=$('blk').value,s=$('sel').value,q=$('q').value.trim().toLowerCase(),ix=idx($('ix').value);
- view=D.filter(d=>(!k||d.k===k)&&(!b||d.b==b)&&(!s||d.s===s)&&(!ix||ix(d.i))&&(!q||d.q.includes(q))&&(!$('hs').checked||d.sg)
+ view=D.filter(d=>(!k||d.k===k)&&(!b||d.b==b)&&(!s||d.s===s)&&(!ix||ix(d.i))&&(!q||d.q.includes(q))&&(!$('hg').checked||d.gp)&&(!$('hs').checked||d.sg)
   &&(!$('hm').checked||d.m.length)&&(!$('ho').checked||d.oc)&&(!$('ha').checked||d.am.length)&&(!$('hb').checked||d.ab));
  const key=KEY[$('sort').value];if(key){view=view.filter(d=>key(d)!=null);view.sort((x,y)=>key(y)-key(x))}page=0;draw()}
 function masks(d){let h=`<div class="scroll"><table><tr><th class="l">mask (방식 · 기준 이미지 · 최적화 해상도)</th><th>목표 달성</th><th>남긴 면적</th>
@@ -1946,6 +2111,9 @@ function card(d){const unit=d.k==='mlp'?'MLP neuron':'token feature',nm=d.k==='m
  if(d.ds)h+=`<br>전체 이미지에서 이미지별 최대값: 중앙값 ${fx(d.ds.p50)} · 99% ${fx(d.ds.p99)} · 최대 ${fx(d.ds.max)} · 패치 위치만으로 설명되는 분산 ${pc(d.ds.r2)}`;
  h+=`</p>`;
  if(d.tg)h+=`<p class="m"><b>픽셀 공간 분석의 대상</b>: 각 이미지에서 이 feature의 ${d.tg==='patch of the maximum'?'최대 패치':esc(d.tg)} 값 하나</p>`;
+ if(d.gp){const s=d.gp,e=s.del;h+=`<p class="m"><b>guided projection</b> (이동 ${s.n}×${s.n}) · 상위 1% 셀 삭제 시 activation 하락: guided ${pc(e.guided[0])} / raw gradient ${pc(e.raw_gradient[0])} /
+ 윤곽선 대조 ${pc(e.outlines[0])} / 무작위 ${pc(e.random[0])} · 윤곽선 유사도 ${fx(s.edge)} · 질량 절반이 모인 면적 ${fx(100*s.half,1)}% · ${lk(s.methods,'방법 비교 보기')} · ${lk(s.raw,'npz')}</p>
+ <img loading="lazy" src="${esc(s.sheet)}">`}
  if(d.sg){const s=d.sg,e=s.del;h+=`<p class="m"><b>SmoothGrad</b> (복사본 ${s.n}개, 노이즈 σ ${s.sigma}) · 대상 패치 주변 3×3 안의 비율: raw ${pc(s.in3r)} → SmoothGrad ${pc(s.in3)} ·
  raw와의 cosine ${fx(s.cos)} · 부호 일관성 ${fx(s.coh)} · 상위 10% 셀 삭제 시 activation 하락: raw ${pc(e.raw_gradient)} / SmoothGrad ${pc(e.smoothgrad)} /
  크기 평균 ${pc(e.smoothgrad_magnitude)} / 무작위 ${pc(e.random)} · ${lk(s.sheet,'SmoothGrad 전체 보기')} · ${lk(s.shared,'공통 척도')} · ${lk(d.g,'raw gradient 전체 보기')}</p>`}
@@ -1979,7 +2147,7 @@ function card(d){const unit=d.k==='mlp'?'MLP neuron':'token feature',nm=d.k==='m
 function draw(){const n=Math.max(1,Math.ceil(view.length/PER));page=Math.min(Math.max(page,0),n-1);
  $('count').textContent=`${view.length}개 패널 (전체 ${D.length}개)`;$('pg').textContent=`${page+1} / ${n}`;
  $('list').innerHTML=view.slice(page*PER,page*PER+PER).map(card).join('')}
-['kind','blk','sel','sort','hs','hm','ho','ha','hb'].forEach(i=>$(i).onchange=apply);['ix','q'].forEach(i=>$(i).oninput=apply);
+['kind','blk','sel','sort','hg','hs','hm','ho','ha','hb'].forEach(i=>$(i).onchange=apply);['ix','q'].forEach(i=>$(i).oninput=apply);
 $('prev').onclick=()=>{page--;draw();scrollTo(0,0)};$('next').onclick=()=>{page++;draw();scrollTo(0,0)};apply()</script></html>"""
 
 JOINT_HEAD = ("<h2>여러 feature 동시 ablation</h2><table><tr><th class='l'>Block · 종류</th><th class='l'>feature</th>"
@@ -2090,6 +2258,10 @@ def write_report(out, net):
                           in3r=avg(g["images"], "in_3x3") if g else None, cos=avg(sg["images"], "cos_raw"),
                           coh=avg(sg["images"], "coherence"), **{"del": sg["deletion"]["mean"]}, sheet=sg["sheet"],
                           shared=sg["sheet_shared"], raw=sg["raw"])
+        gp = r.get("guided")
+        gpd = gp and dict(n=gp["config"]["shifts"], edge=avg(gp["images"], "edge_cos"),
+                          half=avg(gp["images"], "half_mass_area"), **{"del": gp["deletion"]["mean"]},
+                          sheet=gp["sheet"], methods=gp["sheet_methods"], raw=gp["raw"])
         ocd = oc and dict(win=oc["config"]["window"], fill=oc["config"]["fill"], mx=oc["summary"]["max_drop_rel"],
                           tg=oc["summary"]["target_drop_rel"], dist=oc["summary"]["distance_to_target"],
                           mxa=avg(oc["images"], "max_drop"), tga=avg(oc["images"], "target_drop"),
@@ -2104,7 +2276,7 @@ def write_report(out, net):
                            r2=ds["position_r2"]),
             t=[[species[(t["species"], t["korean"])], t["group"], t["max"], t["mean"], t["cls"], *t["patch"]]
                for t in top],
-            sg=sgd, sgi=[[gi["in_3x3"], si["in_3x3"], si["cos_raw"], si["coherence"]]
+            gp=gpd, sg=sgd, sgi=[[gi["in_3x3"], si["in_3x3"], si["cos_raw"], si["coherence"]]
                          for gi, si in zip(g["images"], sg["images"])] if sg and g else None,
             m=[mask_row(m) for m in mv],
             mi=[[i["status"], i.get("area"), i.get("retention_rel"), i.get("drop_rel"), shift(i, "keep_rel"),
@@ -2130,6 +2302,11 @@ def write_report(out, net):
             row.update(sg_samples=sgd["n"], sg_noise=sgd["sigma"], sg_in_patch=avg(sg["images"], "in_patch"),
                        sg_in_3x3=sgd["in3"], sg_cos_raw=sgd["cos"], sg_coherence=sgd["coh"],
                        **{f"deletion_{k}": v for k, v in sg["deletion"]["mean"].items()})
+        if gp:
+            row.update(guided_shifts=gpd["n"], guided_edge_cos=gpd["edge"], guided_half_mass_area=gpd["half"],
+                       guided_in_3x3=avg(gp["images"], "in_3x3"),
+                       **{f"guided_deletion{100 * q:g}pct_{n}": v[i] for n, v in gp["deletion"]["mean"].items()
+                          for i, q in enumerate(gp["config"]["frac"])})
         if mv:
             s = mv[0]["summary"]
             row.update(mask_variant=mv[0]["variant"], mask_variants=len(mv),
@@ -2203,7 +2380,7 @@ def write_report(out, net):
 # ----------------------------------------------------------------------------------------------- one feature
 # `c` is the run's context (see run()): arguments, model, image set, rankings, head, counters.
 
-PIXEL = ("gradient", "smoothgrad", "mask", "occlusion", "controls")  # analyses of ONE activation per top image
+PIXEL = ("gradient", "smoothgrad", "guided", "mask", "occlusion", "controls")  # analyses of ONE activation per top image
 
 
 def feature_record(c, kind, b, f, pos, mp, cl):
@@ -2274,7 +2451,7 @@ def load_arrays(c, rec, arr, xs):
     """The arrays the panel draws that this run did not compute: from the files of the earlier run. Adds the
     baseline images of the mask (they are a function of the inputs)."""
     read = dict(gradient=lambda z: z["grad"], smoothgrad=lambda z: dict(mean=z["mean"], mag=z["mag"]),
-                mask=lambda z: z["mask"], occlusion=lambda z: z["drop_map"])
+                guided=lambda z: z["map"].astype(np.float32), mask=lambda z: z["mask"], occlusion=lambda z: z["drop_map"])
     for key, fn in read.items():
         if key in rec and key not in arr:
             path = c.out / rec[key]["raw"]
@@ -2368,6 +2545,86 @@ def add_smoothgrad(c, rec, kind, b, f, x, tg, g):
             mean={**{n: avg(images, "deletion_drop_rel", n) for n in maps},
                   "random": avg(images, "deletion_random_drop_rel", 0)}))
     return dict(mean=mean, mag=mag)
+
+
+def paper_sheet(title, left, right, caps, cols=3, size=176):
+    """Two blocks of tiles side by side, the layout of Zeiler & Fergus, fig. 2: the projections of the top images, and
+    the regions of the images they belong to, in the same order."""
+    n, f, small = len(left), font(13), font(11)
+    rows, wide, high = -(-n // cols), cols * (size + GAP), size + GAP + 28
+    im = Image.new("RGB", (max(2 * wide + 24, int(f.getlength(title[0])) + 12), 62 + rows * high), (255, 255, 255))
+    d = ImageDraw.Draw(im)
+    d.text((6, 4), title[0], font=f, fill=(0, 0, 0))
+    d.text((6, 22), clip_text(title[1], im.width - 12, small), font=small, fill=(90, 90, 90))
+    for x0, head, tiles in ((6, "guided projection (gray = 0, scale per tile)", left),
+                            (6 + wide + 12, "the same region of the input", right)):
+        d.text((x0, 42), head, font=small, fill=(0, 0, 0))
+        for i, t in enumerate(tiles):
+            x, y = x0 + i % cols * (size + GAP), 60 + i // cols * high
+            im.paste(Image.fromarray(t), (x, y))
+            if tiles is right:
+                for j, line in enumerate(caps[i]):
+                    d.text((x, y + size + 1 + 13 * j), clip_text(line, size, small), font=small,
+                           fill=(0, 0, 0) if j == 0 else (90, 90, 90))
+    return im
+
+
+def add_guided(c, rec, kind, b, f, x, tg, g, mp):
+    """The guided projection of the target activation of every top image, with the two numbers that say how to read
+    it: the deletion test (does the picture point at pixels the activation needs?) and edge_cos (how much of its
+    shape is the photo's own outline?). g: the plain gradient, mp [K, N]: the activation maps."""
+    a, net, name, d, pt = c.a, c.net, f"{rec['id']}_{c.sel}", c.out / "guided_projection", tg["pt"]
+    r = guided_projection(net, kind, b, f, x, pt, a.guided_shifts, a.smooth_batch)
+    c.stats["gradient_nonfinite"] += int((~torch.isfinite(r["map"])).sum())
+    P_, E_, xs = r["map"].cpu().numpy(), r["edge"].cpu().numpy(), x.cpu().numpy()
+    maps = dict(raw_gradient=np.abs(g).sum(1), guided=np.abs(P_).sum(1), outlines=np.abs(E_).sum(1))
+    after = [deletion(net, kind, b, f, x, pt, maps, np.random.default_rng(a.seed + f), q) for q in GUIDED["frac"]]
+    a0, mg, live, images = *(tg[k].cpu().numpy() for k in ("a0", "margin", "live")), []
+    for k, p in enumerate(pt.tolist()):
+        m = maps["guided"][k]
+        srt = np.sort(m.ravel())[::-1].astype(np.float64).cumsum()
+        in_patch, in_3x3 = grad_stats(P_[k], p, net)
+        images.append(dict(
+            activation=float(a0[k]), empty=bool(m.max() <= 0), in_patch=in_patch, in_3x3=in_3x3,
+            half_mass_area=float((srt < srt[-1] / 2).mean()), window=list(mass_window(m, net.patch)),
+            edge_cos=float((P_[k] * E_[k]).sum() / max(np.linalg.norm(P_[k]) * np.linalg.norm(E_[k]), 1e-30)),
+            shift_activation=float(r["act"][:, k].clamp_min(0).mean() / max(a0[k], 1e-12)) if a0[k] > 0 else None,
+            drop_rel={n: [float((a0[k] - np.mean(z[n][k])) / mg[k]) for z in after] for n in (*maps, "random")}
+            if live[k] else None))
+    d.mkdir(parents=True, exist_ok=True)
+    top = np.abs(P_).max((1, 2, 3), keepdims=True).clip(1e-30)
+    P_ = (P_ / top).astype(np.float16).astype(np.float32)  # what is stored is what is drawn, now and in later runs
+    np.savez_compressed(d / f"{name}.npz", map=P_.astype(np.float16), shift_activation=r["act"].cpu().numpy(),
+                        patches=pt.cpu().numpy(), rows=np.array([t["row"] for t in rec["top"]]))
+    drops = {n: [avg(images, "drop_rel", n, q) for q in range(len(GUIDED["frac"]))] for n in (*maps, "random")}
+    cells, u8, wins = guided_tiles(P_), u8img(xs), [i["window"] for i in images]
+    unit = f"Block {b + 1:02d} | {'MLP neuron' if kind == 'mlp' else 'token feature'} {f}"
+    caps = [[f"{k + 1}. {t['korean'] or t['species']}", f"act {t['max']:.3g} r{t['patch'][0]} c{t['patch'][1]} | "
+             f"{w[2]} px"] for k, (t, w) in enumerate(zip(rec["top"], wins))]
+    paper_sheet([f"{unit} | top-{len(images)} {'one per group' if c.sel == 'diverse' else 'by activation'} | guided projection",
+                 f"where = plain gradient, shape = guided backward pass, mean of {a.guided_shifts} x {a.guided_shifts} "
+                 f"shifts | window = {GUIDED['window_share']:.0%} of the mass | outlines of the photo: cos {avg(images, 'edge_cos'):.2f}"],
+                [cut(t, w, 176) for t, w in zip(cells, wins)], [cut(t, w, 176) for t, w in zip(u8, wins)], caps) \
+        .save(d / f"{name}.jpg", quality=93)
+    S = net.size
+    sheet(f"{unit} | guided projection of the activation at the marked patch | every tile on its own scale", [
+        ("image\n(window)", [outline(t, w) for t, w in zip(marked(c, x, tg), wins)], caps),
+        ("act +", [heat(t, m, rec["scale"], WARM) for t, m in zip(u8, mp.reshape(len(u8), net.grid, net.grid))], None),
+        ("raw grad\nsigned", grad_row(g, xs, "signed")[0], None), ("guided\nprojection", cells, None),
+        ("image,\nwindow", [cut(t, w, S) for t, w in zip(u8, wins)], None),
+        ("projection,\nwindow", [cut(t, w, S) for t, w in zip(cells, wins)], None)], S) \
+        .save(d / f"{name}_methods.jpg", quality=90)
+    rec["guided"] = dict(
+        config=c.conf["guided"], patches=pt.tolist(), images=images, sheet=f"guided_projection/{name}.jpg",
+        sheet_methods=f"guided_projection/{name}_methods.jpg", raw=f"guided_projection/{name}.npz",
+        note="where = the plain gradient's L1 share per patch; shape = the gradient under the guided rules (GELU: "
+             "positive signal, positive input; attention weights and LayerNorm scale constant); averaged over shifts "
+             "of less than a patch. edge_cos = cosine with the photo's own outlines under the same 'where' (1 = the "
+             "shape inside the patches is the photo's outline). .npz: every map divided by its largest |value|",
+        deletion=dict(what=f"cells of {DELETE['cell']} px ranked by the map; the top {GUIDED['frac']} replaced by the "
+                           f"letterbox color; drop of the activation / (activation - all-fill activation); outlines = "
+                           f"the control map", mean=drops))
+    return P_
 
 
 def am_conf(c):
@@ -2555,6 +2812,20 @@ def parse_ints(tokens, lo, hi, what):
     return sorted(set(out))
 
 
+def pick_features(rk, pool, K, n, grid):
+    """The n features whose top-K images stand out most: the mean of their maxima in units of the feature's own sd
+    over the set (z). A feature whose maxima sit on fewer than K / 2 different patches, or more than half of them in
+    one row or one column of the grid (the image border, the edge of the letterbox), is left out: it follows the
+    position, not the image. rk: the rankings of one point. -> indices, the clearest first"""
+    score, at = rk[f"{pool}_score"][:K], rk[f"{pool}_patch"][:K]
+    z = ((score - rk["mu"]) / np.maximum(rk["sd"], 1e-12)).mean(0)
+    places = np.array([len(set(at[:, j].tolist())) for j in range(at.shape[1])])
+    line = np.array([max(np.bincount(v).max() for v in divmod(at[:, j], grid)) for j in range(at.shape[1])])
+    z[(places < len(score) / 2) | (line > len(score) / 2) | ~np.isfinite(z) | (score[0] <= 0)] = -np.inf
+    order = np.argsort(-z, kind="stable")[:n]
+    return order[np.isfinite(z[order])]
+
+
 def parse_patch(text, grid):
     try:
         r, c = [int(v) for v in text.split(",")]
@@ -2573,7 +2844,7 @@ CONVENTIONS = dict(
     pure="top-K images by max-over-patches activation",
     diverse="best image of each group, top-K groups (explain_classes.pick)",
     input="fish_crop.classifier_input(crop, box) -> [0, 1] -> ImageNet normalization (as explain_classes.py)",
-    pixel_space="SmoothGrad, feature mask, occlusion and controls explain ONE activation per top image: the feature "
+    pixel_space="Guided projection, SmoothGrad, feature mask, occlusion and controls explain ONE activation per top image: the feature "
                 "at a fixed patch (its maximum, or --patch); `_rel` values are (activation - baseline activation) / "
                 "(original - baseline activation)")
 
@@ -2592,13 +2863,17 @@ def run(a, out, net=None):
     if a.report_only:
         print(f"report: {write_report(out, net)} panels -> {out / 'index.html'}")
         return {}
-    pixel = [k for k, on in zip(PIXEL, (a.raw_gradient or a.smoothgrad, a.smoothgrad, a.feature_mask, a.occlusion,
-                                        a.controls)) if on]
+    pixel = [k for k, on in zip(PIXEL, (a.raw_gradient or a.smoothgrad or a.guided, a.smoothgrad, a.guided,
+                                        a.feature_mask, a.occlusion, a.controls)) if on]
     heavy = bool(pixel) or a.maximize or a.ablation
-    if heavy and not a.features and not a.allow_all:
-        raise SystemExit("--smoothgrad / --raw-gradient / --feature-mask / --occlusion / --controls / --maximize / "
+    if a.pick and a.features:
+        raise SystemExit("--pick chooses the features: give either --pick or --features")
+    if heavy and not a.features and not a.pick and not a.allow_all:
+        raise SystemExit("--guided / --smoothgrad / --raw-gradient / --feature-mask / --occlusion / --controls / --maximize / "
                          "--ablation run for the features named with --features (add --allow-all to run them for "
-                         "every feature)")
+                         "every feature, or --pick N for the N clearest ones)")
+    if a.guided and not 1 <= a.guided_shifts <= net.patch:
+        raise SystemExit(f"--guided-shifts: 1..{net.patch}")
     if a.ablation and a.ablate_random < 2:
         raise SystemExit("--ablate-random: at least 2 random features are needed for the baseline")
     if a.ablation and a.norm == "final" and a.mode != "mlp":
@@ -2630,6 +2905,8 @@ def run(a, out, net=None):
     c.conf = dict(
         gradient=dict(patch=a.patch),
         smoothgrad=dict(patch=a.patch, samples=a.smooth_samples, noise=a.smooth_noise, seed=a.seed),
+        guided=dict(patch=a.patch, shifts=a.guided_shifts, **{k: list(v) if isinstance(v, tuple) else v
+                                                              for k, v in GUIDED.items()}),
         mask=dict(patch=a.patch, mode=a.mask_mode, areas=sorted(a.mask_areas) if a.mask_mode == "region" else None,
                   baseline=a.mask_baseline, resolution=a.mask_res, multiscale=a.mask_multiscale, smooth=a.mask_smooth,
                   steps=a.mask_steps, lr=a.mask_lr, retention=a.mask_retention, act=a.mask_act, area=a.mask_area,
@@ -2666,8 +2943,11 @@ def run(a, out, net=None):
 
     want, skipped = {}, 0
     for k, b in points:
-        fs = np.array([f for f in feats[k] if not done(k, b, f)], dtype=np.int64)
-        skipped += len(feats[k]) - len(fs)
+        chosen = pick_features(c.ranks[(k, b)], c.pool, a.top_k, a.pick, net.grid) if a.pick else feats[k]
+        if a.pick:
+            print(f"--pick: block {b + 1} {k} {chosen.tolist()}", flush=True)
+        fs = np.array([f for f in chosen if not done(k, b, f)], dtype=np.int64)
+        skipped += len(chosen) - len(fs)
         if len(fs):
             want[(k, b)] = (fs, c.ranks[(k, b)][f"{c.pool}_img"][:a.top_k, fs].T.copy())
     if skipped:
@@ -2713,6 +2993,8 @@ def run(a, out, net=None):
                     if a.smoothgrad:
                         arr["smoothgrad"] = timed("smoothgrad", n, add_smoothgrad, c, rec, kind, b, f, x, tg,
                                                   arr["gradient"])
+                    if a.guided:
+                        arr["guided"] = timed("guided", n, add_guided, c, rec, kind, b, f, x, tg, arr["gradient"], mp)
                     if a.feature_mask:
                         arr["mask"] = timed("feature_mask", n, add_mask, c, rec, kind, b, f, x, tg, pos)
                     if a.occlusion:
@@ -2819,7 +3101,7 @@ def selftest(a):
     sub = SimpleNamespace(**{**vars(a), "max_images": a.max_images or 300, "blocks": ["1", str(mid + 1), str(L)],
                              "mode": "both", "features": ["5", "123"], "top_k": 9, "diverse": False, "norm": "none",
                              "fresh": True, "resume": False, "smoothgrad": False, "raw_gradient": False,
-                             "feature_mask": False, "occlusion": False, "controls": False, "maximize": False,
+                             "guided": False, "pick": 0, "feature_mask": False, "occlusion": False, "controls": False, "maximize": False,
                              "ablation": False, "selftest": False, "report_only": False, "split": "all",
                              "source": None, "patch": None, "mask_mode": "region", "mask_multiscale": False,
                              "mask_area": MASK_WEIGHTS["region"][0], "mask_tv": MASK_WEIGHTS["region"][1],
@@ -2984,6 +3266,57 @@ def selftest(a):
           torch.allclose(ao[0], fm[rows4, other], atol=1e-4) and not torch.allclose(ao[0], fm.max(1).values, atol=1e-4),
           f"given patch {[round(float(v), 3) for v in ao[0]]}, maximum {[round(float(v), 3) for v in fm.max(1).values]}")
 
+    print("guided projection")
+    worst = 0.0
+    with torch.no_grad():
+        for k_, b_ in (("token", mid), ("mlp", mid), ("token", L - 1), ("mlp", L - 1)):
+            ref_ = net.feat(xi, k_, b_)
+            worst = max(worst, float((guided_feat(net, xi, k_, b_) - ref_).abs().max() / ref_.abs().max()))
+        net.norm = "final"
+        ref_ = net.feat(xi, "token", mid)
+        worst = max(worst, float((guided_feat(net, xi, "token", mid) - ref_).abs().max() / ref_.abs().max()))
+        net.norm = "none"
+    check("guided projection: its forward pass computes the model's own activations (only the backward rules differ)",
+          worst < 1e-4, f"largest relative difference {worst:.1e}")
+    u = torch.tensor([-2.0, -0.5, 0.5, 2.0, 2.0], requires_grad=True)
+    (gu,) = torch.autograd.grad(GuidedGELU.apply(u), u, torch.tensor([1.0, 1.0, 3.0, -1.0, 2.0]))
+    check("guided projection: GELU passes a positive signal through a positive input unchanged, nothing else",
+          gu.tolist() == [0.0, 0.0, 3.0, 0.0, 2.0], str(gu.tolist()))
+    off = shift_offsets(7, P)
+    check("guided projection: shifts are symmetric, include 0 and stay inside one patch",
+          off == [-v for v in off[::-1]] and 0 in off and max(off) - min(off) < P and shift_offsets(1, P) == [0], str(off))
+    one = guided_projection(net, kind, b, f, xi, pt, 1, 32)
+    share = lambda v: patch_mass(v, P) / patch_mass(v, P).sum((2, 3), keepdim=True)
+    gap = max(float((share(one[k_]) - share(gr)).abs().max()) for k_ in ("map", "edge"))
+    check("guided projection: without shifts every patch holds the plain gradient's share of the mass (so does the "
+          "outline control)", gap < 1e-4, f"largest difference of a patch's share {gap:.1e}")
+    ga, gb = (guided_projection(net, kind, b, f, xi, pt, 3, n_) for n_ in (32, 5))
+    gap = float((ga["map"] - gb["map"]).abs().max() / ga["map"].abs().max())
+    check("guided projection: the batch size does not change the result; the unshifted copy has the target's activation",
+          gap < 1e-2 and torch.allclose(ga["act"][4], act, atol=1e-3) and bool(torch.isfinite(ga["map"]).all()),
+          f"largest difference {gap:.1e} of the largest value")
+    # every shifted map is shifted back: the outlines of 7 x 7 shifted copies fall on those of the image itself. With
+    # the maps left where the shifts put them they would not (the same average over copies of the outline image)
+    cos_ = lambda u_, v_: float(nnf.cosine_similarity(u_.flatten(1), v_.flatten(1)).min())
+    moved = sum(torch.roll(one["edge"], (dy_, dx_), (2, 3)) for dy_ in off for dx_ in off) / len(off) ** 2
+    back, lost = cos_(guided_projection(net, kind, b, f, xi, pt, 7, 32)["edge"], one["edge"]), cos_(moved, one["edge"])
+    check("guided projection: every shifted map is shifted back (outlines of the mean = outlines of the image)",
+          back > 0.6 and back > lost + 0.3, f"cosine {back:.2f}; {lost:.2f} if the maps were not shifted back")
+    m_ = np.zeros((S, S), np.float32)
+    m_[150:170, 30:50] = 1
+    wx, wy, wn = mass_window(m_, P)
+    check("guided projection: the window is the smallest one that holds the pattern; a spread map keeps the image",
+          wn == GUIDED["window_min"] and abs(wx + wn / 2 - 40) <= 2 and abs(wy + wn / 2 - 160) <= 2
+          and mass_window(np.ones((S, S), np.float32), P)[2] >= 0.8 * S and mass_window(m_ * 0, P) == (0, 0, S),
+          f"pattern x 30..50, y 150..170 -> window x {wx}, y {wy}, {wn} px")
+    rk_ = ranks[(kind, b)]
+    got_ = pick_features(rk_, "pure", 9, 12, G)
+    z_ = ((rk_["pure_score"][:9] - rk_["mu"]) / rk_["sd"]).mean(0)
+    check("--pick: sorted by the mean z of the top images, no feature whose maxima share a few positions",
+          len(got_) == 12 and bool(np.all(np.diff(z_[got_]) <= 0))
+          and all(len(set(rk_["pure_patch"][:9, j].tolist())) >= 4.5 for j in got_)
+          and all(np.bincount(v).max() <= 4 for j in got_ for v in divmod(rk_["pure_patch"][:9, j], G)), str(got_.tolist()))
+
     print("feature mask")
     base = baseline_of(xi, "mean", sub.mask_blur_sigma, net.fill)
     a0, ab0 = measure(net, kind, b, f, xi, pt), measure(net, kind, b, f, base, pt)
@@ -3041,7 +3374,7 @@ def selftest(a):
     print("all analyses through the pipeline")
     old_digest = tree_digest(OLD) if OLD.exists() and OLD.resolve() != a.out.resolve() else None
     full = SimpleNamespace(**{**vars(sub), "blocks": [str(mid + 1), str(L)], "features": ["123"], "fresh": False,
-                              "smoothgrad": True, "feature_mask": True, "occlusion": True, "controls": True,
+                              "smoothgrad": True, "guided": True, "guided_shifts": 3, "feature_mask": True, "occlusion": True, "controls": True,
                               "maximize": True, "ablation": True, "smooth_samples": 8, "mask_steps": 120,
                               "mask_random": 4, "mask_other": 4, "control_random": 4, "am_steps": 48, "am_runs": 2,
                               "ablate_random": 6, "ablate_sample": 16})
@@ -3053,6 +3386,12 @@ def selftest(a):
     check("the pixel-space target is the ranked maximum", st["target_deviation"] < 1e-3, f"{st['target_deviation']:.1e}")
     check("every stored mask lies inside [0, 1]", 0 <= st["mask_range"][0] <= st["mask_range"][1] <= 1,
           f"{st['mask_range'][0]:.3f}..{st['mask_range'][1]:.3f}")
+    gps = [r_["guided"] for r_ in recs.values()]
+    stored = [np.load(out / g_["raw"])["map"] for g_ in gps]
+    check("guided projection records: stored maps are finite, the deletion test covers map, controls and random cells",
+          all(v.shape == (9, 3, S, S) and np.isfinite(v).all() and np.abs(v).max() <= 1 for v in stored)
+          and all(set(g_["deletion"]["mean"]) == {"raw_gradient", "guided", "outlines", "random"} for g_ in gps)
+          and all(-1 <= i_["edge_cos"] <= 1 for g_ in gps for i_ in g_["images"]))
     mks = [r_["mask"] for r_ in recs.values()]
     imgs = [i for mk in mks for i in mk["images"]]
     oks = [i for i in imgs if i["status"] == "ok"]
@@ -3084,7 +3423,7 @@ def selftest(a):
           and np.allclose(orig["activation"], recs[("token", mid)]["target"]["activation"], atol=1e-4),
           f"{len(orig)} images, {int(orig['rel'].notna().sum())} with a margin")
     check("occlusion, controls and agreement are stored for every feature",
-          all(all(k_ in r_ for k_ in ("occlusion", "controls", "agreement", "smoothgrad", "gradient"))
+          all(all(k_ in r_ for k_ in ("occlusion", "controls", "agreement", "smoothgrad", "guided", "gradient"))
               for r_ in recs.values()))
 
     print("resume")
@@ -3100,7 +3439,7 @@ def selftest(a):
           new["optimized_resolution"] == 28 and new["variant"] != recs[("token", mid)]["mask"]["variant"]
           and (out / recs[("token", mid)]["mask"]["sheet"]).exists()
           and (out / new["raw"]).stat().st_mtime >= started - 2, new["variant"])  # written by this run
-    quiet = {**one, "smoothgrad": False, "occlusion": False, "controls": False, "maximize": False, "ablation": False}
+    quiet = {**one, "smoothgrad": False, "guided": False, "occlusion": False, "controls": False, "maximize": False, "ablation": False}
     run(SimpleNamespace(**{**quiet, "mask_retention": 3.0, "mask_steps": 12}), out, net)
     s3 = load(feature_path(out, "token", "none", mid, 123, "pure").with_suffix(".json"))["mask"]
     check("mask: a target out of reach (300% of the activation) is reported as not_met, with what was reached",
@@ -3118,7 +3457,7 @@ def selftest(a):
     same = float((Canvas(z0, "pixel", 1.0).image(S) - Canvas(z0, "fourier", 1.0).image(S)).abs().max())
     check("pixel and Fourier parameterizations start from the same image", same < 1e-4, f"max difference {same:.1e}")
     am_stats = list(st["am"])  # the run above: pixel, global target, noise start
-    am_a = {**vars(full), "smoothgrad": False, "feature_mask": False, "occlusion": False, "controls": False,
+    am_a = {**vars(full), "smoothgrad": False, "guided": False, "feature_mask": False, "occlusion": False, "controls": False,
             "ablation": False}
     for param, tgt, init, scales in (("fourier", "mean", "noise", [224]), ("pixel", "patch", "noise", [224]),
                                      ("fourier", "patch", "gray", [224]), ("fourier", "mean", "noise", [56, 112, 224]),
@@ -3183,12 +3522,13 @@ def selftest(a):
              out / "config.json", out / r0_["panel"], out / r0_["raw"], out / r0_["full"],
              out / r0_["gradient"]["sheet"], out / r0_["gradient"]["raw"], out / r0_["smoothgrad"]["sheet"],
              out / r0_["smoothgrad"]["sheet_shared"], out / r0_["smoothgrad"]["raw"], out / r0_["mask"]["sheet"],
+             out / r0_["guided"]["sheet"], out / r0_["guided"]["sheet_methods"], out / r0_["guided"]["raw"],
              out / r0_["mask"]["patterns"], out / r0_["mask"]["raw"], out / r0_["mask"]["curve"],
              out / r0_["occlusion"]["raw"], out / r0_["controls"]["csv"], out / r0_["controls"]["sheet"],
              out / r0_["agreement"]["csv"], out / am0["final"], out / am0["curve"], out / am0["raw"],
              out / recs[("mlp", L - 1)]["ablation"]["csv"]]
     missing = [p.relative_to(out).as_posix() for p in files if not (p.exists() and p.stat().st_size > 0)]
-    folders = ("raw_gradient", "smoothgrad", "feature_mask", "extracted_patterns", "activation_maximization",
+    folders = ("raw_gradient", "smoothgrad", "guided_projection", "feature_mask", "extracted_patterns", "activation_maximization",
                "internal_occlusion", "feature_ablation", "comparison")
     check("HTML, CSV, images and raw tensors written; one folder per method",
           not missing and all((out / d_).is_dir() for d_ in folders),
@@ -3201,7 +3541,7 @@ def selftest(a):
           "mask / SmoothGrad / occlusion data",
           all(cfg["checkpoints"].get(k_) for k_ in ("backbone_state_sha1", "head_sha1", "samples_sha1"))
           and cfg["signature"] == sig and all("mask_mode" in r_["args"] for r_ in cfg["runs"])
-          and '"sg":{' in page and '"oc":{' in page and '"mode":"region"' in page, f"{len(cfg['runs'])} runs recorded")
+          and '"sg":{' in page and '"gp":{' in page and '"oc":{' in page and '"mode":"region"' in page, f"{len(cfg['runs'])} runs recorded")
     check("explain_classes.py untouched (same file hash; content_rect / korean_names / log_odds / pick are imported)",
           hashlib.sha1(src.read_bytes()).hexdigest() == sha, sha[:12])
     if old_digest is None:
@@ -3223,6 +3563,9 @@ def main():
     ap.add_argument("--mode", choices=["token", "mlp", "both"], default="token")
     ap.add_argument("--features", nargs="+",
                     help="ZERO-based feature / neuron indices, ranges (0-31) or 'all' (default)")
+    ap.add_argument("--pick", type=int, default=0, metavar="N",
+                    help="instead of --features: the N features of every block whose top images stand out most from "
+                         "the rest of the set (mean z of the top-K maxima; features tied to a position are left out)")
     ap.add_argument("--top-k", type=int, default=9)
     ap.add_argument("--diverse", "--group-diverse", action="store_true",
                     help="group-diversified top-K (one image per video / aquarium group), not the pure activation rank")
@@ -3251,6 +3594,14 @@ def main():
     ap.add_argument("--min-margin", type=float, default=0.25,
                     help="ratios to (original - baseline activation) are given only when that margin exceeds this "
                          "many dataset sd of the feature; below it no mask is fitted")
+
+    g = ap.add_argument_group("guided projection")
+    g.add_argument("--guided", action="store_true",
+                   help="a clear picture of the image parts that drive the target activation, in the style of Guided "
+                        "Backprop (the plain gradient is computed and kept beside it)")
+    g.add_argument("--guided-shifts", type=int, default=7,
+                   help="N: the mean over N x N shifts of the image inside one patch (1 = no shifts: the 14-pixel grid "
+                        "shows; 7 = steps of 2 pixels)")
 
     g = ap.add_argument_group("SmoothGrad / input gradient")
     g.add_argument("--smoothgrad", "--gradient", dest="smoothgrad", action="store_true",
