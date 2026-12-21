@@ -127,8 +127,26 @@ crop 이미지를 보고 어종을 맞히는 모델입니다.
 - **모델**: 고정된 DINOv2 ViT-S/14 특징 → 선형 분류 헤드 2개(crop용, 사진 전체용)
 - **평가**: iNat 사진을 수족관 단위로 나눈 5-fold 교차검증, COEX 영상 crop 정확도(E4)
 - **출력**: `output/classifier/dinov2_vits14_crop/` (head.pt, head_full.pt, labels.json)
-- **특징 캐시**: `output/classifier_crops/views.npy`에 사진별 특징을 저장해 두고, 다음 학습에서는 새로 들어오거나 바뀐 사진만 계산합니다(경로·박스가 같고 파일이 캐시보다 오래된 사진은 재사용). 전부 다시 계산하려면 `--re-embed`.
+- **특징 캐시**: 한 번 계산한 사진별 특징은 `output/classifier_crops/views_pool.npy`(목록 `views_pool.csv`)에 계속 남고, 다음 학습에서는 새로 들어오거나 바뀐 사진만 계산합니다(경로·박스가 같고 파일이 계산 시점보다 오래된 사진은 재사용). `--sites`·`--until`로 일부만 학습해도 나머지 사진의 특징은 지워지지 않습니다. `views.npy`와 `samples.csv`는 마지막 학습에 쓴 사진만 담습니다. 전부 다시 계산하려면 `--re-embed`.
 - **옵션**: `--no-eval` — 5-fold 검증을 건너뛰고 최종 헤드만 학습(정확도 수치는 안 나옴)
+- **옵션**: `--sites <카테고리…>` — 학습에 쓸 데이터 카테고리 선택. `coex`(COEX), `busan`(부산), `inat`(자체수집 = 공통 폴더) 중에서 고르고, 안 쓰면 `all`(전체)입니다. 여러 개는 띄어 쓰거나 `+`로 잇습니다(`--sites coex+inat`).
+
+  | 학습 데이터 | 명령 |
+  |---|---|
+  | COEX만 | `python train_crop_classifier.py --sites coex` |
+  | 부산만 | `python train_crop_classifier.py --sites busan` |
+  | COEX + 자체수집 | `python train_crop_classifier.py --sites coex inat` |
+  | 부산 + 자체수집 | `python train_crop_classifier.py --sites busan inat` |
+  | COEX + 부산 | `python train_crop_classifier.py --sites coex busan` |
+  | 전체 | `python train_crop_classifier.py` |
+
+  - 카테고리는 **사진이 놓인 폴더**로 정해집니다. `dataset/coex_aquarium/frames/` = coex, `dataset/busan_aquarium/frames/` = busan, `dataset/inat_aquarium/` = inat(iNaturalist 사진, YouTube crop, 스크린샷, 웹 사진). 검수 페이지에서 올린 사진은 올린 곳의 카테고리입니다.
+  - 고른 카테고리에 사진이 있는 종만 클래스가 됩니다. 고르지 않은 카테고리는 읽지 않으므로, 그쪽이 검수 중이어도 영향이 없습니다.
+  - 결과는 전체 학습과 **같은 폴더에 덮어씁니다**(`output/classifier/dinov2_vits14_crop/`, `output/classifier_crops/`). 그래서 `export_onnx.py`, `install_app_models.py`는 그대로 쓰면 됩니다. 어떤 선택으로 학습했는지는 config.json의 `training.sites`, labels.json 각 종의 `sites`, samples.csv의 `site` 열에 남습니다.
+  - 특징 캐시는 선택과 상관없이 `output/classifier_crops/views_pool.npy`에 모아 두므로, 조합을 바꿔 가며 학습해도 같은 사진을 다시 계산하지 않습니다.
+  - `inat`이 빠진 선택(COEX만, 부산만, COEX + 부산)은 5-fold 검증을 건너뜁니다(검증 사진이 iNat 사진이라서). 같은 이유로 `eval_pipeline.py`, `train_detector.py`도 그 상태에서는 안내 메시지를 내고 멈춥니다. 이런 모델의 정확도는 내보낸 뒤 `eval_xlsx.py`로 확인하세요.
+  - `mine_frames.py`와 올린 사진의 물고기 위치 찾기는 지금 학습돼 있는 분류기를 씁니다. 일부 카테고리로만 학습해 둔 상태에서는 그 분류기가 모르는 종이 늘어나므로, 이 작업 전에는 전체로 다시 학습해 두세요.
+  - `--until`과 함께 쓸 수 있습니다(예: `--sites coex inat --until 261204`).
 - **옵션**: `--until YYMMDD` — 그날까지 수집한 데이터만 사용. 더 나중 세션(`video_labels.csv`의 session)의 영상 crop, 더 나중 날짜의 스크린샷(`ss_..._YYYYMMDD_...`)·웹 사진(`YYMMDD_web_...`)·올린 사진(`YYMMDD_up_...`)은 읽지 않습니다. 파일은 그대로 있고, 그 세션에만 있는 종은 이번 학습의 클래스에서 빠집니다. 검수 중인 세션을 빼고 학습할 때 씁니다(예: 261208 검수 중 → `--until 261204`). 사용한 날짜와 세션 목록은 config.json의 `training.data_until`, `training.coex_sessions`에 남습니다.
 
 ### `train_detector.py` — 검출기
@@ -145,6 +163,7 @@ crop 이미지를 보고 어종을 맞히는 모델입니다.
 앱과 같은 방식(검출 → crop → 분류)으로 학습에 쓰지 않은 iNat 사진에서 top-1/top-5 정확도를 잽니다.
 사진 전체 모델과 박스 모델을 합치는 방식 등 여러 조합을 비교합니다.
 검출기 데이터 목록(`output/detector/data/index.json`)은 읽기만 합니다. 새 세션 영상을 검출기 데이터에 넣는 것은 `train_detector.py`만 합니다.
+검증 사진이 iNat 사진이므로, 분류기를 `inat` 없이 학습한 상태(`--sites coex` 등)에서는 실행되지 않습니다.
 
 ### 학습 한 번에 돌리기
 
@@ -156,6 +175,15 @@ python eval_pipeline.py         > output/run_3_eval.log       2>&1
 ```
 
 `train_detector.py`에는 날짜 옵션이 없습니다. `video_labels.csv`에 있는 영상 중 아직 검출기 데이터에 없는 것을 모두 추가하므로, 검수 중인 세션이 있을 때는 돌리지 말고 기존 검출기를 그대로 쓰세요.
+카테고리 선택(`--sites`)도 분류기에만 있습니다. 검출기는 어종과 상관없이 물고기 위치만 찾으므로 항상 전체 데이터로 학습합니다.
+
+카테고리별 모델을 만들 때(예: COEX만):
+
+```
+python train_crop_classifier.py --sites coex > output/run_1_classifier.log 2>&1
+python export_onnx.py
+python eval_xlsx.py            # 내보낸 모델을 검증용 엑셀 사진으로 채점
+```
 
 ## 6. 앱 내보내기
 
@@ -172,6 +200,7 @@ python eval_pipeline.py         > output/run_3_eval.log       2>&1
 - 위치: `app/src/main/assets/models/<YYMMDD>/` (detector.onnx, classifier.onnx, labels.json, pipeline.json, model_info.json)
 - 앱에는 **최신 포함 최대 3개**만 둡니다. 넘치면 가장 오래된 버전을 `output/backup/model_<YYMMDD>/app_assets/`에 복사한 뒤 앱에서 지웁니다.
 - 버전 하나가 약 180MB라 3개면 APK가 약 540MB입니다.
+- `model_info.json`의 top1/top5는 `eval_pipeline.py`를 그 모델 학습 뒤에 돌렸을 때만 들어갑니다(이전 모델의 수치가 따라붙지 않게).
 
 ```
 python install_app_models.py                     # output/onnx/fish_lens를 오늘 날짜 버전으로

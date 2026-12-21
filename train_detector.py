@@ -124,6 +124,10 @@ def split(items):
     """fold-0 test groups of train_crop_classifier's StratifiedGroupKFold over iNat + every 7th coex video."""
     samples = pd.read_csv(ROOT / "output" / "classifier_crops" / "samples.csv", low_memory=False)
     inat = samples[samples["source"] == "inat"].reset_index(drop=True)
+    if inat.empty:
+        raise SystemExit("output/classifier_crops/samples.csv holds no iNat photos: the classifier was trained with "
+                         "--sites that leave out inat, and the validation photos here are iNat photos. Train it with "
+                         "inat (train_crop_classifier.py, or --sites coex inat / busan inat) before this script.")
     species = sorted(samples["species"].unique())
     y = inat["species"].map({s: i for i, s in enumerate(species)}).to_numpy()
     cv = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=SEED)

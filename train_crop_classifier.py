@@ -14,6 +14,12 @@ Samples (where the data lives: data_sites.py)
               (source coex) or the common folder (source web); box = the trained detector's, see upload_samples
               classes: every species folder holding such photos is a class, whatever its rank; to leave one out, take
               its photos out (a common-folder folder spelled the iNaturalist way trains as species_alias.csv says)
+Selection --sites: the data sets to train on, by the folder a photo lies in (data_sites.TRAIN_SETS; `site` column)
+              coex    dataset/coex_aquarium/frames    COEX video crops + photos uploaded there
+              busan   dataset/busan_aquarium/frames   부산 video crops + photos uploaded there
+              inat    dataset/inat_aquarium (자체수집, the common folder): iNat photos, internet video crops,
+                      screenshots, web photos, photos uploaded there
+          Default all. The classes are the species with photos in the selection; the other sets are not read.
 Views     every crop is embedded as the canonical classifier input (fish_crop rule: box + 10%, letterboxed)
           plus N_AUG jittered views (each side expanded 0-20% independently, random horizontal flip)
 Model     frozen DINOv2 ViT-S/14 -> L2-normalized embedding -> logistic regression (C fixed, balanced)
@@ -24,16 +30,22 @@ Evaluation (same 5 StratifiedGroupKFold folds over iNat aquarium groups as linea
     E2  crop + jittered views                                          -> crop
     E3  E2 + all coex video crops in every training fold               -> crop (iNat test photos)
     E4  domain shift: train on all iNat (E0 / E2 setup) -> coex video crops of the species both sources share
+    All of it tests on iNat photos: a selection without inat (--sites coex, busan, coex busan) is not evaluated here,
+    only its heads are trained (score the exported model with eval_xlsx.py).
 
 Usage:
-    python train_crop_classifier.py            # evaluate + train final head
+    python train_crop_classifier.py            # evaluate + train final head, all data
     python train_crop_classifier.py --no-eval
     python train_crop_classifier.py --until 261204   # only data collected up to 2026-12-04: coex sessions, dated
                                                       # screenshots, web photos and uploads after it are left out
-Outputs:
-    output/classifier/dinov2_vits14_crop/{head.pt, labels.json, config.json}
+    python train_crop_classifier.py --sites coex            # COEX only        (--sites busan: 부산 only)
+    python train_crop_classifier.py --sites coex inat       # COEX + 자체수집   (--sites busan inat, --sites coex busan)
+Outputs (of the selection trained last: a run replaces them, whatever its --sites / --until):
+    output/classifier/dinov2_vits14_crop/{head.pt, head_full.pt, labels.json, config.json}
     output/classifier_crops/{samples.csv, views.npy, eval.json, eval_summary.txt}
-    output/classifier_crops/upload_boxes.csv         the box found in every uploaded photo (kept between runs)
+Kept between runs:
+    output/classifier_crops/views_pool.{npy,csv}     the views of every crop embedded so far, of any selection
+    output/classifier_crops/upload_boxes.csv         the box found in every uploaded photo
 """
 
 import argparse
@@ -63,6 +75,7 @@ from backbones import IMAGENET_MEAN, IMAGENET_STD, load_backbone
 ROOT = Path(__file__).resolve().parent
 KEY = "dinov2_vits14"
 OUT_KEY = "dinov2_vits14_crop"
+OUT = ROOT / "output" / "classifier" / OUT_KEY
 WORK = ROOT / "output" / "classifier_crops"
 N_AUG = 4
 JITTER = 0.2
@@ -90,9 +103,10 @@ def folder_species(folder: Path, by_dir: dict, alias: dict) -> str:
     return sp
 
 
-def photo_files(pattern: str) -> list[Path]:
-    """Photos matching `pattern` in the common folder's species folders and (older layout) the aquarium sites' frames/."""
-    bases = [S.COMMON, *(S.frames_dir(s) for s in S.SITES)]
+def photo_files(pattern: str, sites=S.TRAIN_SETS) -> list[Path]:
+    """Photos matching `pattern` in the common folder's species folders (set inat) and the aquarium sites' frames/, of
+    the selected data sets."""
+    bases = [b for s, b in (("inat", S.COMMON), *((s, S.frames_dir(s)) for s in S.SITES)) if s in sites]
     return sorted(p for b in bases if b.is_dir() for p in b.glob(f"*/{pattern}")
                   if p.suffix.lower() in S.EXTS and not p.parent.name.startswith("_"))
 
@@ -104,20 +118,21 @@ def collected_on(name: str) -> str | None:
     return None if m is None else m.group(1)[-6:]
 
 
-def coex_samples(until: str | None = None) -> pd.DataFrame:
+def coex_samples(until: str | None = None, sites=S.TRAIN_SETS) -> pd.DataFrame:
     """Video crops in training, of every session (source 'coex' = aquarium video, whatever the site). The species is
     the folder the crop is in (a crop moved by hand to another species folder takes that folder's label; a deleted crop
     is dropped); the box comes from the session's manifest.
         aquarium site (coex, busan)  manifest rows selected and in that site's frames/
         common folder (internet)     the session's crops lying in dataset/inat_aquarium/<Species>/, found by file name:
                                      the review page moves them in and out of it without touching the manifest
-    until: YYMMDD, sessions named after it are left out (their crops stay where they are, they are only not read)."""
+    until: YYMMDD, sessions named after it are left out (their crops stay where they are, they are only not read).
+    sites: the sessions of the other data sets are left out the same way (internet video = inat)."""
     labels = S.read_labels()
     info, by_dir = species_info()
     alias = S.aliases()
     rows = []
     for session in sorted(labels["session"].unique()):
-        if until and session > until:
+        if (until and session > until) or S.session_train_set(session, labels) not in sites:
             continue
         out = S.session_out(session)
         man = pd.read_csv(out / "manifest.csv", keep_default_na=False, low_memory=False)
@@ -153,7 +168,7 @@ def coex_samples(until: str | None = None) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def screenshot_samples(until: str | None = None) -> pd.DataFrame:
+def screenshot_samples(until: str | None = None, sites=S.TRAIN_SETS) -> pd.DataFrame:
     """Hand-made screenshots dataset/inat_aquarium/<Species>/ss_*.png: already cropped to the fish, so the box is the
     whole image. The folder gives the species (data_sites.species_table).
     Group = species: the screenshots of a species usually come from the same footage.
@@ -161,7 +176,7 @@ def screenshot_samples(until: str | None = None) -> pd.DataFrame:
     info, by_dir = species_info()
     alias = S.aliases()
     rows = []
-    for p in photo_files("ss_*"):
+    for p in photo_files("ss_*", sites):
         if until and (collected_on(p.name) or "") > until:
             continue
         sp = folder_species(p.parent, by_dir, alias)
@@ -173,7 +188,7 @@ def screenshot_samples(until: str | None = None) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def web_samples(until: str | None = None) -> pd.DataFrame:
+def web_samples(until: str | None = None, sites=S.TRAIN_SETS) -> pd.DataFrame:
     """Internet photos dataset/inat_aquarium/<Species>/<YYMMDD>_web_<photo id>.jpg (web_images.py): the box inside the
     saved crop comes from dataset/coex_aquarium/web_images.csv, the species from the folder the file is in (deleted by
     hand on the review page -> respected). Training only: source 'web' is in no test fold.
@@ -185,7 +200,7 @@ def web_samples(until: str | None = None) -> pd.DataFrame:
     info, by_dir = species_info()
     alias = S.aliases()
     rows = []
-    for p in photo_files("[0-9][0-9][0-9][0-9][0-9][0-9]_web_*.jpg"):
+    for p in photo_files("[0-9][0-9][0-9][0-9][0-9][0-9]_web_*.jpg", sites):
         if p.name not in reg.index or (until and collected_on(p.name) > until):
             continue
         sp = folder_species(p.parent, by_dir, alias)
@@ -228,13 +243,14 @@ def upload_box(pipe, img: Image.Image, species: str):
     return [round(float(v), 1) for v in b], "box"
 
 
-def upload_samples(until: str | None = None) -> pd.DataFrame:
+def upload_samples(until: str | None = None, sites=S.TRAIN_SETS) -> pd.DataFrame:
     """Photos dropped on the review page, <YYMMDD>_up_<name>: in an aquarium site's frames/<Species>/ (source coex, like
     the screenshots) or the common folder (source web: in no test fold, they may come from the internet). The folder
     gives the species. They are saved as dropped, a whole tank or a tight screenshot alike, so upload_box finds the fish
     once per photo content and species (UPLOAD_BOXES); a coral keeps the whole photo, as in the coral videos.
     until: YYMMDD, photos filed under a later date are left out."""
-    files = [p for p in photo_files("[0-9][0-9][0-9][0-9][0-9][0-9]_up_*") if not until or collected_on(p.name) <= until]
+    files = [p for p in photo_files("[0-9][0-9][0-9][0-9][0-9][0-9]_up_*", sites)
+             if not until or collected_on(p.name) <= until]
     if not files:
         return pd.DataFrame()
     info, by_dir = species_info()
@@ -282,7 +298,8 @@ def inat_full_embeddings(image_paths) -> np.ndarray:
     return full / np.linalg.norm(full, axis=1, keepdims=True)
 
 
-def build_samples(until: str | None = None) -> pd.DataFrame:
+def inat_samples() -> pd.DataFrame:
+    """The iNat photos still in the common folder, as their crops dataset/inat_aquarium_crops (crop_inat.py)."""
     boxes = pd.read_csv(ROOT / "output" / "inat_aquarium" / "crops" / "boxes.csv")
     meta = pd.read_csv(ROOT / "output" / "inat_aquarium" / "linear_probe" / "metadata_all.csv",
                        usecols=["image_path", "family", "korean_name"])
@@ -301,14 +318,33 @@ def build_samples(until: str | None = None) -> pd.DataFrame:
         inat.loc[moved, "species"] = sp
         inat.loc[moved, "family"] = [info.at[s, "family"] for s in sp]
         inat.loc[moved, "korean_name"] = [info.at[s, "common_name"] for s in sp]
-    inat = pd.DataFrame(dict(source="inat", crop_path=inat["crop_path"], image_path=inat["image_path"],
+    return pd.DataFrame(dict(source="inat", crop_path=inat["crop_path"], image_path=inat["image_path"],
                              species=inat["species"], rank="species", family=inat["family"],
                              group="inat_" + inat["place_group"].astype(str), common_name=inat["korean_name"],
                              cx0=inat["cx0"], cy0=inat["cy0"], cx1=inat["cx1"], cy1=inat["cy1"], scene=False,
                              no_box=inat["method"] == "none"))
-    coex = pd.concat([coex_samples(until).assign(kind="video"), screenshot_samples(until)], ignore_index=True)
-    df = pd.concat([inat, coex, web_samples(until), upload_samples(until)], ignore_index=True)
-    df["no_box"] = df["no_box"].fillna(False).astype(bool)
+
+
+COLUMNS = ["source", "crop_path", "image_path", "species", "rank", "family", "group", "common_name", "cx0", "cy0", "cx1",
+           "cy1", "scene", "no_box", "kind", "site"]
+
+
+def build_samples(until: str | None = None, sites=S.TRAIN_SETS) -> pd.DataFrame:
+    """Every training photo of the selected data sets (data_sites.TRAIN_SETS; the others are not read), one row each.
+    site: the photo's data set, by the folder it lies in (data_sites.train_set)."""
+    parts = [inat_samples()] if "inat" in sites else []
+    parts += [coex_samples(until, sites).assign(kind="video"), screenshot_samples(until, sites),
+              web_samples(until, sites), upload_samples(until, sites)]
+    parts = [p for p in parts if len(p)]
+    if not parts:
+        raise SystemExit(f"no training photos in {' + '.join(sites)}" + (f" until {until}" if until else ""))
+    df = pd.concat(parts, ignore_index=True).reindex(columns=COLUMNS)
+    df["site"] = df["crop_path"].map(S.train_set)
+    stray = df[~df["site"].isin(list(sites))]
+    if len(stray):  # a session's crops lie in its own site's frames/: the review page never moves one to another site
+        raise SystemExit(f"{len(stray)} crops of the sessions of {' + '.join(sites)} lie in another data set's folder, "
+                         f"e.g. {stray['crop_path'].iloc[0]}")
+    df["no_box"] = df["no_box"].eq(True)
     return df
 
 
@@ -383,46 +419,81 @@ def embed_views(df: pd.DataFrame, n_aug: int, device, key: str = KEY) -> np.ndar
 
 
 VIEW_KEY = ["crop_path", "cx0", "cy0", "cx1", "cy1"]
+POOL_CSV, POOL_NPY = WORK / "views_pool.csv", WORK / "views_pool.npy"
+
+
+def view_keys(d: pd.DataFrame) -> list:
+    return list(zip(d["crop_path"], *(d[c].astype(float).round(2) for c in VIEW_KEY[1:])))
+
+
+def save_npy(path: Path, a: np.ndarray):
+    tmp = path.with_name(path.stem + "_tmp.npy")
+    np.save(tmp, a)
+    tmp.replace(path)
+
+
+def load_pool(V: int):
+    """(rows, views) of the view pool: VIEW_KEY + embedded (the time its views were made) per crop. Before the first
+    run with a pool: the samples.csv / views.npy of the last run. (None, None): nothing to reuse."""
+    for csv, npy in ((POOL_CSV, POOL_NPY), (WORK / "samples.csv", WORK / "views.npy")):
+        if csv.exists() and npy.exists():
+            rows = pd.read_csv(csv, usecols=lambda c: c in (*VIEW_KEY, "embedded"), low_memory=False)
+            emb = np.load(npy)  # in RAM, not memory-mapped: Windows cannot replace a mapped file
+            if emb.shape[0] == len(rows) and emb.shape[1] == V:
+                if "embedded" not in rows:
+                    rows["embedded"] = npy.stat().st_mtime
+                return rows, emb
+    return None, None
 
 
 def cached_views(df: pd.DataFrame, device, re_embed: bool) -> np.ndarray:
-    """Views of every sample, reusing output/classifier_crops/views.npy for crops that did not change: same path,
-    same box, file not modified since the cache was written. Only new or changed crops are embedded."""
-    cache_csv, cache_npy = WORK / "samples.csv", WORK / "views.npy"
+    """Views of every sample. A crop is embedded once: its views stay in the pool (views_pool.npy, rows views_pool.csv)
+    whatever later runs select with --sites / --until, and are reused while the crop did not change: same path, same
+    box, file not modified since it was embedded. Only new or changed crops are embedded. samples.csv / views.npy are
+    this run's samples and their views (the crops the heads are trained on). re_embed: the pool starts again."""
     V = 1 + N_AUG
+    started = time.time()  # a file changed while this run embeds is embedded again by the next one
+    pool, pool_emb = (None, None) if re_embed else load_pool(V)
     reuse = np.full(len(df), -1)
-    old_emb, n_old = None, -1
-    if not re_embed and cache_csv.exists() and cache_npy.exists():
-        old_emb = np.load(cache_npy)  # in RAM, not memory-mapped: Windows cannot replace a mapped file below
-        old = pd.read_csv(cache_csv, usecols=VIEW_KEY, low_memory=False)
-        n_old = len(old)
-        if old_emb.shape[0] == len(old) and old_emb.shape[1] == V:
-            stamp = cache_npy.stat().st_mtime
-            key = lambda d: list(zip(d["crop_path"], *(d[c].astype(float).round(2) for c in VIEW_KEY[1:])))
-            pos = {k: i for i, k in enumerate(key(old))}
-            for i, (k, path) in enumerate(zip(key(df), df["crop_path"])):
-                j = pos.get(k)
-                if j is not None:
-                    f = ROOT / path
-                    if f.exists() and f.stat().st_mtime < stamp:
-                        reuse[i] = j
+    if pool is not None:
+        pos = {k: i for i, k in enumerate(view_keys(pool))}
+        stamp = pool["embedded"].to_numpy()
+        for i, (k, path) in enumerate(zip(view_keys(df), df["crop_path"])):
+            j = pos.get(k)
+            if j is not None:
+                f = ROOT / path
+                if f.exists() and f.stat().st_mtime < stamp[j]:
+                    reuse[i] = j
     hit = reuse >= 0
     todo = np.flatnonzero(~hit)
     print(f"views: {int(hit.sum())} crops from the cache, {len(todo)} to embed")
     if hit.all():
-        emb = old_emb[reuse]
+        emb = pool_emb[reuse]
     else:
         new = embed_views(df.iloc[todo], N_AUG, device)
         emb = np.zeros((len(df),) + new.shape[1:], np.float16)
         if hit.any():
-            emb[hit] = old_emb[reuse[hit]]
+            emb[hit] = pool_emb[reuse[hit]]
         emb[todo] = new
-    del old_emb
-    if not (hit.all() and np.array_equal(reuse, np.arange(n_old))):  # cache already holds exactly these rows
-        tmp = cache_npy.with_name("views_tmp.npy")
-        np.save(tmp, emb)
-        tmp.replace(cache_npy)
-        df.to_csv(cache_csv, index=False, encoding="utf-8")
+
+    # pool = this run's crops + the pooled crops of other selections that are still on the disk (one row per crop)
+    rows = df[VIEW_KEY].assign(embedded=started)
+    rest = np.zeros(0, int)
+    if pool is not None:
+        rows.loc[hit, "embedded"] = stamp[reuse[hit]]
+        mine = set(df["crop_path"])
+        rest = np.flatnonzero([p not in mine and (ROOT / p).exists() for p in pool["crop_path"]])
+    if len(todo) or not POOL_CSV.exists() or len(df) + len(rest) != len(pool):
+        save_npy(POOL_NPY, np.concatenate([emb, pool_emb[rest]]) if len(rest) else emb)
+        pd.concat([rows, pool.iloc[rest]] if len(rest) else [rows]).to_csv(POOL_CSV, index=False, encoding="utf-8")
+    del pool_emb
+
+    cache_csv, cache_npy = WORK / "samples.csv", WORK / "views.npy"
+    same = not len(todo) and cache_csv.exists() and cache_npy.exists() \
+        and view_keys(pd.read_csv(cache_csv, usecols=VIEW_KEY, low_memory=False)) == view_keys(df)
+    if not same:  # else views.npy already holds exactly these rows
+        save_npy(cache_npy, emb)
+    df.to_csv(cache_csv, index=False, encoding="utf-8")
     return emb
 
 
@@ -465,8 +536,10 @@ def evaluate(df, emb, full_emb):
         s1, _ = scores(fit(canon[tr], y[tr]), canon[te], y[te], n)
         Xa, ya = allv(tr)
         s2, _ = scores(fit(Xa, ya), canon[te], y[te], n)
-        Xb, yb = allv(np.concatenate([tr, coex]))
-        s3, _ = scores(fit(Xb, yb), canon[te], y[te], n)
+        s3 = s2
+        if len(coex):  # else (no video crops or screenshots in the selection) E3 is E2
+            Xb, yb = allv(np.concatenate([tr, coex]))
+            s3, _ = scores(fit(Xb, yb), canon[te], y[te], n)
         for key, s in zip(res, (s0, s1, s2, s3)):
             res[key].append(s)
         print(f"  fold {k}: " + "  ".join(f"{key.split('_')[0]} top1 {s['top1']:.3f}" for key, s in zip(res, (s0, s1, s2, s3)))
@@ -475,19 +548,20 @@ def evaluate(df, emb, full_emb):
     # E4: domain shift to the coex videos for the species both sources share
     shared = sorted(set(df.loc[inat, "species"]) & set(df.loc[coex, "species"]))
     te = coex[df.loc[coex, "species"].isin(shared).to_numpy()]
-    m_full = fit(full_emb[inat], y[inat])
-    Xa, ya = allv(inat)
-    m_crop = fit(Xa, ya)
-    e4_full, _ = scores(m_full, canon[te], y[te], n)
-    e4_crop, pred = scores(m_crop, canon[te], y[te], n)
-    per_sp = pd.DataFrame({"species": df.loc[te, "species"].to_numpy(), "ok": pred == y[te]}) \
-        .groupby("species")["ok"].agg(["mean", "size"]).round(3)
     summary = {k: {m: (float(np.mean([f[m] for f in v])), float(np.std([f[m] for f in v])))
                    for m in ("top1", "top5", "macro_f1")} for k, v in res.items()}
-    summary["E4_coex_shared_species"] = {
-        "species": shared, "n_crops": int(len(te)),
-        "model_full_photo_on_coex_crops": e4_full, "model_crop_on_coex_crops": e4_crop,
-        "per_species_crop_model": per_sp.reset_index().to_dict("records")}
+    summary["E4_coex_shared_species"] = {"species": shared, "n_crops": int(len(te))}
+    if len(te):  # else the selection has no video crops of an iNat species
+        m_full = fit(full_emb[inat], y[inat])
+        Xa, ya = allv(inat)
+        m_crop = fit(Xa, ya)
+        e4_full, _ = scores(m_full, canon[te], y[te], n)
+        e4_crop, pred = scores(m_crop, canon[te], y[te], n)
+        per_sp = pd.DataFrame({"species": df.loc[te, "species"].to_numpy(), "ok": pred == y[te]}) \
+            .groupby("species")["ok"].agg(["mean", "size"]).round(3)
+        summary["E4_coex_shared_species"].update(
+            model_full_photo_on_coex_crops=e4_full, model_crop_on_coex_crops=e4_crop,
+            per_species_crop_model=per_sp.reset_index().to_dict("records"))
     return summary, res
 
 
@@ -499,24 +573,35 @@ def main():
     ap.add_argument("--re-embed", action="store_true")
     ap.add_argument("--until", metavar="YYMMDD", help="leave out data collected after this day (sessions under "
                                                       "review); the files stay where they are")
+    ap.add_argument("--sites", nargs="+", default=["all"], metavar="SET",
+                    help=f"train on these data sets only: {', '.join(S.TRAIN_SETS)} (inat = the common folder, 자체수집) "
+                         f"or all (default), e.g. --sites coex inat")
     a = ap.parse_args()
     if a.until and not re.fullmatch(r"\d{6}", a.until):
         ap.error("--until takes YYMMDD, e.g. 261204")
+    sites = S.train_sets(a.sites)
     WORK.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    df = build_samples(a.until)
+    print(f"training data: {' + '.join(sites)}" + (" (all)" if len(sites) == len(S.TRAIN_SETS) else ""), flush=True)
+    df = build_samples(a.until, sites)
     if a.until:
         video = df["kind"] == "video"
         print(f"data until {a.until}: coex sessions "
               f"{', '.join(sorted(df.loc[video, 'group'].str[:6].unique()))}")
     emb = cached_views(df, device, a.re_embed)
     counts = df.groupby("source").agg(crops=("species", "size"), species=("species", "nunique"), groups=("group", "nunique"))
-    print(counts.to_string())
-    print(f"classes: {df['species'].nunique()} | views per crop: {emb.shape[1]} | iNat photos without a box: "
-          f"{df.loc[df['source'] == 'inat', 'no_box'].mean():.1%}")
+    by_site = df.groupby(["site", "source"]).agg(crops=("species", "size"), species=("species", "nunique"),
+                                                  groups=("group", "nunique"))
+    print(by_site.to_string())
+    has_inat = bool((df["source"] == "inat").any())
+    print(f"classes: {df['species'].nunique()} | views per crop: {emb.shape[1]}"
+          + (f" | iNat photos without a box: {df.loc[df['source'] == 'inat', 'no_box'].mean():.1%}" if has_inat else ""))
 
-    if not a.no_eval:
+    selection = {"sites": sites, "data_until": a.until}  # what eval.json was measured on
+    if not a.no_eval and not has_inat:
+        print("evaluation skipped: E0-E4 test on iNat photos and this selection has none (--sites without inat)")
+    elif not a.no_eval:
         # baseline embeddings: the current model's full-photo input, same photo order as linear_probe
         inat = (df["source"] == "inat").to_numpy()
         full = inat_full_embeddings(df.loc[inat, "image_path"])
@@ -524,20 +609,23 @@ def main():
         full_emb[inat] = full
         summary, folds = evaluate(df, emb, full_emb)
         (WORK / "eval.json").write_text(json.dumps({"summary": summary, "folds": folds, "C": C, "n_aug": N_AUG,
-                                                    "jitter": JITTER}, indent=2, ensure_ascii=False), encoding="utf-8")
-        lines = ["iNat test photos, 5 folds split by aquarium (mean ± std):",
+                                                    "jitter": JITTER, **selection}, indent=2, ensure_ascii=False),
+                                        encoding="utf-8")
+        lines = [f"training data: {' + '.join(sites)}" + (f", until {a.until}" if a.until else ""), "",
+                 "iNat test photos, 5 folds split by aquarium (mean ± std):",
                  "  experiment                      top1           top5           macro-F1"]
         for k, v in summary.items():
             if k.startswith("E4"):
                 continue
             lines.append(f"  {k:30s}  " + "  ".join(f"{v[m][0]:.3f} ± {v[m][1]:.3f}" for m in ("top1", "top5", "macro_f1")))
         e4 = summary["E4_coex_shared_species"]
-        lines += ["", f"E4 coex video crops of the {len(e4['species'])} shared species ({e4['n_crops']} crops), trained on iNat only:",
-                  f"  full-photo model : top1 {e4['model_full_photo_on_coex_crops']['top1']:.3f}  "
-                  f"top5 {e4['model_full_photo_on_coex_crops']['top5']:.3f}",
-                  f"  crop model       : top1 {e4['model_crop_on_coex_crops']['top1']:.3f}  "
-                  f"top5 {e4['model_crop_on_coex_crops']['top5']:.3f}",
-                  *[f"    {r['species']:28s} {r['mean']:.3f} (n={r['size']})" for r in e4["per_species_crop_model"]]]
+        lines += ["", f"E4 coex video crops of the {len(e4['species'])} shared species ({e4['n_crops']} crops), trained on iNat only:"]
+        if e4["n_crops"]:
+            lines += [f"  full-photo model : top1 {e4['model_full_photo_on_coex_crops']['top1']:.3f}  "
+                      f"top5 {e4['model_full_photo_on_coex_crops']['top5']:.3f}",
+                      f"  crop model       : top1 {e4['model_crop_on_coex_crops']['top1']:.3f}  "
+                      f"top5 {e4['model_crop_on_coex_crops']['top5']:.3f}",
+                      *[f"    {r['species']:28s} {r['mean']:.3f} (n={r['size']})" for r in e4["per_species_crop_model"]]]
         print("\n".join(lines))
         (WORK / "eval_summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -547,15 +635,16 @@ def main():
     #   head.pt       crop head  : classifier_input(photo, detector main box)
     #   head_full.pt  photo head : the whole photo, Resize 256 / CenterCrop 224 (the previous model's input);
     #                 coex video species have no clean whole frames (tank-mates in view), their crops stand in
-    #                 as close-up photos
+    #                 as close-up photos (a selection without inat has only those: both heads see the same data)
     species = sorted(df["species"].unique())
     cid = {s: i for i, s in enumerate(species)}
     y = df["species"].map(cid).to_numpy()
-    out = ROOT / "output" / "classifier" / OUT_KEY
+    out = OUT
     out.mkdir(parents=True, exist_ok=True)
     full_X = emb[:, 0].astype(np.float32).copy()
     inat = (df["source"] == "inat").to_numpy()
-    full_X[inat] = inat_full_embeddings(df.loc[inat, "image_path"])
+    if has_inat:
+        full_X[inat] = inat_full_embeddings(df.loc[inat, "image_path"])
     for name, X in (("head.pt", emb[:, 0].astype(np.float32)), ("head_full.pt", full_X)):
         clf = fit(X, y)
         head = torch.nn.Linear(X.shape[1], len(species))
@@ -567,8 +656,13 @@ def main():
     labels = [{"index": i, "species": s, "family": first.loc[s, "family"] if isinstance(first.loc[s, "family"], str) else "",
                "common_name": first.loc[s, "common_name"] if isinstance(first.loc[s, "common_name"], str) else "",
                "train_crops": int((y == i).sum()),
-               "sources": sorted(df.loc[df["species"] == s, "source"].unique().tolist())} for i, s in enumerate(species)]
+               "sources": sorted(df.loc[df["species"] == s, "source"].unique().tolist()),
+               "sites": [t for t in sites if ((df["species"] == s) & (df["site"] == t)).any()]}
+              for i, s in enumerate(species)]
     (out / "labels.json").write_text(json.dumps(labels, indent=2, ensure_ascii=False), encoding="utf-8")
+    ev = json.loads((WORK / "eval.json").read_text(encoding="utf-8")) if (WORK / "eval.json").exists() else None
+    if ev is not None and (ev.get("sites", list(S.TRAIN_SETS)) != sites or ev.get("data_until", a.until) != a.until):
+        ev = None  # measured on another selection (an eval.json from before these fields: all sets, --until unknown)
     config = {
         "backbone": {"key": KEY, "torch_hub": ["facebookresearch/dinov2", KEY]},
         "embedding_dim": int(X.shape[1]), "num_classes": len(species),
@@ -580,9 +674,9 @@ def main():
         "embedding_postprocess": "L2-normalize, then head; probabilities = softmax(logits)",
         "training": {"crops": int(len(df)), "views_used": "canonical only", "C": C,
                      "class_weight": "balanced", "sources": counts.reset_index().to_dict("records"),
+                     "sites": sites, "site_sources": by_site.reset_index().to_dict("records"),
                      "data_until": a.until, "coex_sessions": sorted(df.loc[df["kind"] == "video", "group"].str[:6].unique())},
-        "evaluation": json.loads((WORK / "eval.json").read_text(encoding="utf-8"))["summary"]
-        if (WORK / "eval.json").exists() else None,
+        "evaluation": ev and ev["summary"],  # None: not measured on this selection (--no-eval, or no iNat photos in it)
         "evaluation_note": "E1-E3 test on label-aware crops (the box was chosen with the label): optimistic. The "
                            "deployable numbers are in output/detector/dinov2_vits14_336/pipeline_strategies.json",
     }

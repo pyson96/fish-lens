@@ -69,6 +69,9 @@ def inat_folds(df: pd.DataFrame) -> np.ndarray:
     photos of eval_pipeline.py and explain_features.val_mask)."""
     y = pd.factorize(df["species"], sort=True)[0]
     inat = np.flatnonzero(df["source"] == "inat")
+    if not len(inat):
+        raise SystemExit("samples.csv holds no iNat photos (train_crop_classifier.py --sites without inat): the folds "
+                         "are folds of iNat photos. Train the classifier with inat first.")
     fold = np.full(len(df), -1)
     cv = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=SEED)
     for k, (_, te) in enumerate(cv.split(inat, y[inat], df["group"].to_numpy()[inat])):

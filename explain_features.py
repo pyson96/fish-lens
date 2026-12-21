@@ -261,6 +261,9 @@ def val_mask(df):
     eval_pipeline.py / train_detector.split."""
     from sklearn.model_selection import StratifiedGroupKFold
     inat = np.flatnonzero(df["source"] == "inat")
+    if not len(inat):
+        raise SystemExit("samples.csv holds no iNat photos (train_crop_classifier.py --sites without inat): the "
+                         "validation photos are iNat photos. Train the classifier with inat first.")
     y = pd.factorize(df["species"], sort=True)[0]
     cv = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)
     _, te = next(cv.split(inat, y[inat], df["group"].to_numpy()[inat]))

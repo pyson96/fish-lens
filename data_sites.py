@@ -19,6 +19,9 @@ dataset/coex_aquarium/video_labels.csv is the label table of every session. Its 
 empty = coex) says where a session's videos and crops are. The species tables (species.csv, species_alias.csv,
 species_info.csv) and web_images.csv stay in dataset/coex_aquarium, and every session's outputs (manifest.csv, cache/,
 ...) stay in output/coex_aquarium/<session>/, whatever the site.
+
+Training can be limited to some of these (train_crop_classifier.py --sites): the data sets TRAIN_SETS = the two aquarium
+sites and `inat`, the common folder (named as on the review page). A photo's set is the folder it lies in (train_set).
 """
 
 import re
@@ -38,6 +41,29 @@ LABELS = COEX / "video_labels.csv"
 ALIASES = COEX / "species_alias.csv"
 POOLS = ("", "_held", "_rejected", "_deleted")  # review/<pool>/<Species>/
 EXTS = {".jpg", ".jpeg", ".png"}
+TRAIN_SETS = ("coex", "busan", "inat")  # what a training run can select: the aquarium sites, the common folder (자체수집)
+_SET_OF_FOLDER = {COEX.name: "coex", BUSAN.name: "busan", COMMON.name: "inat",
+                  COMMON.name + "_crops": "inat"}  # dataset/inat_aquarium_crops: the crops of the iNat photos (crop_inat.py)
+
+
+def train_sets(names=None) -> list[str]:
+    """--sites of a training script -> the data sets it names, in TRAIN_SETS order. Nothing or `all` = every set;
+    `common` is another name of inat; sets may also be joined with + or , (coex+inat)."""
+    names = [n for s in (names or ["all"]) for n in re.split(r"[+,\s]+", s.strip().lower()) if n]
+    names = ["inat" if n == "common" else n for n in names]
+    bad = sorted(set(names) - set(TRAIN_SETS) - {"all"})
+    if bad or not names:
+        raise SystemExit(f"--sites: unknown data set {bad} (choose from {', '.join(TRAIN_SETS)}, all)")
+    return [s for s in TRAIN_SETS if s in names or "all" in names]
+
+
+def train_set(path) -> str:
+    """Data set (TRAIN_SETS) of a training photo, by where it lies. path: under the project folder, e.g.
+    dataset/busan_aquarium/frames/<Species>/x.jpg -> busan."""
+    parts = str(path).replace("\\", "/").split("/")
+    if len(parts) < 3 or parts[0] != "dataset" or parts[1] not in _SET_OF_FOLDER:
+        raise SystemExit(f"{path}: not in a training data folder (dataset/{{{', '.join(_SET_OF_FOLDER)}}}/)")
+    return _SET_OF_FOLDER[parts[1]]
 
 
 def slug(s: str) -> str:
@@ -63,6 +89,12 @@ def session_site(session: str, labels: pd.DataFrame | None = None) -> str:
     if len(sites) != 1:
         raise SystemExit(f"session {session}: site {sorted(sites) or 'unknown'} in {LABELS.name}")
     return sites.pop()
+
+
+def session_train_set(session: str, labels: pd.DataFrame | None = None) -> str:
+    """Data set (TRAIN_SETS) of a session's crops: its aquarium site, or inat for internet video (common folder)."""
+    site = session_site(session, labels)
+    return "inat" if site == "common" else site
 
 
 def video_dir(site: str, session: str) -> Path:

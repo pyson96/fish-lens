@@ -16,7 +16,7 @@ Usage:
 import argparse
 import json
 import shutil
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -38,9 +38,13 @@ def info(src: Path, version: str) -> dict:
     labels = json.loads((src / "labels.json").read_text(encoding="utf-8"))
     pipe = json.loads((src / "pipeline.json").read_text(encoding="utf-8"))
     out = dict(version=version, classes=len(labels), trained_at=pipe.get("trained_at", ""))
-    # app-style accuracy of this model (eval_pipeline.py), when the export is the current training output
+    # app-style accuracy of this model (eval_pipeline.py), when the export is the current training output and
+    # eval_pipeline.py ran after that training: a model trained without iNat photos (--sites coex) cannot be scored by
+    # it, and must not carry the numbers of the model before
     strat = ROOT / "output" / "detector" / "dinov2_vits14_336" / "pipeline_strategies.json"
-    if src.resolve() == (ROOT / "output" / "onnx" / "fish_lens").resolve() and strat.exists():
+    fresh = not out["trained_at"] or strat.exists() and \
+        strat.stat().st_mtime > datetime.fromisoformat(out["trained_at"]).timestamp()
+    if src.resolve() == (ROOT / "output" / "onnx" / "fish_lens").resolve() and strat.exists() and fresh:
         s = json.loads(strat.read_text(encoding="utf-8")).get("full+main", {})
         if s:
             out["top1"], out["top5"] = round(s["top1"], 3), round(s["top5"], 3)
