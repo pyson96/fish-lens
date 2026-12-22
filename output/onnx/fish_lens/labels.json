@@ -61,6 +61,18 @@
   },
   {
     "index": 5,
+    "species": "Acanthurus sohal",
+    "common_name": "Sohal surgeonfish",
+    "family": "Acanthuridae",
+    "korean_name": "소할탱",
+    "korean_name_source": "species_csv",
+    "korean_name_coex": "소할탱",
+    "common_name_coex": "Sohal surgeonfish",
+    "korean_name_busan": "소할탱",
+    "common_name_busan": "Sohal surgeonfish"
+  },
+  {
+    "index": 6,
     "species": "Acanthurus xanthopterus",
     "common_name": "Yellowfin Tang",
     "family": "Acanthuridae",
@@ -72,7 +84,7 @@
     "common_name_busan": "Yellowfin Tang"
   },
   {
-    "index": 6,
+    "index": 7,
     "species": "Acheilognathus koreensis",
     "common_name": "Korean bitterling",
     "family": "Acheilognathidae",
@@ -84,7 +96,7 @@
     "common_name_busan": "Korean bitterling"
   },
   {
-    "index": 7,
+    "index": 8,
     "species": "Acheilognathus lanceolatus",
     "common_name": "Slender bitterling",
     "family": "Acheilognathidae",
@@ -96,7 +108,7 @@
     "common_name_busan": "Slender bitterling"
   },
   {
-    "index": 8,
+    "index": 9,
     "species": "Acipenser sinensis",
     "common_name": "Sturgeon",
     "family": "Acipenseridae",
@@ -108,7 +120,7 @@
     "common_name_busan": "Sturgeon"
   },
   {
-    "index": 9,
+    "index": 10,
     "species": "Acreichthys tomentosus",
     "common_name": "Bristle-tail file-fish",
     "family": "Monacanthidae",
@@ -120,7 +132,7 @@
     "common_name_busan": "Bristle-tail file-fish"
   },
   {
-    "index": 10,
+    "index": 11,
     "species": "Acropora sp.",
     "common_name": "Acropora coral",
     "family": "Acroporidae",
@@ -132,7 +144,7 @@
     "common_name_busan": "Acropora coral"
   },
   {
-    "index": 11,
+    "index": 12,
     "species": "Aeoliscus strigatus",
     "common_name": "Razorfish",
     "family": "Centriscidae",
@@ -144,7 +156,7 @@
     "common_name_busan": "Shrimpfish"
   },
   {
-    "index": 12,
+    "index": 13,
     "species": "Aetobatus narinari",
     "common_name": "White-spotted eagle ray",
     "family": "Aetobatidae",
@@ -156,7 +168,7 @@
     "common_name_busan": "Spotted eagleray"
   },
   {
-    "index": 13,
+    "index": 14,
     "species": "Ambystoma mexicanum",
     "common_name": "Axolotl",
     "family": "Ambystomatidae",
@@ -168,7 +180,7 @@
     "common_name_busan": "Axolotl"
   },
   {
-    "index": 14,
+    "index": 15,
     "species": "Amphiprion clarkii",
     "common_name": "Clark's anemonefish",
     "family": "Pomacentridae",
@@ -180,7 +192,7 @@
     "common_name_busan": "Clarkii clownfish"
   },
   {
-    "index": 15,
+    "index": 16,
     "species": "Amphiprion frenatus",
     "common_name": "Tomato clownfish",
     "family": "Pomacentridae",
@@ -192,7 +204,7 @@
     "common_name_busan": "Tomato clownfish"
   },
   {
-    "index": 16,
+    "index": 17,
     "species": "Amphiprion melanopus",
     "common_name": "Fire clownfish",
     "family": "Pomacentridae",
@@ -204,7 +216,7 @@
     "common_name_busan": "Fire clownfish"
   },
   {
-    "index": 17,
+    "index": 18,
     "species": "Amphiprion ocellaris",
     "common_name": "Clownfish",
     "family": "Pomacentridae",
@@ -216,7 +228,7 @@
     "common_name_busan": "Clownfish"
   },
   {
-    "index": 18,
+    "index": 19,
     "species": "Amphiprion perideraion",
     "common_name": "Pink skunk clown",
     "family": "Pomacentridae",
@@ -228,7 +240,7 @@
     "common_name_busan": "Skunk clownfish"
   },
   {
-    "index": 19,
+    "index": 20,
     "species": "Anableps anableps",
     "common_name": "Four eyed Fish",
     "family": "Anablepidae",
@@ -240,7 +252,19 @@
     "common_name_busan": "Four eyed Fish"
   },
   {
-    "index": 20,
+    "index": 21,
+    "species": "Anguilla japonica",
+    "common_name": "Japanese eel",
+    "family": "Anguillidae",
+    "korean_name": "뱀장어",
+    "korean_name_source": "species_csv",
+    "korean_name_coex": "뱀장어",
+    "common_name_coex": "Japanese eel",
+    "korean_name_busan": "뱀장어",
+    "common_name_busan": "Japanese eel"
+  },
+  {
+    "index": 22,
     "species": "Aonyx cinereus",
     "common_name": "Small-clawed Otter",
     "family": "Mustelidae",
@@ -252,7 +276,7 @@
     "common_name_busan": "Small-clawed Otter"
   },
   {
-    "index": 21,
+    "index": 23,
     "species": "Arapaima gigas",
     "common_name": "Pirarucu",
     "family": "Arapaimidae",
@@ -264,7 +288,7 @@
     "common_name_busan": "Pirarucu"
   },
   {
-    "index": 22,
+    "index": 24,
     "species": "Arothron manilensis",
     "common_name": "Narrow-lined puffer",
     "family": "Tetraodontidae",
@@ -276,7 +300,7 @@
     "common_name_busan": "Narrow-lined puffer"
   },
   {
-    "index": 23,
+    "index": 25,
     "species": "Arothron mappa",
     "common_name": "Map puffer",
     "family": "Tetraodontidae",
@@ -288,7 +312,7 @@
     "common_name_busan": "Map puffer"
   },
   {
-    "index": 24,
+    "index": 26,
     "species": "Arothron nigropunctatus",
     "common_name": "Dogface puffer",
     "family": "Tetraodontidae",
@@ -300,7 +324,7 @@
     "common_name_busan": "Dogface puffer"
   },
   {
-    "index": 25,
+    "index": 27,
     "species": "Astronotus ocellatus",
     "common_name": "Oscar",
     "family": "Cichlidae",
@@ -312,7 +336,7 @@
     "common_name_busan": "Oscar"
   },
   {
-    "index": 26,
+    "index": 28,
     "species": "Atractosteus spatula",
     "common_name": "Alligator gar",
     "family": "Lepisosteidae",
@@ -324,7 +348,17 @@
     "common_name_busan": "Alligator gar"
   },
   {
-    "index": 27,
+    "index": 29,
+    "species": "Atractosteus tropicus",
+    "common_name": "Atractosteus tropicus",
+    "family": "Lepisosteidae",
+    "korean_name_coex": "Atractosteus tropicus",
+    "common_name_coex": "Atractosteus tropicus",
+    "korean_name_busan": "Atractosteus tropicus",
+    "common_name_busan": "Atractosteus tropicus"
+  },
+  {
+    "index": 30,
     "species": "Aurelia aurita",
     "common_name": "Moon jellyfish",
     "family": "Ulmaridae",
@@ -336,7 +370,7 @@
     "common_name_busan": "Moon jellyfish"
   },
   {
-    "index": 28,
+    "index": 31,
     "species": "Bombina orientalis",
     "common_name": "Oriental fire-bellied toad",
     "family": "Bombinatoridae",
@@ -348,7 +382,17 @@
     "common_name_busan": "Oriental fire-bellied toad"
   },
   {
-    "index": 29,
+    "index": 32,
+    "species": "Canthigaster solandri",
+    "common_name": "Canthigaster solandri",
+    "family": "Tetraodontidae",
+    "korean_name_coex": "Canthigaster solandri",
+    "common_name_coex": "Canthigaster solandri",
+    "korean_name_busan": "Canthigaster solandri",
+    "common_name_busan": "Canthigaster solandri"
+  },
+  {
+    "index": 33,
     "species": "Canthigaster sp.",
     "common_name": "Canthigaster sp.",
     "family": "Tetraodontidae",
@@ -360,7 +404,7 @@
     "common_name_busan": "Canthigaster sp."
   },
   {
-    "index": 30,
+    "index": 34,
     "species": "Canthigaster valentini",
     "common_name": "Black saddled toby",
     "family": "Tetraodontidae",
@@ -372,7 +416,7 @@
     "common_name_busan": "Black saddled toby"
   },
   {
-    "index": 31,
+    "index": 35,
     "species": "Caranx ignobilis",
     "common_name": "Giant trevally",
     "family": "Carangidae",
@@ -384,7 +428,7 @@
     "common_name_busan": "Giant trevally"
   },
   {
-    "index": 32,
+    "index": 36,
     "species": "Carassius auratus",
     "common_name": "Comet goldfish",
     "family": "Cyprinidae",
@@ -396,7 +440,7 @@
     "common_name_busan": "Comet goldfish"
   },
   {
-    "index": 33,
+    "index": 37,
     "species": "Carcharhinus melanopterus",
     "common_name": "Black tip reef shark",
     "family": "Carcharhinidae",
@@ -408,7 +452,7 @@
     "common_name_busan": "Black tip reef shark"
   },
   {
-    "index": 34,
+    "index": 38,
     "species": "Carcharhinus plumbeus",
     "common_name": "Sandbar shark",
     "family": "Carcharhinidae",
@@ -420,7 +464,7 @@
     "common_name_busan": "Sandbar shark"
   },
   {
-    "index": 35,
+    "index": 39,
     "species": "Carcharias taurus",
     "common_name": "Grey nurse shark",
     "family": "Carchariidae",
@@ -432,7 +476,7 @@
     "common_name_busan": "Sandtiger shark"
   },
   {
-    "index": 36,
+    "index": 40,
     "species": "Caretta caretta",
     "common_name": "Loggerhead sea turtle",
     "family": "Cheloniidae",
@@ -444,7 +488,7 @@
     "common_name_busan": "Loggerhead sea turtle"
   },
   {
-    "index": 37,
+    "index": 41,
     "species": "Carettochelys insculpta",
     "common_name": "Pig nosed turtle",
     "family": "Carettochelyidae",
@@ -456,7 +500,7 @@
     "common_name_busan": "Pig nosed turtle"
   },
   {
-    "index": 38,
+    "index": 42,
     "species": "Catostylus mosaicus",
     "common_name": "Color jellyfish",
     "family": "Catostylidae",
@@ -468,7 +512,7 @@
     "common_name_busan": "Color jellyfish"
   },
   {
-    "index": 39,
+    "index": 43,
     "species": "Centropyge loriculus",
     "common_name": "Flame angelfish",
     "family": "Pomacanthidae",
@@ -480,7 +524,7 @@
     "common_name_busan": "Flame angelfish"
   },
   {
-    "index": 40,
+    "index": 44,
     "species": "Cephalopholis miniata",
     "common_name": "Coral rock cod",
     "family": "Serranidae",
@@ -492,7 +536,7 @@
     "common_name_busan": "Coral rock cod"
   },
   {
-    "index": 41,
+    "index": 45,
     "species": "Ceratophrys sp.",
     "common_name": "Chacoan horned frog",
     "family": "Ceratophryidae",
@@ -504,7 +548,7 @@
     "common_name_busan": "Chacoan horned frog"
   },
   {
-    "index": 42,
+    "index": 46,
     "species": "Chaetodon auriga",
     "common_name": "Threadfin butterflyfish",
     "family": "Chaetodontidae",
@@ -516,7 +560,7 @@
     "common_name_busan": "Threadfin butterflyfish"
   },
   {
-    "index": 43,
+    "index": 47,
     "species": "Chaetodon collare",
     "common_name": "Redtail butterflyfish",
     "family": "Chaetodontidae",
@@ -528,7 +572,7 @@
     "common_name_busan": "Redtail butterflyfish"
   },
   {
-    "index": 44,
+    "index": 48,
     "species": "Chaetodon ephippium",
     "common_name": "Saddled butterflyfish",
     "family": "Chaetodontidae",
@@ -540,7 +584,7 @@
     "common_name_busan": "Saddled butterflyfish"
   },
   {
-    "index": 45,
+    "index": 49,
     "species": "Chaetodon lunula",
     "common_name": "Raccoon butterflyfish",
     "family": "Chaetodontidae",
@@ -552,7 +596,7 @@
     "common_name_busan": "Raccoon butterfly fish"
   },
   {
-    "index": 46,
+    "index": 50,
     "species": "Chanodichthys erythropterus",
     "common_name": "Skygazer",
     "family": "Xenocyprididae",
@@ -564,7 +608,7 @@
     "common_name_busan": "Skygazer"
   },
   {
-    "index": 47,
+    "index": 51,
     "species": "Cheilinus undulatus",
     "common_name": "Humphead wrasse",
     "family": "Labridae",
@@ -576,7 +620,19 @@
     "common_name_busan": "Humphead wrasse"
   },
   {
-    "index": 48,
+    "index": 52,
+    "species": "Chelmon rostratus",
+    "common_name": "Copperband butterflyfish",
+    "family": "Chaetodontidae",
+    "korean_name": "커퍼밴드버터플라이",
+    "korean_name_source": "species_csv",
+    "korean_name_coex": "커퍼밴드버터플라이",
+    "common_name_coex": "Copperband butterflyfish",
+    "korean_name_busan": "커퍼밴드버터플라이",
+    "common_name_busan": "Copperband butterflyfish"
+  },
+  {
+    "index": 53,
     "species": "Chelodina longicollis",
     "common_name": "Roti Snake-necked Turtle",
     "family": "Chelidae",
@@ -588,7 +644,7 @@
     "common_name_busan": "Common snake necked turtles"
   },
   {
-    "index": 49,
+    "index": 54,
     "species": "Chelonia mydas",
     "common_name": "Green sea turtle",
     "family": "Cheloniidae",
@@ -600,7 +656,7 @@
     "common_name_busan": "Green sea turtle"
   },
   {
-    "index": 50,
+    "index": 55,
     "species": "Chiloscyllium punctatum",
     "common_name": "Brown banded bamboo shark",
     "family": "Hemiscylliidae",
@@ -612,7 +668,7 @@
     "common_name_busan": "Brownbanded bamboo shark"
   },
   {
-    "index": 51,
+    "index": 56,
     "species": "Chitala ornata",
     "common_name": "Indian knife",
     "family": "Notopteridae",
@@ -624,7 +680,7 @@
     "common_name_busan": "Indian knife"
   },
   {
-    "index": 52,
+    "index": 57,
     "species": "Choerodon fasciatus",
     "common_name": "Harlequin tuskfish",
     "family": "Labridae",
@@ -636,7 +692,7 @@
     "common_name_busan": "Harlequin tuskfish"
   },
   {
-    "index": 53,
+    "index": 58,
     "species": "Chromileptes altivelis",
     "common_name": "Humpback grouper",
     "family": "Serranidae",
@@ -648,7 +704,7 @@
     "common_name_busan": "Humpback grouper"
   },
   {
-    "index": 54,
+    "index": 59,
     "species": "Chromis viridis",
     "common_name": "Blue-green chromis",
     "family": "Pomacentridae",
@@ -660,7 +716,7 @@
     "common_name_busan": "Green chromis"
   },
   {
-    "index": 55,
+    "index": 60,
     "species": "Chromobotia macracanthus",
     "common_name": "Clown loach",
     "family": "Botiidae",
@@ -672,7 +728,7 @@
     "common_name_busan": "Clown loach"
   },
   {
-    "index": 56,
+    "index": 61,
     "species": "Chrysaora colorata",
     "common_name": "Purple-striped jelly",
     "family": "Pelagiidae",
@@ -684,7 +740,7 @@
     "common_name_busan": "Purple-striped jellyfish"
   },
   {
-    "index": 57,
+    "index": 62,
     "species": "Chrysaora pacifica",
     "common_name": "Japanese sea nettle",
     "family": "Pelagiidae",
@@ -696,7 +752,7 @@
     "common_name_busan": "Japanese sea nettle"
   },
   {
-    "index": 58,
+    "index": 63,
     "species": "Chrysiptera cyanea",
     "common_name": "Sapphire devil (Blue damsel)",
     "family": "Pomacentridae",
@@ -708,7 +764,7 @@
     "common_name_busan": "Sapphire devil (Blue damsel)"
   },
   {
-    "index": 59,
+    "index": 64,
     "species": "Chrysiptera parasema",
     "common_name": "Springer's Blue Damsel",
     "family": "Pomacentridae",
@@ -720,7 +776,7 @@
     "common_name_busan": "Springer's Blue Damsel"
   },
   {
-    "index": 60,
+    "index": 65,
     "species": "Cichla ocellaris",
     "common_name": "Peacock bass",
     "family": "Cichlidae",
@@ -732,7 +788,7 @@
     "common_name_busan": "Peacock bass"
   },
   {
-    "index": 61,
+    "index": 66,
     "species": "Cichlidae hybrid",
     "common_name": "Blood parrot cichlid",
     "family": "Cichlidae",
@@ -744,7 +800,7 @@
     "common_name_busan": "Blood parrot cichlid"
   },
   {
-    "index": 62,
+    "index": 67,
     "species": "Colossoma macropomum",
     "common_name": "Pacu",
     "family": "Serrasalmidae",
@@ -756,7 +812,7 @@
     "common_name_busan": "Pacu"
   },
   {
-    "index": 63,
+    "index": 68,
     "species": "Coreoleuciscus splendidus",
     "common_name": "Korean shinner",
     "family": "Gobionidae",
@@ -768,7 +824,7 @@
     "common_name_busan": "Korean shinner"
   },
   {
-    "index": 64,
+    "index": 69,
     "species": "Corydoras sterbai",
     "common_name": "Sterba's cory",
     "family": "Callichthyidae",
@@ -780,7 +836,7 @@
     "common_name_busan": "Sterba's cory"
   },
   {
-    "index": 65,
+    "index": 70,
     "species": "Corythoichthys haematopterus",
     "common_name": "Reef pipefish",
     "family": "Syngnathidae",
@@ -792,7 +848,7 @@
     "common_name_busan": "Reef pipefish"
   },
   {
-    "index": 66,
+    "index": 71,
     "species": "Crocodylus siamensis",
     "common_name": "Siamese crocodile",
     "family": "Crocodylidae",
@@ -804,7 +860,7 @@
     "common_name_busan": "Siamese crocodile"
   },
   {
-    "index": 67,
+    "index": 72,
     "species": "Crossocheilus oblongus",
     "common_name": "Siamese algae eater",
     "family": "Cyprinidae",
@@ -816,7 +872,7 @@
     "common_name_busan": "Siamese algae eater"
   },
   {
-    "index": 68,
+    "index": 73,
     "species": "Cybister brevis",
     "common_name": "Black diving beetle",
     "family": "Dytiscidae",
@@ -828,7 +884,7 @@
     "common_name_busan": "Black diving beetle"
   },
   {
-    "index": 69,
+    "index": 74,
     "species": "Cyphotilapia frontosa",
     "common_name": "Humphead",
     "family": "Cichlidae",
@@ -840,7 +896,7 @@
     "common_name_busan": "Humphead"
   },
   {
-    "index": 70,
+    "index": 75,
     "species": "Cyprinus carpio",
     "common_name": "Fancy carp",
     "family": "Cyprinidae",
@@ -852,7 +908,7 @@
     "common_name_busan": "Fancy carp"
   },
   {
-    "index": 71,
+    "index": 76,
     "species": "Cyprinus carpio hybrid",
     "common_name": "Butterfly carp",
     "family": "Cyprinidae",
@@ -864,7 +920,7 @@
     "common_name_busan": "Butterfly carp"
   },
   {
-    "index": 72,
+    "index": 77,
     "species": "Cyprinus carpio nudus",
     "common_name": "Leather carp",
     "family": "Cyprinidae",
@@ -876,7 +932,7 @@
     "common_name_busan": "Leather carp"
   },
   {
-    "index": 73,
+    "index": 78,
     "species": "Cyprinus rubrofuscus",
     "common_name": "Common carp",
     "family": "Cyprinidae",
@@ -888,7 +944,7 @@
     "common_name_busan": "Common carp"
   },
   {
-    "index": 74,
+    "index": 79,
     "species": "Dascyllus aruanus",
     "common_name": "Three stripe damsel",
     "family": "Pomacentridae",
@@ -900,7 +956,7 @@
     "common_name_busan": "Three stripe damsel"
   },
   {
-    "index": 75,
+    "index": 80,
     "species": "Dascyllus trimaculatus",
     "common_name": "Domino damsel",
     "family": "Pomacentridae",
@@ -912,7 +968,7 @@
     "common_name_busan": "Domino damsel"
   },
   {
-    "index": 76,
+    "index": 81,
     "species": "Dasyatis matsubarai",
     "common_name": "Pitted stingray",
     "family": "Dasyatidae",
@@ -924,7 +980,19 @@
     "common_name_busan": "Pitted stingray"
   },
   {
-    "index": 77,
+    "index": 82,
+    "species": "Diodon holocanthus",
+    "common_name": "Long-spine porcupinefish",
+    "family": "Diodontidae",
+    "korean_name": "가시복",
+    "korean_name_source": "species_csv",
+    "korean_name_coex": "가시복",
+    "common_name_coex": "Long-spine porcupinefish",
+    "korean_name_busan": "가시복",
+    "common_name_busan": "Balloonfish"
+  },
+  {
+    "index": 83,
     "species": "Diodon liturosus",
     "common_name": "Black-blotched porcupinefish",
     "family": "Diodontidae",
@@ -936,7 +1004,7 @@
     "common_name_busan": "Black-blotched porcupinefish"
   },
   {
-    "index": 78,
+    "index": 84,
     "species": "Electrophorus electricus",
     "common_name": "Electric eel",
     "family": "Gymnotidae",
@@ -948,7 +1016,7 @@
     "common_name_busan": "Electric eel"
   },
   {
-    "index": 79,
+    "index": 85,
     "species": "Emydura subglobosa",
     "common_name": "Pink bellied side neck turtle",
     "family": "Chelidae",
@@ -960,7 +1028,7 @@
     "common_name_busan": "Pink bellied side neck turtle"
   },
   {
-    "index": 80,
+    "index": 86,
     "species": "Entacmaea quadricolor",
     "common_name": "Bubble-tip anemone",
     "family": "Actiniidae",
@@ -972,7 +1040,7 @@
     "common_name_busan": "Bubble-tip anemone"
   },
   {
-    "index": 81,
+    "index": 87,
     "species": "Enteroctopus dofleini",
     "common_name": "Giant pacific octopus",
     "family": "Enteroctopodidae",
@@ -984,7 +1052,7 @@
     "common_name_busan": "Giant pacific octopus"
   },
   {
-    "index": 82,
+    "index": 88,
     "species": "Epinephelus lanceolatus",
     "common_name": "Giant grouper",
     "family": "Epinephelidae",
@@ -996,7 +1064,17 @@
     "common_name_busan": "Giant grouper"
   },
   {
-    "index": 83,
+    "index": 89,
+    "species": "Etroplus suratensis",
+    "common_name": "Etroplus suratensis",
+    "family": "Cichlidae",
+    "korean_name_coex": "Etroplus suratensis",
+    "common_name_coex": "Etroplus suratensis",
+    "korean_name_busan": "Etroplus suratensis",
+    "common_name_busan": "Etroplus suratensis"
+  },
+  {
+    "index": 90,
     "species": "Euphyllia glabrescens",
     "common_name": "Torch Coral",
     "family": "Euphylliidae",
@@ -1008,7 +1086,7 @@
     "common_name_busan": "Torch Coral"
   },
   {
-    "index": 84,
+    "index": 91,
     "species": "Franciscodoras marmoratus",
     "common_name": "Mottled franciscan",
     "family": "Doradidae",
@@ -1020,7 +1098,7 @@
     "common_name_busan": "Mottled franciscan"
   },
   {
-    "index": 85,
+    "index": 92,
     "species": "Gnathanodon speciosus",
     "common_name": "Golden trevally",
     "family": "Carangidae",
@@ -1032,7 +1110,7 @@
     "common_name_busan": "Golden trevally"
   },
   {
-    "index": 86,
+    "index": 93,
     "species": "Gobiodon okinawae",
     "common_name": "Yellow coralgoby",
     "family": "Gobiidae",
@@ -1044,7 +1122,7 @@
     "common_name_busan": "Yellow coralgoby"
   },
   {
-    "index": 87,
+    "index": 94,
     "species": "Gomphosus varius",
     "common_name": "Bird wrasse",
     "family": "Labridae",
@@ -1056,7 +1134,7 @@
     "common_name_busan": "Bird wrasse"
   },
   {
-    "index": 88,
+    "index": 95,
     "species": "Gorgasia preclara",
     "common_name": "Garden eel",
     "family": "Congridae",
@@ -1068,7 +1146,7 @@
     "common_name_busan": "Garden eel"
   },
   {
-    "index": 89,
+    "index": 96,
     "species": "Gorgonia ventalina",
     "common_name": "Purple sea fan",
     "family": "Gorgoniidae",
@@ -1080,7 +1158,7 @@
     "common_name_busan": "Purple sea fan"
   },
   {
-    "index": 90,
+    "index": 97,
     "species": "Gymnocorymbus ternetzi",
     "common_name": "Black tetra",
     "family": "Characidae",
@@ -1092,7 +1170,7 @@
     "common_name_busan": "Black tetra"
   },
   {
-    "index": 91,
+    "index": 98,
     "species": "Gymnothorax favagineus",
     "common_name": "Honeycomb moray",
     "family": "Muraenidae",
@@ -1104,7 +1182,7 @@
     "common_name_busan": "Honeycomb moray"
   },
   {
-    "index": 92,
+    "index": 99,
     "species": "Gymnothorax javanicus",
     "common_name": "Giant moray",
     "family": "Muraenidae",
@@ -1116,7 +1194,7 @@
     "common_name_busan": "Giant moray"
   },
   {
-    "index": 93,
+    "index": 100,
     "species": "Gymnothorax moringa",
     "common_name": "Black-spotted Moray",
     "family": "Muraenidae",
@@ -1128,7 +1206,7 @@
     "common_name_busan": "Blackspot Moray"
   },
   {
-    "index": 94,
+    "index": 101,
     "species": "Halichoeres chrysus",
     "common_name": "Golden Wrasse",
     "family": "Labridae",
@@ -1140,7 +1218,7 @@
     "common_name_busan": "Golden Wrasse"
   },
   {
-    "index": 95,
+    "index": 102,
     "species": "Hemibarbus labeo",
     "common_name": "Steed barbel",
     "family": "Gobionidae",
@@ -1152,7 +1230,7 @@
     "common_name_busan": "Steed barbel"
   },
   {
-    "index": 96,
+    "index": 103,
     "species": "Hemibarbus mylodon",
     "common_name": "Korean spotted barbel",
     "family": "Gobionidae",
@@ -1164,7 +1242,7 @@
     "common_name_busan": "Korean spotted barbel"
   },
   {
-    "index": 97,
+    "index": 104,
     "species": "Hemiscyllium ocellatum",
     "common_name": "Epaulette Shark",
     "family": "Hemiscylliidae",
@@ -1176,7 +1254,7 @@
     "common_name_busan": "Epaulette Shark"
   },
   {
-    "index": 98,
+    "index": 105,
     "species": "Hemitaurichthys polylepis",
     "common_name": "Pyramid butterflyfish",
     "family": "Chaetodontidae",
@@ -1188,7 +1266,7 @@
     "common_name_busan": "Pyramid butterflyfish"
   },
   {
-    "index": 99,
+    "index": 106,
     "species": "Hemitrygon akajei",
     "common_name": "Red stingray",
     "family": "Dasyatidae",
@@ -1200,7 +1278,7 @@
     "common_name_busan": "Red stingray"
   },
   {
-    "index": 100,
+    "index": 107,
     "species": "Heniochus acuminatus",
     "common_name": "Longfin bannerfish",
     "family": "Chaetodontidae",
@@ -1212,7 +1290,7 @@
     "common_name_busan": "Longfin bannerfish"
   },
   {
-    "index": 101,
+    "index": 108,
     "species": "Heteractis magnifica",
     "common_name": "Ritteri anemone",
     "family": "Stichodactylidae",
@@ -1224,7 +1302,7 @@
     "common_name_busan": "Ritteri anemone"
   },
   {
-    "index": 102,
+    "index": 109,
     "species": "Heteroconger hassi",
     "common_name": "Spotted garden eel",
     "family": "Congridae",
@@ -1236,7 +1314,7 @@
     "common_name_busan": "Spotted garden eel"
   },
   {
-    "index": 103,
+    "index": 110,
     "species": "Heterodontus francisci",
     "common_name": "Horn shark",
     "family": "Heterodontidae",
@@ -1248,7 +1326,7 @@
     "common_name_busan": "Horn shark"
   },
   {
-    "index": 104,
+    "index": 111,
     "species": "Himantura uarnak",
     "common_name": "Honeycomb stingray",
     "family": "Dasyatidae",
@@ -1260,7 +1338,7 @@
     "common_name_busan": "Honey comb stingray"
   },
   {
-    "index": 105,
+    "index": 112,
     "species": "Hippocampus abdominalis",
     "common_name": "Pot-bellied seahorse",
     "family": "Syngnathidae",
@@ -1272,7 +1350,7 @@
     "common_name_busan": "Big belly seahorse"
   },
   {
-    "index": 106,
+    "index": 113,
     "species": "Hippocampus barbouri",
     "common_name": "Barbour's seahorse",
     "family": "Syngnathidae",
@@ -1284,7 +1362,7 @@
     "common_name_busan": "Barbour's seahorse"
   },
   {
-    "index": 107,
+    "index": 114,
     "species": "Hippocampus erectus",
     "common_name": "Lined Seahorse",
     "family": "Syngnathidae",
@@ -1296,7 +1374,7 @@
     "common_name_busan": "Lined Seahorse"
   },
   {
-    "index": 108,
+    "index": 115,
     "species": "Hippocampus reidi",
     "common_name": "Long-snout seahorse",
     "family": "Syngnathidae",
@@ -1308,7 +1386,7 @@
     "common_name_busan": "Long-snout seahorse"
   },
   {
-    "index": 109,
+    "index": 116,
     "species": "Hippocampus whitei",
     "common_name": "White's seahorse",
     "family": "Syngnathidae",
@@ -1320,7 +1398,7 @@
     "common_name_busan": "White's seahorse"
   },
   {
-    "index": 110,
+    "index": 117,
     "species": "Holacanthus ciliaris",
     "common_name": "Queen angelfish",
     "family": "Pomacanthidae",
@@ -1332,7 +1410,7 @@
     "common_name_busan": "Queen angelfish"
   },
   {
-    "index": 111,
+    "index": 118,
     "species": "Holocentridae sp.",
     "common_name": "Squirrel fish",
     "family": "Holocentridae",
@@ -1344,7 +1422,7 @@
     "common_name_busan": "Squirrel fish"
   },
   {
-    "index": 112,
+    "index": 119,
     "species": "Hyphessobrycon eques",
     "common_name": "Jewel tetra",
     "family": "Characidae",
@@ -1356,7 +1434,7 @@
     "common_name_busan": "Jewel tetra"
   },
   {
-    "index": 113,
+    "index": 120,
     "species": "Iguana iguana",
     "common_name": "Iguana",
     "family": "Iguanidae",
@@ -1368,7 +1446,7 @@
     "common_name_busan": "Iguana"
   },
   {
-    "index": 114,
+    "index": 121,
     "species": "Koreocobitis rotundicaudata",
     "common_name": "White nose loach",
     "family": "Cobitidae",
@@ -1380,7 +1458,7 @@
     "common_name_busan": "White nose loach"
   },
   {
-    "index": 115,
+    "index": 122,
     "species": "Labidochromis caeruleus",
     "common_name": "Lake Malawi Cichlids",
     "family": "Cichlidae",
@@ -1392,7 +1470,19 @@
     "common_name_busan": "Lake Malawi Cichlids"
   },
   {
-    "index": 116,
+    "index": 123,
+    "species": "Labidochromis caeruleus yellow lab",
+    "common_name": "Electric Yellow Cichlid",
+    "family": "Cichlidae",
+    "korean_name": "바나나 시클리드",
+    "korean_name_source": "species_csv",
+    "korean_name_coex": "바나나 시클리드",
+    "common_name_coex": "Electric Yellow Cichlid",
+    "korean_name_busan": "바나나 시클리드",
+    "common_name_busan": "Electric Yellow Cichlid"
+  },
+  {
+    "index": 124,
     "species": "Labroides dimidiatus",
     "common_name": "Cleaner wrasse",
     "family": "Labridae",
@@ -1404,7 +1494,7 @@
     "common_name_busan": "Bluestreak cleaner wrasse"
   },
   {
-    "index": 117,
+    "index": 125,
     "species": "Laccotrephes japonensis",
     "common_name": "Water scorpion",
     "family": "Nepidae",
@@ -1416,7 +1506,7 @@
     "common_name_busan": "Water scorpion"
   },
   {
-    "index": 118,
+    "index": 126,
     "species": "Lactoria cornuta",
     "common_name": "Cowfish",
     "family": "Ostraciidae",
@@ -1428,7 +1518,7 @@
     "common_name_busan": "Cowfish"
   },
   {
-    "index": 119,
+    "index": 127,
     "species": "Lebbeus groenlandicus",
     "common_name": "Spiny lebbeid",
     "family": "Thoridae",
@@ -1440,7 +1530,7 @@
     "common_name_busan": "Spiny lebbeid Shrimp"
   },
   {
-    "index": 120,
+    "index": 128,
     "species": "Leiocassis longirostris",
     "common_name": "Longsnout catfish",
     "family": "Bagridae",
@@ -1452,7 +1542,7 @@
     "common_name_busan": "Longsnout catfish"
   },
   {
-    "index": 121,
+    "index": 129,
     "species": "Lepisosteus oculatus",
     "common_name": "Spotted Gar",
     "family": "Lepisosteidae",
@@ -1464,7 +1554,7 @@
     "common_name_busan": "Spotted Gar"
   },
   {
-    "index": 122,
+    "index": 130,
     "species": "Lepomis macrochirus",
     "common_name": "Bluegill",
     "family": "Centrarchidae",
@@ -1476,7 +1566,7 @@
     "common_name_busan": "Bluegill"
   },
   {
-    "index": 123,
+    "index": 131,
     "species": "Leporinus fasciatus",
     "common_name": "Banded leporinus",
     "family": "Anostomidae",
@@ -1488,7 +1578,7 @@
     "common_name_busan": "Banded leporinus"
   },
   {
-    "index": 124,
+    "index": 132,
     "species": "Lithobates catesbeianus",
     "common_name": "American bullfrog",
     "family": "Ranidae",
@@ -1500,7 +1590,7 @@
     "common_name_busan": "American bullfrog"
   },
   {
-    "index": 125,
+    "index": 133,
     "species": "Litoria caerulea",
     "common_name": "White tree frog",
     "family": "Pelodryadidae",
@@ -1512,7 +1602,7 @@
     "common_name_busan": "White tree frog"
   },
   {
-    "index": 126,
+    "index": 134,
     "species": "Loricariidae sp.",
     "common_name": "Butterfly pleco",
     "family": "Loricariidae",
@@ -1524,7 +1614,7 @@
     "common_name_busan": "Butterfly pleco"
   },
   {
-    "index": 127,
+    "index": 135,
     "species": "Lutjanus kasmira",
     "common_name": "Bluelined snapper",
     "family": "Lutjanidae",
@@ -1536,7 +1626,7 @@
     "common_name_busan": "Bluestripe snapper"
   },
   {
-    "index": 128,
+    "index": 136,
     "species": "Lysmata amboinensis",
     "common_name": "Cleaner shrimp",
     "family": "Lysmatidae",
@@ -1548,7 +1638,7 @@
     "common_name_busan": "Cleaner shrimp"
   },
   {
-    "index": 129,
+    "index": 137,
     "species": "Macrochelys temminckii",
     "common_name": "Alligator snapping turtle",
     "family": "Chelydridae",
@@ -1560,7 +1650,7 @@
     "common_name_busan": "Alligator snapping turtle"
   },
   {
-    "index": 130,
+    "index": 138,
     "species": "Macrodactyla doreensis",
     "common_name": "Long tentacle anemone",
     "family": "Actiniidae",
@@ -1572,7 +1662,7 @@
     "common_name_busan": "Long tentacle anemone"
   },
   {
-    "index": 131,
+    "index": 139,
     "species": "Manicina areolata",
     "common_name": "Brain coral",
     "family": "Mussidae",
@@ -1584,7 +1674,7 @@
     "common_name_busan": "Brain coral"
   },
   {
-    "index": 132,
+    "index": 140,
     "species": "Mastigias papua",
     "common_name": "Spotted jellyfish",
     "family": "Mastigiidae",
@@ -1596,7 +1686,7 @@
     "common_name_busan": "Spotted jellyfish"
   },
   {
-    "index": 133,
+    "index": 141,
     "species": "Melichthys vidua",
     "common_name": "Pinktail triggerfish",
     "family": "Balistidae",
@@ -1608,7 +1698,7 @@
     "common_name_busan": "Pinktail triggerfish"
   },
   {
-    "index": 134,
+    "index": 142,
     "species": "Metriaclima estherae",
     "common_name": "Red Cichlid",
     "family": "Cichlidae",
@@ -1620,7 +1710,7 @@
     "common_name_busan": "Red Cichlid"
   },
   {
-    "index": 135,
+    "index": 143,
     "species": "Metridium senile",
     "common_name": "Plumose anemone",
     "family": "Metridiidae",
@@ -1632,7 +1722,7 @@
     "common_name_busan": "Plumose anemone"
   },
   {
-    "index": 136,
+    "index": 144,
     "species": "Microcanthus strigatus",
     "common_name": "Stripey",
     "family": "Microcanthidae",
@@ -1644,7 +1734,7 @@
     "common_name_busan": "Stripey"
   },
   {
-    "index": 137,
+    "index": 145,
     "species": "Micropterus salmoides",
     "common_name": "Largemouth bass",
     "family": "Centrarchidae",
@@ -1656,7 +1746,7 @@
     "common_name_busan": "Largemouth bass"
   },
   {
-    "index": 138,
+    "index": 146,
     "species": "Misgurnus mizolepis (알비노)",
     "common_name": "Albino mud loach",
     "family": "Cobitidae",
@@ -1668,7 +1758,7 @@
     "common_name_busan": "Albino mud loach"
   },
   {
-    "index": 139,
+    "index": 147,
     "species": "Monocentris japonica",
     "common_name": "Pineapple fish",
     "family": "Monocentridae",
@@ -1680,7 +1770,7 @@
     "common_name_busan": "Pineconefish"
   },
   {
-    "index": 140,
+    "index": 148,
     "species": "Monodactylus argenteus",
     "common_name": "Silver moony",
     "family": "Monodactylidae",
@@ -1692,7 +1782,7 @@
     "common_name_busan": "Silver moony"
   },
   {
-    "index": 141,
+    "index": 149,
     "species": "Myripristis berndti",
     "common_name": "Blotcheye soldierfish",
     "family": "Holocentridae",
@@ -1704,7 +1794,7 @@
     "common_name_busan": "Blotcheye soldierfish"
   },
   {
-    "index": 142,
+    "index": 150,
     "species": "Naso brevirostris",
     "common_name": "Spotted unicornfish",
     "family": "Acanthuridae",
@@ -1712,11 +1802,11 @@
     "korean_name_source": "species_csv",
     "korean_name_coex": "스팟티드유니콘탱",
     "common_name_coex": "Spotted unicornfish",
-    "korean_name_busan": "스팟티드유니콘탱",
+    "korean_name_busan": "긴표문쥐치",
     "common_name_busan": "Spotted unicornfish"
   },
   {
-    "index": 143,
+    "index": 151,
     "species": "Naso lituratus",
     "common_name": "Orange spine surgeonfish",
     "family": "Acanthuridae",
@@ -1728,7 +1818,7 @@
     "common_name_busan": "Orange spine surgeonfish"
   },
   {
-    "index": 144,
+    "index": 152,
     "species": "Naso unicornis",
     "common_name": "Bluespine unicorn tang",
     "family": "Acanthuridae",
@@ -1740,7 +1830,7 @@
     "common_name_busan": "Bluespine unicorntang"
   },
   {
-    "index": 145,
+    "index": 153,
     "species": "Naso vlamingii",
     "common_name": "Bignose unicornfish",
     "family": "Acanthuridae",
@@ -1752,7 +1842,7 @@
     "common_name_busan": "Bignose unicornfish"
   },
   {
-    "index": 146,
+    "index": 154,
     "species": "Nebrius ferrugineus",
     "common_name": "Tawny nurse shark",
     "family": "Ginglymostomatidae",
@@ -1764,7 +1854,7 @@
     "common_name_busan": "Tawny nurse shark"
   },
   {
-    "index": 147,
+    "index": 155,
     "species": "Nemateleotris decora",
     "common_name": "Elegant firefish",
     "family": "Microdesmidae",
@@ -1776,7 +1866,7 @@
     "common_name_busan": "Elegant firefish"
   },
   {
-    "index": 148,
+    "index": 156,
     "species": "Nemateleotris magnifica",
     "common_name": "Fire goby",
     "family": "Gobiidae",
@@ -1788,7 +1878,7 @@
     "common_name_busan": "Fire goby"
   },
   {
-    "index": 149,
+    "index": 157,
     "species": "Nimbochromis venustus",
     "common_name": "Giraffe cichlid",
     "family": "Cichlidae",
@@ -1800,7 +1890,7 @@
     "common_name_busan": "Giraffe cichlid"
   },
   {
-    "index": 150,
+    "index": 158,
     "species": "Nipponocypris temminckii",
     "common_name": "Dark chub",
     "family": "Xenocyprididae",
@@ -1812,7 +1902,7 @@
     "common_name_busan": "Dark chub"
   },
   {
-    "index": 151,
+    "index": 159,
     "species": "Odontobutis interrupta",
     "common_name": "Dark sleeper",
     "family": "Odontobutidae",
@@ -1824,7 +1914,7 @@
     "common_name_busan": "Dark sleeper"
   },
   {
-    "index": 152,
+    "index": 160,
     "species": "Odonus niger",
     "common_name": "Redtoothed triggerfish",
     "family": "Balistidae",
@@ -1836,7 +1926,7 @@
     "common_name_busan": "Redtoothed triggerfish"
   },
   {
-    "index": 153,
+    "index": 161,
     "species": "Opsariichthys platypus",
     "common_name": "Pale chub",
     "family": "Xenocyprididae",
@@ -1848,7 +1938,7 @@
     "common_name_busan": "Pale chub"
   },
   {
-    "index": 154,
+    "index": 162,
     "species": "Orectolobus maculatus",
     "common_name": "Spotted wobbegong",
     "family": "Orectolobidae",
@@ -1860,7 +1950,7 @@
     "common_name_busan": "Spotted wobbegong"
   },
   {
-    "index": 155,
+    "index": 163,
     "species": "Osphronemus gourami",
     "common_name": "giant gourami",
     "family": "Osphronemidae",
@@ -1872,7 +1962,7 @@
     "common_name_busan": "giant gourami"
   },
   {
-    "index": 156,
+    "index": 164,
     "species": "Osteoglossum bicirrhosum",
     "common_name": "Arowana",
     "family": "Osteoglossidae",
@@ -1884,7 +1974,7 @@
     "common_name_busan": "Arowana"
   },
   {
-    "index": 157,
+    "index": 165,
     "species": "Ostorhinchus compressus",
     "common_name": "Blue eye cardinalfish",
     "family": "Apogonidae",
@@ -1896,7 +1986,7 @@
     "common_name_busan": "Blue eye cardinalfish"
   },
   {
-    "index": 158,
+    "index": 166,
     "species": "Oxycirrhites typus",
     "common_name": "Longnose hawkfish",
     "family": "Cirrhitidae",
@@ -1908,7 +1998,7 @@
     "common_name_busan": "Longnose hawkfish"
   },
   {
-    "index": 159,
+    "index": 167,
     "species": "Oxydoras niger",
     "common_name": "Niger catfish",
     "family": "Doradidae",
@@ -1920,7 +2010,7 @@
     "common_name_busan": "Niger catfish"
   },
   {
-    "index": 160,
+    "index": 168,
     "species": "Oxymonacanthus longirostris",
     "common_name": "Orange spotted filefish",
     "family": "Monacanthidae",
@@ -1932,7 +2022,7 @@
     "common_name_busan": "Orange spotted filefish"
   },
   {
-    "index": 161,
+    "index": 169,
     "species": "Pangasianodon hypophthalmus",
     "common_name": "Albino iridescent shark",
     "family": "Pangasiidae",
@@ -1944,7 +2034,7 @@
     "common_name_busan": "Albino iridescent shark"
   },
   {
-    "index": 162,
+    "index": 170,
     "species": "Pangasius sanitwongsei",
     "common_name": "Paroon shark",
     "family": "Pangasiidae",
@@ -1956,7 +2046,7 @@
     "common_name_busan": "Paroon shark"
   },
   {
-    "index": 163,
+    "index": 171,
     "species": "Paracanthurus hepatus",
     "common_name": "Palette surgeonfish",
     "family": "Acanthuridae",
@@ -1968,7 +2058,7 @@
     "common_name_busan": "Blue tang"
   },
   {
-    "index": 164,
+    "index": 172,
     "species": "Paracheirodon axelrodi",
     "common_name": "Cardinal tetra",
     "family": "Characidae",
@@ -1980,7 +2070,7 @@
     "common_name_busan": "Cardinal tetra"
   },
   {
-    "index": 165,
+    "index": 173,
     "species": "Paracheirodon innesi",
     "common_name": "Neon tetra",
     "family": "Acestrorhamphidae",
@@ -1992,7 +2082,7 @@
     "common_name_busan": "Neon tetra"
   },
   {
-    "index": 166,
+    "index": 174,
     "species": "Paracirrhites arcatus",
     "common_name": "Arc-eye hawkfish",
     "family": "Cirrhitidae",
@@ -2004,7 +2094,7 @@
     "common_name_busan": "Arc-eye hawkfish"
   },
   {
-    "index": 167,
+    "index": 175,
     "species": "Pelophylax nigromaculatus",
     "common_name": "Black-spotted pond frog",
     "family": "Ranidae",
@@ -2016,7 +2106,7 @@
     "common_name_busan": "Black-spotted pond frog"
   },
   {
-    "index": 168,
+    "index": 176,
     "species": "Phenacogrammus interruptus",
     "common_name": "Congo tetra",
     "family": "Alestidae",
@@ -2028,7 +2118,7 @@
     "common_name_busan": "Congo tetra"
   },
   {
-    "index": 169,
+    "index": 177,
     "species": "Phoca vitulina",
     "common_name": "Spotted seal",
     "family": "Phocidae",
@@ -2040,7 +2130,7 @@
     "common_name_busan": "Spotted seal"
   },
   {
-    "index": 170,
+    "index": 178,
     "species": "Phoxinus kumgangensis",
     "common_name": "Kumkang fatminnow",
     "family": "Leuciscidae",
@@ -2052,7 +2142,7 @@
     "common_name_busan": "Kumkang fatminnow"
   },
   {
-    "index": 171,
+    "index": 179,
     "species": "Phractocephalus hemioliopterus",
     "common_name": "Red tail catfish",
     "family": "Pimelodidae",
@@ -2064,7 +2154,7 @@
     "common_name_busan": "Red tail catfish"
   },
   {
-    "index": 172,
+    "index": 180,
     "species": "Phyllopteryx taeniolatus",
     "common_name": "Weedy seadragon",
     "family": "Syngnathidae",
@@ -2076,7 +2166,7 @@
     "common_name_busan": "Weedy seadragon"
   },
   {
-    "index": 173,
+    "index": 181,
     "species": "Platax orbicularis",
     "common_name": "Orbicular batfish",
     "family": "Ephippidae",
@@ -2088,7 +2178,7 @@
     "common_name_busan": "Orbicular batfish"
   },
   {
-    "index": 174,
+    "index": 182,
     "species": "Platax teira",
     "common_name": "Longfin batfish",
     "family": "Ephippidae",
@@ -2100,7 +2190,7 @@
     "common_name_busan": "Longfin batfish"
   },
   {
-    "index": 175,
+    "index": 183,
     "species": "Plectorhinchus chaetodonoides",
     "common_name": "Harlequin sweetlips",
     "family": "Serranidae",
@@ -2112,7 +2202,7 @@
     "common_name_busan": "Harlequin sweetlips"
   },
   {
-    "index": 176,
+    "index": 184,
     "species": "Plectorhinchus vittatus",
     "common_name": "Indian Ocean oriental sweetlips",
     "family": "Haemulidae",
@@ -2124,7 +2214,7 @@
     "common_name_busan": "Indian Ocean oriental sweetlips"
   },
   {
-    "index": 177,
+    "index": 185,
     "species": "Plectropomus leopardus",
     "common_name": "Leopard coral grouper (Coral trout)",
     "family": "Serranidae",
@@ -2136,7 +2226,7 @@
     "common_name_busan": "Leopard coral grouper (Coral trout)"
   },
   {
-    "index": 178,
+    "index": 186,
     "species": "Pomacanthus annularis",
     "common_name": "Blue-ringed Angelfish",
     "family": "Pomacanthidae",
@@ -2148,7 +2238,7 @@
     "common_name_busan": "Blue-ringed Angelfish"
   },
   {
-    "index": 179,
+    "index": 187,
     "species": "Pomacanthus imperator",
     "common_name": "Emperor angelfish",
     "family": "Pomacanthidae",
@@ -2160,7 +2250,7 @@
     "common_name_busan": "Emperor angelfish"
   },
   {
-    "index": 180,
+    "index": 188,
     "species": "Pomacanthus maculosus",
     "common_name": "Yellow bar angelfish",
     "family": "Pomacanthidae",
@@ -2172,7 +2262,7 @@
     "common_name_busan": "Yellow bar angelfish"
   },
   {
-    "index": 181,
+    "index": 189,
     "species": "Pomacanthus paru",
     "common_name": "French angelfish",
     "family": "Pomacanthidae",
@@ -2184,7 +2274,7 @@
     "common_name_busan": "French angelfish"
   },
   {
-    "index": 182,
+    "index": 190,
     "species": "Pomacanthus semicirculatus",
     "common_name": "Koran angelfish",
     "family": "Pomacanthidae",
@@ -2196,7 +2286,7 @@
     "common_name_busan": "Koran angelfish"
   },
   {
-    "index": 183,
+    "index": 191,
     "species": "Potamotrygon leopoldi",
     "common_name": "Black diamond ray",
     "family": "Potamotrygonidae",
@@ -2208,7 +2298,7 @@
     "common_name_busan": "Black diamond ray"
   },
   {
-    "index": 184,
+    "index": 192,
     "species": "Potamotrygon motoro",
     "common_name": "Ocellate river stingray",
     "family": "Potamotrygonidae",
@@ -2220,7 +2310,7 @@
     "common_name_busan": "Ocellate river stingray"
   },
   {
-    "index": 185,
+    "index": 193,
     "species": "Protoreaster nodosus",
     "common_name": "Chocolate chip sea star",
     "family": "Oreasteridae",
@@ -2232,7 +2322,29 @@
     "common_name_busan": "Chocolate chip sea star"
   },
   {
-    "index": 186,
+    "index": 194,
+    "species": "Pseudanthias squamipinnis",
+    "common_name": "Lyretail Anthias",
+    "family": "Serranidae",
+    "korean_name": "라이어테일 안티아스",
+    "korean_name_source": "species_csv",
+    "korean_name_coex": "라이어테일 안티아스",
+    "common_name_coex": "Lyretail Anthias",
+    "korean_name_busan": "금강바리",
+    "common_name_busan": "Lyretail Anthias"
+  },
+  {
+    "index": 195,
+    "species": "Pseudobalistes flavimarginatus",
+    "common_name": "Pseudobalistes flavimarginatus",
+    "family": "Balistidae",
+    "korean_name_coex": "Pseudobalistes flavimarginatus",
+    "common_name_coex": "Pseudobalistes flavimarginatus",
+    "korean_name_busan": "Pseudobalistes flavimarginatus",
+    "common_name_busan": "Pseudobalistes flavimarginatus"
+  },
+  {
+    "index": 196,
     "species": "Pseudobatos productus",
     "common_name": "Shovelnose ray",
     "family": "Rhinobatidae",
@@ -2244,7 +2356,7 @@
     "common_name_busan": "Shovelnose ray"
   },
   {
-    "index": 187,
+    "index": 197,
     "species": "Pseudoplatystoma tigrinum",
     "common_name": "Tiger Shovelnose catfish",
     "family": "Pimelodidae",
@@ -2256,7 +2368,7 @@
     "common_name_busan": "Tiger Shovelnose catfish"
   },
   {
-    "index": 188,
+    "index": 198,
     "species": "Pterapogon kauderni",
     "common_name": "Banggai cardinalfish",
     "family": "Apogonidae",
@@ -2268,7 +2380,7 @@
     "common_name_busan": "Banggai cardinalfish"
   },
   {
-    "index": 189,
+    "index": 199,
     "species": "Pterois volitans",
     "common_name": "Red lionfish",
     "family": "Scorpaenidae",
@@ -2280,7 +2392,7 @@
     "common_name_busan": "Lion fish"
   },
   {
-    "index": 190,
+    "index": 200,
     "species": "Pterophyllum scalare",
     "common_name": "Angelfish",
     "family": "Cichlidae",
@@ -2292,7 +2404,7 @@
     "common_name_busan": "Angelfish"
   },
   {
-    "index": 191,
+    "index": 201,
     "species": "Pterygoplichthys multiradiatus",
     "common_name": "Orinoco sailfin catfish",
     "family": "Loricariidae",
@@ -2304,7 +2416,7 @@
     "common_name_busan": "Orinoco sailfin catfish"
   },
   {
-    "index": 192,
+    "index": 202,
     "species": "Pungtungia herzi",
     "common_name": "Striped shiner",
     "family": "Gobionidae",
@@ -2316,7 +2428,7 @@
     "common_name_busan": "Striped shiner"
   },
   {
-    "index": 193,
+    "index": 203,
     "species": "Pygocentrus nattereri",
     "common_name": "Red-bellied piranha",
     "family": "Serrasalmidae",
@@ -2328,7 +2440,7 @@
     "common_name_busan": "Red-bellied piranha"
   },
   {
-    "index": 194,
+    "index": 204,
     "species": "Pyxicephalus adspersus",
     "common_name": "Pixie frog",
     "family": "Pyxicephalidae",
@@ -2340,7 +2452,7 @@
     "common_name_busan": "Pixie frog"
   },
   {
-    "index": 195,
+    "index": 205,
     "species": "Rhina ancylostoma",
     "common_name": "Bowmouth guitarfish",
     "family": "Rhinidae",
@@ -2352,7 +2464,7 @@
     "common_name_busan": "Bowmouth guitarfish"
   },
   {
-    "index": 196,
+    "index": 206,
     "species": "Rhinecanthus aculeatus",
     "common_name": "White-banded triggerfish",
     "family": "Balistidae",
@@ -2364,7 +2476,7 @@
     "common_name_busan": "White-banded triggerfish"
   },
   {
-    "index": 197,
+    "index": 207,
     "species": "Rhinoptera bonasus",
     "common_name": "Cownose ray",
     "family": "Rhinopteridae",
@@ -2376,7 +2488,7 @@
     "common_name_busan": "Cownose ray"
   },
   {
-    "index": 198,
+    "index": 208,
     "species": "Rhodeus uyekii",
     "common_name": "Korean rose bitterling",
     "family": "Acheilognathidae",
@@ -2388,7 +2500,7 @@
     "common_name_busan": "Korean rose bitterling"
   },
   {
-    "index": 199,
+    "index": 209,
     "species": "Rhynchocypris steindachneri",
     "common_name": "Korean minnow",
     "family": "Leuciscidae",
@@ -2400,7 +2512,7 @@
     "common_name_busan": "Korean minnow"
   },
   {
-    "index": 200,
+    "index": 210,
     "species": "Rhynchopelates oxyrhynchus",
     "common_name": "Sharpnose tigerperch",
     "family": "Terapontidae",
@@ -2412,7 +2524,7 @@
     "common_name_busan": "Sharpnose tigerperch"
   },
   {
-    "index": 201,
+    "index": 211,
     "species": "Sahyadria denisonii",
     "common_name": "Red line torpedo barb",
     "family": "Cyprinidae",
@@ -2424,7 +2536,7 @@
     "common_name_busan": "Red line torpedo barb"
   },
   {
-    "index": 202,
+    "index": 212,
     "species": "Sarcocheilichthys nigripinnis morii",
     "common_name": "Korean oily shinner",
     "family": "Gobionidae",
@@ -2436,7 +2548,7 @@
     "common_name_busan": "Korean oily shinner"
   },
   {
-    "index": 203,
+    "index": 213,
     "species": "Scarus quoyi",
     "common_name": "Quoy's parrotfish",
     "family": "Scaridae",
@@ -2448,7 +2560,19 @@
     "common_name_busan": "Quoy's parrotfish"
   },
   {
-    "index": 204,
+    "index": 214,
+    "species": "Scolopsis bilineata",
+    "common_name": "Two-lined monocle bream",
+    "family": "Nemipteridae",
+    "korean_name": "투라인모나클브림",
+    "korean_name_source": "species_csv",
+    "korean_name_coex": "투라인모나클브림",
+    "common_name_coex": "Two-lined monocle bream",
+    "korean_name_busan": "투라인모나클브림",
+    "common_name_busan": "Two-lined monocle bream"
+  },
+  {
+    "index": 215,
     "species": "Selene vomer",
     "common_name": "Lookdown",
     "family": "Carangidae",
@@ -2460,7 +2584,7 @@
     "common_name_busan": "Lookdown"
   },
   {
-    "index": 205,
+    "index": 216,
     "species": "Siganus puellus",
     "common_name": "Masked spinefoot",
     "family": "Siganidae",
@@ -2472,7 +2596,7 @@
     "common_name_busan": "Masked spinefoot"
   },
   {
-    "index": 206,
+    "index": 217,
     "species": "Siganus virgatus",
     "common_name": "Doublebar rabbitfish",
     "family": "Siganidae",
@@ -2484,7 +2608,7 @@
     "common_name_busan": "Doublebar rabbitfish"
   },
   {
-    "index": 207,
+    "index": 218,
     "species": "Siganus vulpinus",
     "common_name": "Foxface rabbitfish",
     "family": "Siganidae",
@@ -2496,7 +2620,7 @@
     "common_name_busan": "Foxface fish"
   },
   {
-    "index": 208,
+    "index": 219,
     "species": "Silurus asotus",
     "common_name": "Far Eastern catfish",
     "family": "",
@@ -2508,7 +2632,7 @@
     "common_name_busan": "Far Eastern catfish"
   },
   {
-    "index": 209,
+    "index": 220,
     "species": "Siniperca scherzeri",
     "common_name": "Korean mandarin fish",
     "family": "Sinipercidae",
@@ -2520,7 +2644,7 @@
     "common_name_busan": "Korean mandarin fish"
   },
   {
-    "index": 210,
+    "index": 221,
     "species": "Sphaeramia nematoptera",
     "common_name": "Pajama cardinalfish",
     "family": "Apogonidae",
@@ -2532,7 +2656,7 @@
     "common_name_busan": "Pajama cardinalfish"
   },
   {
-    "index": 211,
+    "index": 222,
     "species": "Spheniscus humboldti",
     "common_name": "Humboldt penguin",
     "family": "Spheniscidae",
@@ -2544,7 +2668,7 @@
     "common_name_busan": "Humboldt penguin"
   },
   {
-    "index": 212,
+    "index": 223,
     "species": "Squalidus gracilis majimae",
     "common_name": "Slender gudgeon",
     "family": "Gobionidae",
@@ -2556,7 +2680,7 @@
     "common_name_busan": "Slender gudgeon"
   },
   {
-    "index": 213,
+    "index": 224,
     "species": "Stegostoma fasciatum",
     "common_name": "Zebra shark",
     "family": "Stegostomatidae",
@@ -2568,7 +2692,7 @@
     "common_name_busan": "Zebra shark"
   },
   {
-    "index": 214,
+    "index": 225,
     "species": "Stichodactyla haddoni",
     "common_name": "Carpet anemone",
     "family": "Stichodactylidae",
@@ -2580,7 +2704,7 @@
     "common_name_busan": "Carpet anemone"
   },
   {
-    "index": 215,
+    "index": 226,
     "species": "Symphorichthys spilurus",
     "common_name": "Sailfin snapper",
     "family": "Lutjanidae",
@@ -2592,7 +2716,7 @@
     "common_name_busan": "Sailfin snapper"
   },
   {
-    "index": 216,
+    "index": 227,
     "species": "Synchiropus splendidus",
     "common_name": "Mandarin fish",
     "family": "Callionymidae",
@@ -2604,7 +2728,7 @@
     "common_name_busan": "Mandarin fish"
   },
   {
-    "index": 217,
+    "index": 228,
     "species": "Tachysurus fulvidraco",
     "common_name": "Korean bullhead",
     "family": "Bagridae",
@@ -2616,7 +2740,7 @@
     "common_name_busan": "Korean bullhead"
   },
   {
-    "index": 218,
+    "index": 229,
     "species": "Tachysurus koreanus",
     "common_name": "Black bullhead",
     "family": "Bagridae",
@@ -2628,7 +2752,7 @@
     "common_name_busan": "Black bullhead"
   },
   {
-    "index": 219,
+    "index": 230,
     "species": "Taeniura meyeni",
     "common_name": "Black-blotched fantail Ray",
     "family": "Dasyatidae",
@@ -2640,7 +2764,7 @@
     "common_name_busan": "Blotched fantail Ray"
   },
   {
-    "index": 220,
+    "index": 231,
     "species": "Toxotes jaculatrix",
     "common_name": "Archer fish",
     "family": "Toxotidae",
@@ -2652,7 +2776,7 @@
     "common_name_busan": "Archer fish"
   },
   {
-    "index": 221,
+    "index": 232,
     "species": "Trachinotus blochii",
     "common_name": "Snubnose pompano",
     "family": "Trachinotidae",
@@ -2664,7 +2788,7 @@
     "common_name_busan": "Snubnose pompano"
   },
   {
-    "index": 222,
+    "index": 233,
     "species": "Trachurus japonicus",
     "common_name": "Japanese jack mackerel",
     "family": "Carangidae",
@@ -2676,7 +2800,7 @@
     "common_name_busan": "Japanese jack mackerel"
   },
   {
-    "index": 223,
+    "index": 234,
     "species": "Triaenodon obesus",
     "common_name": "Whitetip reef shark",
     "family": "Carcharhinidae",
@@ -2688,7 +2812,7 @@
     "common_name_busan": "Whitetip reef shark"
   },
   {
-    "index": 224,
+    "index": 235,
     "species": "Triakis scyllium",
     "common_name": "Banded houndshark",
     "family": "Triakidae",
@@ -2700,7 +2824,7 @@
     "common_name_busan": "Banded houndshark"
   },
   {
-    "index": 225,
+    "index": 236,
     "species": "Trigonostigma heteromorpha",
     "common_name": "Harlequin rasbora",
     "family": "Danionidae",
@@ -2712,7 +2836,7 @@
     "common_name_busan": "Harlequin rasbora"
   },
   {
-    "index": 226,
+    "index": 237,
     "species": "Urticina piscivora",
     "common_name": "Fish eating anemone",
     "family": "Actiniidae",
@@ -2724,7 +2848,7 @@
     "common_name_busan": "Fish eating anemone"
   },
   {
-    "index": 227,
+    "index": 238,
     "species": "Xenia sp.",
     "common_name": "Pumping xenia coral",
     "family": "Xeniidae",
@@ -2736,7 +2860,7 @@
     "common_name_busan": "Pumping xenia coral"
   },
   {
-    "index": 228,
+    "index": 239,
     "species": "Zebrasoma flavescens",
     "common_name": "Yellow tang",
     "family": "Acanthuridae",
@@ -2748,7 +2872,7 @@
     "common_name_busan": "Yellow tang"
   },
   {
-    "index": 229,
+    "index": 240,
     "species": "Zebrasoma scopas",
     "common_name": "Brushtail tang",
     "family": "Acanthuridae",
@@ -2760,7 +2884,7 @@
     "common_name_busan": "Brushtail tang"
   },
   {
-    "index": 230,
+    "index": 241,
     "species": "Zebrasoma veliferum",
     "common_name": "Sailfin tang",
     "family": "Acanthuridae",
@@ -2772,7 +2896,7 @@
     "common_name_busan": "Sailfin tang"
   },
   {
-    "index": 231,
+    "index": 242,
     "species": "Zebrasoma xanthurum",
     "common_name": "Purple tang",
     "family": "Acanthuridae",
@@ -2784,7 +2908,7 @@
     "common_name_busan": "Purple tang"
   },
   {
-    "index": 232,
+    "index": 243,
     "species": "Zoanthus sp.",
     "common_name": "Button coral",
     "family": "Zoanthidae",
@@ -2796,7 +2920,7 @@
     "common_name_busan": "Button coral"
   },
   {
-    "index": 233,
+    "index": 244,
     "species": "Zoramia leptacantha",
     "common_name": "Threadfin cardinalfish",
     "family": "Apogonidae",

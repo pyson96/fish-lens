@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>씨라이프 전체생물목록 DB</title>
+<style>
+  :root {
+    --ink: #17303b; --muted: #64757d; --line: #d5dde1; --bg: #f3f6f7; --panel: #fff;
+    --brand: #17465c; --brand-soft: #e4eef2; --dirty: #fff3c4; --dirty-line: #d9a400; --ok: #1d7a4c; --bad: #b3261e;
+    --no-w: 58px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 13px/1.45 "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", system-ui, sans-serif; color: var(--ink);
+         background: var(--bg); display: flex; flex-direction: column; }
+  button, input, select { font: inherit; color: inherit; }
+  header { background: var(--brand); color: #fff; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px 14px;
+           align-items: center; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 700; letter-spacing: -.01em; }
+  header .meta { font-size: 12px; opacity: .8; }
+  header .grow { flex: 1 1 auto; }
+  header .who { font-size: 12px; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35);
+                border-radius: 6px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  header .who:hover { background: rgba(255,255,255,.22); }
+  header .who:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+  .bar { background: var(--panel); border-bottom: 1px solid var(--line); padding: 8px 16px; display: flex; flex-wrap: wrap;
+         gap: 8px; align-items: center; }
+  .bar input[type=search] { width: 260px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; }
+  .btn { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+  .btn:hover { border-color: var(--brand); }
+  .btn:focus-visible, input:focus-visible, select:focus-visible, td[contenteditable]:focus-visible { outline: 2px solid #2f8fb5; outline-offset: 1px; }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
+  .btn.primary:disabled { background: #a9b9c0; border-color: #a9b9c0; cursor: default; }
+  .btn:disabled { color: #9aa7ad; cursor: default; }
+  .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .dirty-count { color: #8a6500; font-weight: 700; }
+  .spacer { flex: 1 1 auto; }
+
+  .wrap { flex: 1 1 auto; overflow: auto; background: var(--panel); }
+  table { border-collapse: separate; border-spacing: 0; min-width: 100%; }
+  th, td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: middle;
+           text-align: left; background: #fff; }
+  thead th { position: sticky; top: 0; z-index: 3; background: var(--brand); color: #fff; font-weight: 700; text-align: center;
+             white-space: nowrap; cursor: pointer; user-select: none; }
+  thead th .arrow { opacity: .85; margin-left: 3px; font-size: 11px; }
+  thead tr.filters th { top: var(--head-h, 33px); background: var(--brand-soft); padding: 4px; cursor: default; }
+  thead tr.filters input, thead tr.filters select { width: 100%; min-width: 0; padding: 3px 6px; border: 1px solid #b9c8ce;
+             border-radius: 4px; background: #fff; color: var(--ink); font-weight: 400; }
+  tbody tr:hover td { background: #f6fafb; }
+  td.c-no, th.c-no { position: sticky; left: 0; z-index: 2; width: var(--no-w); min-width: var(--no-w); text-align: center; }
+  td.c-scientific_name, th.c-scientific_name { position: sticky; left: var(--no-w); z-index: 2; box-shadow: 2px 0 0 rgba(23,70,92,.12); }
+  thead th.c-no, thead th.c-scientific_name { z-index: 4; }
+  td.c-scientific_name { font-style: italic; min-width: 200px; }
+  td.c-no .hist { display: block; margin: 2px auto 0; border: 0; background: none; color: var(--muted); font-size: 11px;
+                  cursor: pointer; padding: 0; text-decoration: underline; }
+  td.c-holding, td.c-image_rendered { text-align: center; white-space: nowrap; }
+  td.text { min-width: 130px; max-width: 320px; overflow-wrap: anywhere; cursor: text; }
+  td.c-tanks_coex, td.c-tanks_busan { min-width: 220px; }
+  td.info { color: #3f5560; min-width: 120px; max-width: 300px; overflow-wrap: anywhere; font-size: 12px; }
+  td.dirty, td.dirty select { background: var(--dirty) !important; box-shadow: inset 0 0 0 1px var(--dirty-line); }
+  td select { border: 1px solid transparent; background: transparent; padding: 2px; border-radius: 4px; }
+  td select:hover { border-color: var(--line); }
+  td.image { text-align: center; min-width: 150px; }
+  td.image img { display: block; margin: 0 auto 4px; max-width: 132px; max-height: 96px; border-radius: 4px; cursor: zoom-in;
+                 background: #eef2f3; }
+  td.image a.dl { font-size: 12px; color: var(--brand); text-decoration: none; border: 1px solid var(--line); border-radius: 5px;
+                  padding: 1px 8px; display: inline-block; }
+  td.image a.dl:hover { border-color: var(--brand); }
+  td.image .none { color: #9aa7ad; font-size: 12px; }
+  td.image .size { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+  label.rendered { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+  label.rendered input { width: 16px; height: 16px; accent-color: var(--ok); }
+  label.rendered.on { color: var(--ok); font-weight: 700; }
+  tr.hide { display: none; }
+  .empty { padding: 40px; text-align: center; color: var(--muted); }
+
+  .pop { position: absolute; z-index: 20; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
+         box-shadow: 0 8px 24px rgba(23,48,59,.18); max-height: 70vh; overflow: auto; min-width: 230px; }
+  .pop label { display: flex; gap: 8px; align-items: center; padding: 3px 0; cursor: pointer; }
+  .pop .row { display: flex; gap: 6px; margin-bottom: 8px; }
+  dialog { border: 0; border-radius: 10px; padding: 0; box-shadow: 0 16px 48px rgba(23,48,59,.3); color: var(--ink);
+           max-width: min(1100px, 94vw); }
+  dialog::backdrop { background: rgba(23,48,59,.45); }
+  dialog .head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
+  dialog .head h2 { font-size: 15px; margin: 0; flex: 1 1 auto; }
+  dialog .body { padding: 14px 18px; max-height: 70vh; overflow: auto; }
+  dialog .foot { padding: 12px 18px; border-top: 1px solid var(--line); display: flex; gap: 8px; justify-content: flex-end; }
+  dialog input[type=text], dialog input[type=number] { padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; }
+  #histTable th, #histTable td { font-size: 12px; position: static; }
+  #histTable th { background: var(--brand-soft); color: var(--ink); cursor: default; }
+  #histTable td.old { color: var(--bad); text-decoration: line-through; text-decoration-color: rgba(179,38,30,.4); }
+  #histTable td.new { color: var(--ok); }
+  ul.changes { margin: 8px 0 0; padding-left: 18px; max-height: 220px; overflow: auto; font-size: 12px; color: #3f5560; }
+  #viewer img { display: block; max-width: 92vw; max-height: 80vh; }
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: #fff;
+           padding: 9px 16px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 50;
+           max-width: 90vw; }
+  #toast.show { opacity: 1; }
+  #toast.bad { background: var(--bad); }
+  @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>씨라이프 전체생물목록 DB</h1>
+  <span class="meta" id="meta"></span>
+  <span class="grow"></span>
+  <button type="button" class="who" id="who" title="이 브라우저에서 저장·렌더링 체크에 쓸 수정자 이름"></button>
+</header>
+<div class="bar">
+  <input type="search" id="q" placeholder="전체 검색 (학명, 국명, 수조 …)" aria-label="전체 검색">
+  <span class="count" id="count"></span>
+  <button class="btn" id="clearFilters">필터 지우기</button>
+  <span class="spacer"></span>
+  <button class="btn" id="colBtn" aria-haspopup="true">컬럼 숨기기 ▾</button>
+  <button class="btn" id="histBtn">수정이력</button>
+  <button class="btn" id="xlsxBtn">엑셀 다운로드</button>
+  <span class="dirty-count" id="dirtyCount"></span>
+  <button class="btn" id="revertBtn" disabled>되돌리기</button>
+  <button class="btn primary" id="saveBtn" disabled>저장</button>
+</div>
+<div class="wrap" id="wrap"><div class="empty" id="loading">불러오는 중…</div></div>
+
+<div class="pop" id="colPop" hidden></div>
+
+<dialog id="nameDlg">
+  <form method="dialog">
+    <div class="head"><h2 id="nameTitle">저장</h2></div>
+    <div class="body">
+      <label for="editor">수정자 이름</label><br>
+      <input type="text" id="editor" maxlength="50" autocomplete="name" style="width: 280px; margin-top: 6px" required>
+      <ul class="changes" id="changeList"></ul>
+    </div>
+    <div class="foot">
+      <button class="btn" value="cancel" formnovalidate>취소</button>
+      <button class="btn primary" value="ok" id="nameOk">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="histDlg">
+  <div class="head">
+    <h2>수정이력</h2>
+    <label>NO <input type="number" id="histNo" min="1" style="width: 90px" placeholder="전체"></label>
+    <button class="btn" id="histAll">전체 보기</button>
+    <button class="btn" id="histClose">닫기</button>
+  </div>
+  <div class="body"><table id="histTable"></table><div class="empty" id="histEmpty" hidden>수정이력이 없습니다.</div></div>
+</dialog>
+
+<dialog id="viewer">
+  <div class="head"><h2 id="viewerTitle"></h2><a class="btn" id="viewerDl">다운로드</a><button class="btn" id="viewerClose">닫기</button></div>
+  <div class="body" style="padding: 0"><img id="viewerImg" alt=""></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const LS_HIDDEN = "sealife.hiddenCols", LS_EDITOR = "sealife.editor";
+let columns = [], rows = [], holdingOptions = [];
+let hidden = new Set(JSON.parse(localStorage.getItem(LS_HIDDEN) || "[]"));
+const edits = new Map();          // "no|field" -> new value (text / select cells)
+const filters = {};               // column key -> filter value
+let sort = { key: "no", dir: 1 };
+const byNo = new Map();           // no -> row
+const trs = new Map();            // no -> <tr>
+
+function toast(msg, bad = false) {
+  const t = $("toast"); t.textContent = msg; t.className = "show" + (bad ? " bad" : "");
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.className = "", bad ? 6000 : 2600);
+}
+async function api(url, options) {
+  const r = await fetch(url, options);
+  let data = null;
+  try { data = await r.json(); } catch (e) { /* not JSON */ }
+  if (!r.ok) { const err = new Error((data && data.detail) || `요청 실패 (${r.status})`); err.status = r.status; err.data = data; throw err; }
+  return data;
+}
+const kb = (n) => n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.round(n / 1024) + " KB";
+
+async function load() {
+  let d;
+  try { d = await api("/api/rows"); }
+  catch (e) { $("wrap").replaceChildren(el("div", { className: "empty", textContent: e.message })); return; }
+  columns = d.columns; rows = d.rows; holdingOptions = d.holding;
+  byNo.clear(); rows.forEach((r) => byNo.set(r.no, r));
+  $("meta").textContent = `${rows.length}종 · 원본 ${d.meta.source || ""} · DB 수정 ${d.meta.edits}건`;
+  edits.clear();
+  build();
+  refreshDirty();
+}
+
+function build() {
+  const table = el("table"), thead = el("thead"), h1 = el("tr"), h2 = el("tr", { className: "filters" });
+  for (const c of columns) {
+    const th = el("th", { className: "c-" + c.key, title: "누르면 정렬" }, c.label, el("span", { className: "arrow" }));
+    th.dataset.key = c.key;
+    th.addEventListener("click", () => { sort = { key: c.key, dir: sort.key === c.key ? -sort.dir : 1 }; applySort(); });
+    h1.append(th);
+    const f = el("th", { className: "c-" + c.key });
+    let input;
+    if (c.kind === "image") input = optionSelect([["", "전체"], ["y", "있음"], ["n", "없음"]]);
+    else if (c.kind === "bool") input = optionSelect([["", "전체"], ["y", "완료"], ["n", "미완료"]]);
+    else if (c.key === "holding") input = optionSelect([["", "전체"], ...holdingOptions.map((h) => [h, h])]);
+    else input = el("input", { type: "text", placeholder: "필터" });
+    input.value = filters[c.key] || "";
+    input.setAttribute("aria-label", c.label + " 필터");
+    input.addEventListener("input", () => { filters[c.key] = input.value; applyFilters(); });
+    f.append(input); h2.append(f);
+  }
+  thead.append(h1, h2);
+  const tbody = el("tbody");
+  trs.clear();
+  for (const r of rows) { const tr = rowEl(r); trs.set(r.no, tr); tbody.append(tr); }
+  table.append(thead, tbody);
+  $("wrap").replaceChildren(table);
+  document.documentElement.style.setProperty("--head-h", h1.getBoundingClientRect().height + "px");
+  applyHidden(); applySort(); applyFilters();
+}
+function optionSelect(pairs) { const s = el("select"); for (const [v, t] of pairs) s.append(el("option", { value: v, textContent: t })); return s; }
+
+function rowEl(r) {
+  const tr = el("tr");
+  for (const c of columns) {
+    const td = el("td", { className: "c-" + c.key });
+    const v = r[c.key];
+    if (c.key === "no") {
+      const b = el("button", { className: "hist", type: "button", textContent: "이력", title: `NO ${r.no} 수정이력` });
+      b.addEventListener("click", () => openHistory(r.no));
+      td.append(String(v), b);
+    } else if (c.kind === "text") {
+      td.classList.add("text"); td.textContent = v; td.contentEditable = "true"; td.spellcheck = false;
+      td.setAttribute("aria-label", `NO ${r.no} ${c.label}`);
+      td.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); td.blur(); } if (e.key === "Escape") { td.textContent = valueOf(r, c.key); td.blur(); } });
+      td.addEventListener("paste", (e) => { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData.getData("text/plain") || "").replace(/\s+/g, " ")); });
+      td.addEventListener("blur", () => { const t = td.textContent.replace(/\s+/g, " ").trim(); td.textContent = t; setEdit(r, c.key, t, td); });
+    } else if (c.kind === "select") {
+      const s = optionSelect(holdingOptions.map((h) => [h, h])); s.value = v;
+      s.setAttribute("aria-label", `NO ${r.no} ${c.label}`);
+      s.addEventListener("change", () => setEdit(r, c.key, s.value, td));
+      td.append(s);
+    } else if (c.kind === "image") {
+      td.classList.add("image"); imageCell(td, r, c);
+    } else if (c.kind === "bool") {
+      const cb = el("input", { type: "checkbox", checked: v });
+      const lab = el("label", { className: "rendered" + (v ? " on" : "") }, cb, el("span", { textContent: v ? "렌더링 완료" : "미완료" }));
+      cb.addEventListener("change", () => setRendered(r, cb, lab));
+      td.append(lab);
+    } else {
+      td.classList.add("info");
+      if (c.key === "internet_source" && r.internet_link) td.append(v + " ", el("a", { href: r.internet_link, target: "_blank", rel: "noopener", textContent: "원본" }));
+      else td.textContent = v;
+      if (c.key === "owned_source" && r.owned_original) td.title = r.owned_original;
+    }
+    tr.append(td);
+  }
+  return tr;
+}
+function imageCell(td, r, c) {
+  const kind = c.key === "owned_image" ? "owned" : "internet", im = r[c.key];
+  if (!im.has) { td.append(el("span", { className: "none", textContent: "없음", title: im.note || "" })); return; }
+  const url = `/api/image/${r.no}/${kind}`;
+  const img = el("img", { loading: "lazy", src: url + "?thumb=264", alt: `${r.scientific_name} ${c.label}`, width: 132, height: 96 });
+  img.style.objectFit = "contain";
+  img.addEventListener("click", () => openViewer(r, c.label, url));
+  const dl = el("a", { className: "dl", href: url + "?download=1", textContent: "다운로드", title: `${c.label} 원본 파일 받기` });
+  td.append(img, dl, el("span", { className: "size", textContent: `${im.width}×${im.height} · ${kb(im.bytes)}` }));
+}
+const valueOf = (r, key) => edits.has(r.no + "|" + key) ? edits.get(r.no + "|" + key) : r[key];
+
+function setEdit(r, key, value, td) {
+  const k = r.no + "|" + key;
+  if (value === r[key]) edits.delete(k); else edits.set(k, value);
+  td.classList.toggle("dirty", edits.has(k));
+  refreshDirty();
+}
+function refreshDirty() {
+  const n = edits.size;
+  $("dirtyCount").textContent = n ? `저장 안 된 수정 ${n}건` : "";
+  $("saveBtn").disabled = $("revertBtn").disabled = !n;
+}
+function label(key) { const c = columns.find((x) => x.key === key); return c ? c.label : key; }
+
+/* ---------- filter / sort / columns ---------- */
+function cellText(r, c) {
+  if (c.kind === "image") return r[c.key].has ? "y" : "n";
+  if (c.kind === "bool") return r[c.key] ? "y" : "n";
+  return String(valueOf(r, c.key) ?? "");
+}
+function applyFilters() {
+  const q = $("q").value.trim().toLowerCase();
+  let shown = 0;
+  for (const r of rows) {
+    let ok = true;
+    for (const c of columns) {
+      const f = (filters[c.key] || "").trim();
+      if (!f) continue;
+      const t = cellText(r, c);
+      if (c.kind === "image" || c.kind === "bool" || c.key === "holding") ok = t === f;
+      else if (c.key === "no") ok = t === f;
+      else ok = t.toLowerCase().includes(f.toLowerCase());
+      if (!ok) break;
+    }
+    if (ok && q) ok = columns.some((c) => c.kind !== "image" && c.kind !== "bool" && String(valueOf(r, c.key) ?? "").toLowerCase().includes(q));
+    trs.get(r.no).classList.toggle("hide", !ok);
+    if (ok) shown++;
+  }
+  $("count").textContent = shown === rows.length ? `${rows.length}행` : `${shown} / ${rows.length}행`;
+}
+function applySort() {
+  const c = columns.find((x) => x.key === sort.key), body = document.querySelector("tbody");
+  const val = (r) => c.kind === "image" || c.kind === "bool" ? cellText(r, c) : valueOf(r, c.key);
+  const order = [...rows].sort((a, b) => {
+    const x = val(a), y = val(b);
+    const d = typeof x === "number" ? x - y : String(x).localeCompare(String(y), "ko");
+    return (d || a.no - b.no) * sort.dir;
+  });
+  body.append(...order.map((r) => trs.get(r.no)));
+  document.querySelectorAll("thead tr:first-child th").forEach((th) => th.querySelector(".arrow").textContent = th.dataset.key === sort.key ? (sort.dir > 0 ? "▲" : "▼") : "");
+}
+function applyHidden() {
+  let css = $("hiddenCss");
+  if (!css) { css = el("style", { id: "hiddenCss" }); document.head.append(css); }
+  css.textContent = [...hidden].map((k) => `.c-${k}{display:none}`).join("");
+  document.documentElement.style.setProperty("--no-w", hidden.has("no") ? "0px" : "58px");
+  localStorage.setItem(LS_HIDDEN, JSON.stringify([...hidden]));
+  $("colBtn").textContent = hidden.size ? `컬럼 숨기기 (${hidden.size}) ▾` : "컬럼 숨기기 ▾";
+}
+function toggleColPop() {
+  const pop = $("colPop");
+  if (!pop.hidden) { pop.hidden = true; return; }
+  const all = el("button", { className: "btn", type: "button", textContent: "모두 보이기" });
+  all.addEventListener("click", () => { hidden.clear(); applyHidden(); pop.hidden = true; });
+  pop.replaceChildren(el("div", { className: "row" }, all), ...columns.map((c) => {
+    const cb = el("input", { type: "checkbox", checked: !hidden.has(c.key) });
+    cb.addEventListener("change", () => { cb.checked ? hidden.delete(c.key) : hidden.add(c.key); applyHidden(); });
+    return el("label", {}, cb, c.label);
+  }));
+  const b = $("colBtn").getBoundingClientRect();
+  pop.hidden = false;
+  pop.style.top = b.bottom + window.scrollY + 4 + "px";
+  pop.style.left = Math.max(8, Math.min(b.left, window.innerWidth - pop.offsetWidth - 8)) + "px";
+}
+document.addEventListener("click", (e) => { if (!$("colPop").hidden && !$("colPop").contains(e.target) && e.target !== $("colBtn")) $("colPop").hidden = true; });
+
+/* ---------- editor name ---------- */
+function askName(title, okText, changeItems = []) {
+  return new Promise((resolve) => {
+    const dlg = $("nameDlg");
+    $("nameTitle").textContent = title; $("nameOk").textContent = okText;
+    $("editor").value = localStorage.getItem(LS_EDITOR) || "";
+    $("changeList").hidden = !changeItems.length;
+    $("changeList").replaceChildren(...changeItems.map((t) => el("li", { textContent: t })));
+    dlg.returnValue = "cancel";
+    dlg.onclose = () => {
+      const name = $("editor").value.trim().replace(/\s+/g, " ");
+      if (dlg.returnValue !== "ok" || !name) return resolve(null);
+      localStorage.setItem(LS_EDITOR, name); showWho(); resolve(name);
+    };
+    dlg.showModal(); $("editor").focus(); $("editor").select();
+  });
+}
+function showWho() { const n = localStorage.getItem(LS_EDITOR); $("who").textContent = n ? `수정자: ${n} ✎` : "수정자 이름 설정"; }
+async function changeWho() {
+  const before = localStorage.getItem(LS_EDITOR);
+  const name = await askName(before ? "수정자 이름 변경" : "수정자 이름 설정", before ? "변경" : "설정");
+  if (name && name !== before) toast(`수정자 이름을 “${name}”(으)로 바꿨습니다. 이후 저장·렌더링 체크에 이 이름이 남습니다.`);
+}
+
+/* ---------- save ---------- */
+async function save() {
+  if (!edits.size) return;
+  const list = [...edits].map(([k, v]) => { const [no, field] = k.split("|"); const r = byNo.get(+no); return { no: +no, field, old: r[field], new: v }; });
+  const items = list.map((c) => `NO ${c.no} ${label(c.field)}: “${c.old}” → “${c.new}”`);
+  const editor = await askName(`수정 ${list.length}건 저장`, "저장", items);
+  if (!editor) return;
+  try {
+    const d = await api("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ editor, changes: list }) });
+    toast(`${d.saved}건을 저장했습니다 (${d.editor}).`);
+    await load();
+  } catch (e) {
+    if (e.status === 409 && e.data && e.data.conflicts) toast(e.message + " " + e.data.conflicts.map((c) => `NO ${c.no} ${c.label}`).join(", "), true);
+    else toast("저장하지 못했습니다: " + e.message, true);
+  }
+}
+function revert() {
+  if (!edits.size || !confirm(`저장하지 않은 수정 ${edits.size}건을 되돌릴까요?`)) return;
+  for (const k of [...edits.keys()]) {
+    const [no, field] = k.split("|"), r = byNo.get(+no), td = trs.get(+no).querySelector(".c-" + field);
+    edits.delete(k); td.classList.remove("dirty");
+    const s = td.querySelector("select"); if (s) s.value = r[field]; else td.textContent = r[field];
+  }
+  refreshDirty(); applyFilters();
+}
+async function setRendered(r, cb, lab) {
+  const value = cb.checked;
+  const editor = localStorage.getItem(LS_EDITOR) || await askName(`NO ${r.no} 렌더링 ${value ? "완료" : "미완료"}로 변경`, "확인");
+  if (!editor) { cb.checked = !value; return; }
+  cb.disabled = true;
+  try {
+    await api("/api/rendered", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ editor, no: r.no, value }) });
+    r.image_rendered = value; lab.classList.toggle("on", value); lab.querySelector("span").textContent = value ? "렌더링 완료" : "미완료";
+    toast(`NO ${r.no} ${r.scientific_name}: 렌더링 ${value ? "완료" : "미완료"}로 저장했습니다.`);
+    applyFilters();
+  } catch (e) { cb.checked = !value; toast("저장하지 못했습니다: " + e.message, true); }
+  cb.disabled = false;
+}
+
+/* ---------- history ---------- */
+async function openHistory(no) {
+  $("histNo").value = no || "";
+  $("histDlg").open || $("histDlg").showModal();
+  let list;
+  try { list = await api("/api/history" + (no ? `?no=${no}` : "")); }
+  catch (e) { toast(e.message, true); return; }
+  const t = $("histTable");
+  t.replaceChildren(el("thead", {}, el("tr", {}, ...["시각", "수정자", "NO", "학명", "항목", "이전 값", "새 값"].map((h) => el("th", { textContent: h })))),
+    el("tbody", {}, ...list.map((h) => el("tr", {},
+      el("td", { textContent: h.at, style: "white-space:nowrap" }), el("td", { textContent: h.editor }), el("td", { textContent: h.no ?? "" }),
+      el("td", { textContent: h.scientific_name, style: "font-style:italic" }), el("td", { textContent: h.label }),
+      el("td", { className: "old", textContent: h.old }), el("td", { className: "new", textContent: h.new })))));
+  t.hidden = !list.length; $("histEmpty").hidden = !!list.length;
+}
+
+/* ---------- viewer / export ---------- */
+function openViewer(r, what, url) {
+  $("viewerTitle").textContent = `NO ${r.no} ${r.scientific_name} · ${what}`;
+  $("viewerImg").src = url; $("viewerImg").alt = `${r.scientific_name} ${what}`;
+  $("viewerDl").href = url + "?download=1";
+  $("viewer").showModal();
+}
+function exportXlsx() {
+  if (edits.size && !confirm("저장하지 않은 수정은 엑셀에 들어가지 않습니다. 계속할까요?")) return;
+  const cols = columns.filter((c) => !hidden.has(c.key)).map((c) => c.key);
+  if (!cols.length) { toast("보이는 컬럼이 없습니다.", true); return; }
+  toast("엑셀 파일을 만드는 중입니다…");
+  $("xlsxBtn").disabled = true;
+  fetch("/api/export?cols=" + cols.join(",")).then(async (r) => {
+    if (!r.ok) throw new Error(`요청 실패 (${r.status})`);
+    const m = /filename\*=UTF-8''([^;]+)/.exec(r.headers.get("Content-Disposition") || "");
+    const a = el("a", { href: URL.createObjectURL(await r.blob()), download: m ? decodeURIComponent(m[1]) : "씨라이프_전체생물목록.xlsx" });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    toast("엑셀 파일을 내려받았습니다.");
+  }).catch((e) => toast("엑셀을 만들지 못했습니다: " + e.message, true)).finally(() => $("xlsxBtn").disabled = false);
+}
+
+$("q").addEventListener("input", applyFilters);
+$("clearFilters").addEventListener("click", () => { for (const k in filters) delete filters[k]; $("q").value = ""; document.querySelectorAll("tr.filters input, tr.filters select").forEach((i) => i.value = ""); applyFilters(); });
+$("colBtn").addEventListener("click", toggleColPop);
+$("histBtn").addEventListener("click", () => openHistory(null));
+$("histAll").addEventListener("click", () => openHistory(null));
+$("histNo").addEventListener("change", () => openHistory(+$("histNo").value || null));
+$("histClose").addEventListener("click", () => $("histDlg").close());
+$("viewerClose").addEventListener("click", () => $("viewer").close());
+$("xlsxBtn").addEventListener("click", exportXlsx);
+$("saveBtn").addEventListener("click", save);
+$("revertBtn").addEventListener("click", revert);
+window.addEventListener("beforeunload", (e) => { if (edits.size) { e.preventDefault(); e.returnValue = ""; } });
+$("who").addEventListener("click", changeWho);
+showWho();
+load();
+</script>
+</body>
+</html>

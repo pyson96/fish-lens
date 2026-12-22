@@ -244,6 +244,56 @@ python explain_resnet_features.py --layers all --top-k 9 --select both          
 
 ---
 
+## 생물목록 DB (MySQL)
+
+### `build_species_db.py`
+씨라이프 전체생물목록 xlsx(기본 `dataset/261210_씨라이프_전체생물목록.xlsx`)를 MySQL `fish_lens` DB에 넣습니다. 실행할 때마다 `sealife_*` 표를 지우고 다시 만들므로, 새 목록이 오면 `--xlsx dataset/<새 목록>.xlsx`로 다시 돌리면 됩니다. 단, 웹페이지(`species_db_app.py`)에서 고친 내용이 있으면(`sealife_edit_log`에 행이 있으면) 멈추고, `--force`를 줘야 다시 만듭니다(그때 웹에서 고친 글자는 xlsx 값으로 돌아가고, 수정이력과 렌더링 여부는 남습니다). 이름은 목록에 적힌 그대로 넣고, 이름의 기준은 계속 `species.csv`입니다.
+
+| 표 / 뷰 | 내용 |
+|---|---|
+| `sealife_entry` | NO마다 한 행: 학명, 보유 지점(공통·코엑스·부산), `species_csv_name`(species.csv의 학명, `species_alias.csv`를 거친 것 포함; 없으면 NULL) |
+| ↳ `owned_image`, `internet_image` | **보유 이미지**(코엑스·부산에서 찍은 사진 중 가장 명확한 1장)와 **인터넷 대표 이미지**(학명으로 검색한 사진 또는 자체수집 폴더 사진 1장). 경로가 아니라 이미지 파일 자체(JPEG/PNG 바이트)가 들어 있고, 알맞은 사진이 없으면 NULL |
+| ↳ `image_rendered` | **이미지 렌더링 여부**(0 미완료 / 1 완료). 웹페이지의 체크박스로 바꾸며, 다시 만들어도 같은 NO·학명이면 유지 |
+| `sealife_image_info` | 이미지마다 크기·형식과 출처(촬영 지점 / iNaturalist·YouTube·자체수집, 라이선스, 저작자, 링크, 원본 파일), 비어 있으면 그 이유 |
+| `sealife_entry_site` | NO × 지점(`coex`·`busan`): 국명, 영명, 전시중인 수조(원문), 수집여부 |
+| `sealife_tank`, `sealife_entry_tank` | 목록에 나온 수조(COEX `(1) 별빛바다`, 부산 `B2_05_상어탐험대`·`SN 1` 등)와 종-수조 연결 |
+| `sealife_issue` | 확인이 필요한 곳: species.csv와 이름이 다름, species.csv에 없는 학명, 같은 학명이 두 번, 시트끼리 다른 값 등 |
+| `sealife_meta` | 원본 파일, sha256, 만든 시각 |
+| `sealife_edit_log` | 웹페이지 수정이력: 시각, 수정자, NO, 항목, 이전 값, 새 값. 다시 만들어도 지우지 않음 |
+| `sealife_list` (뷰) | 첫 시트처럼 NO마다 한 줄 |
+| `sealife_tank_species` (뷰) | 수조별 종 |
+
+- 이미지 원본: `dataset/sealife_images/`(`owned/`, `internet/`, 목록 `images.csv`). 스크립트가 이 폴더를 읽어 DB에 넣습니다. 사진을 바꾸려면 파일을 바꾸거나 `images.csv`의 `file`을 고친 뒤 다시 실행하세요(`file`을 비우면 NULL). 폴더가 없으면 DB에 이미 들어 있는 이미지를 그대로 유지합니다.
+- 이미지 꺼내기: `SELECT owned_image FROM sealife_entry WHERE no = 3`의 결과 바이트를 그대로 `.jpg`로 저장하면 됩니다(형식은 `sealife_image_info.mime`). `sealife_list` 뷰에는 이미지 대신 `has_owned_image`, `has_internet_image`만 있습니다(`image_rendered`는 그대로 있음).
+- 접속 정보: 프로젝트 `.env`의 `MYSQL_HOST/PORT/DATABASE/USER/PASSWORD` (`MYSQL_ROOT_PASSWORD`는 관리용).
+- MySQL 8.4 서버는 `D:\mysql`에 있고(Windows 서비스 아님, `127.0.0.1:3306`만 받음) PC를 켠 뒤 직접 띄워야 합니다:
+  `powershell -ExecutionPolicy Bypass -File D:\mysql\start.ps1` / 끄기 `D:\mysql\stop.ps1`. 설정 `D:\mysql\my.ini`, 로그 `D:\mysql\mysqld.err`.
+
+```
+python build_species_db.py
+D:\mysql\server\bin\mysql.exe --defaults-file=D:\mysql\my.ini -u fishlens -p fish_lens   # 비밀번호: .env의 MYSQL_PASSWORD
+SELECT tank, korean_name, status FROM sealife_tank_species WHERE site='coex' ORDER BY number;
+SELECT * FROM sealife_issue;
+```
+
+### `species_db_app.py` + `static/species_db.html`
+위 DB를 보고 고치는 웹페이지입니다. MySQL이 떠 있어야 합니다.
+
+```
+python species_db_app.py                    # http://127.0.0.1:8100, 내부망에서는 http://172.30.1.66:8100 (로그인 없음)
+python species_db_app.py --host 127.0.0.1   # 이 PC에서만
+```
+
+- 표: NO, 학명, 보유 지점, 지점별 국명·영명·수조·수집여부, species.csv 학명, 보유 이미지, 인터넷 대표 이미지(출처·라이선스), 이미지 렌더링 여부. 머리글을 누르면 정렬, 그 아래 칸은 컬럼별 필터, 위쪽은 전체 검색.
+- 이미지: 행마다 **다운로드**(DB에 든 원본 그대로, 파일 이름 `NNN_<학명>_보유|인터넷.jpg`), 썸네일을 누르면 크게 보기.
+- **컬럼 숨기기**: 고른 컬럼을 감춥니다(브라우저에 기억). **엑셀 다운로드**는 보이는 컬럼만, 382행 전체를 원본 목록과 같은 모양(머리글 자동 필터, 틀 고정)으로 내려받고 이미지는 썸네일로 들어갑니다. 화면에서 건 필터·검색과는 무관하게 전체 행이 들어갑니다.
+- **수정**: 글자 칸을 눌러 고치고(Enter 확정, Esc 취소) 보유 지점은 목록에서 고릅니다. **저장**을 누르면 수정자 이름을 묻고 DB에 반영합니다. 이름은 브라우저마다 기억하며, 머리글 오른쪽의 "수정자: …"를 눌러 바꿉니다. 그 사이 다른 사람이 같은 칸을 바꿨으면 저장하지 않고 알려 줍니다. 수조 칸을 고치면 `sealife_tank`·`sealife_entry_tank`도 다시 맞추고, 학명을 고치면 `species_csv_name`을 다시 찾습니다. species.csv 학명과 이미지·출처는 화면에서 고칠 수 없습니다.
+- **렌더링 완료** 체크박스는 누르는 즉시 `sealife_entry.image_rendered`에 들어갑니다(처음 한 번 이름을 물음).
+- **수정이력**: 전체 또는 NO별(행의 "이력")로 누가 언제 무엇을 어떻게 바꿨는지 봅니다(`sealife_edit_log`).
+- `sealife_issue`는 마지막으로 `build_species_db.py`를 돌린 때의 내용이라 웹에서 고친 것은 반영되지 않습니다.
+
+---
+
 ## 그 밖의 파일
 
 | 파일 | 내용 |

@@ -4,6 +4,8 @@ python-multipart
 onnxruntime       # fish_api.py (CPU). GPU: onnxruntime-gpu
 openai
 python-dotenv
+PyMySQL           # build_species_db.py, species_db_app.py (MySQL)
+openpyxl          # build_species_db.py, species_db_app.py (xlsx)
 
 # --- DINOv2 feature analysis (analyze_dinov2.py) ---
 # Install torch/torchvision matching your CUDA, e.g.:
