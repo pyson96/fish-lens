@@ -22,8 +22,11 @@
   header .grow { flex: 1 1 auto; }
   header .who { font-size: 12px; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35);
                 border-radius: 6px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
-  header .who:hover { background: rgba(255,255,255,.22); }
-  header .who:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+  header .who:hover, header .last:hover { background: rgba(255,255,255,.22); }
+  header .who:focus-visible, header .last:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+  header .last { font-size: 12px; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35);
+                 border-radius: 6px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  header .last b { font-weight: 700; }
   .bar { background: var(--panel); border-bottom: 1px solid var(--line); padding: 8px 16px; display: flex; flex-wrap: wrap;
          gap: 8px; align-items: center; }
   .bar input[type=search] { width: 260px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; }
@@ -33,6 +36,7 @@
   .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
   .btn.primary:disabled { background: #a9b9c0; border-color: #a9b9c0; cursor: default; }
   .btn:disabled { color: #9aa7ad; cursor: default; }
+  .btn.todo { border-color: var(--dirty-line); background: #fffaf0; font-weight: 700; }
   .count { color: var(--muted); font-variant-numeric: tabular-nums; }
   .dirty-count { color: #8a6500; font-weight: 700; }
   .spacer { flex: 1 1 auto; }
@@ -58,7 +62,26 @@
   td.text { min-width: 130px; max-width: 320px; overflow-wrap: anywhere; cursor: text; }
   td.c-tanks_coex, td.c-tanks_busan { min-width: 220px; }
   td.info { color: #3f5560; min-width: 120px; max-width: 300px; overflow-wrap: anywhere; font-size: 12px; }
-  td.dirty, td.dirty select { background: var(--dirty) !important; box-shadow: inset 0 0 0 1px var(--dirty-line); }
+  td.long { min-width: 260px; max-width: 360px; }
+  /* AI 라벨 that the label data still spells differently from the row's 학명 */
+  td.info.pending { color: #8a6500; font-weight: 700; }
+  /* a row added on this page and not saved yet */
+  tr.new td { background: #eef8f1; }
+  tr.new td.c-no { box-shadow: inset 4px 0 0 var(--ok); }
+  td.c-no .tag { display: block; font-size: 11px; color: var(--ok); font-weight: 700; white-space: nowrap; }
+  /* 해설: two lines and an ellipsis; the whole text while it is being edited */
+  .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+           min-height: 1.45em; outline: none; }
+  .clamp:focus { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+  td.long:focus-within { outline: 2px solid #2f8fb5; outline-offset: -2px; }
+  /* a cell changed on this page and not saved yet: yellow, amber frame, amber corner */
+  td.dirty { background: linear-gradient(225deg, var(--dirty-line) 9px, transparent 9px) var(--dirty) !important;
+             box-shadow: inset 0 0 0 2px var(--dirty-line); }
+  td.dirty select { background: transparent !important; }
+  .legend { display: inline-flex; align-items: center; gap: 5px; color: #8a6500; font-size: 12px; }
+  .legend[hidden] { display: none; }
+  .legend i { width: 14px; height: 14px; background: linear-gradient(225deg, var(--dirty-line) 6px, transparent 6px) var(--dirty);
+              box-shadow: inset 0 0 0 2px var(--dirty-line); display: inline-block; }
   td select { border: 1px solid transparent; background: transparent; padding: 2px; border-radius: 4px; }
   td select:hover { border-color: var(--line); }
   td.image { text-align: center; min-width: 150px; }
@@ -91,6 +114,22 @@
   #histTable th { background: var(--brand-soft); color: var(--ink); cursor: default; }
   #histTable td.old { color: var(--bad); text-decoration: line-through; text-decoration-color: rgba(179,38,30,.4); }
   #histTable td.new { color: var(--ok); }
+  #syncBody { max-width: 820px; min-width: min(560px, 86vw); }
+  #syncBody .all { display: flex; gap: 8px; align-items: center; margin: 0 0 10px; font-weight: 700; cursor: pointer; }
+  #syncBody .item { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  #syncBody .item.blocked { background: #fbf3f2; }
+  #syncBody .item h3 { font-size: 13px; margin: 0 0 6px; display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  #syncBody .item h3 i { font-weight: 400; }
+  #syncBody input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--brand); flex: none; }
+  #syncBody .what { font-weight: 700; margin: 6px 0 0; font-size: 12px; }
+  #syncBody .what i { font-weight: 400; }
+  #syncBody ul { margin: 4px 0 0; padding-left: 18px; font-size: 12px; color: #3f5560; }
+  #syncBody .was { color: var(--bad); text-decoration: line-through; text-decoration-color: rgba(179,38,30,.4); }
+  #syncBody .now { color: var(--ok); }
+  #syncBody details { font-size: 12px; color: #3f5560; margin-top: 6px; }
+  #syncBody details div { font-family: Consolas, monospace; font-size: 11px; overflow-wrap: anywhere; }
+  #syncBody .bad { color: var(--bad); font-weight: 700; }
+  #syncBody .foot-note { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
   ul.changes { margin: 8px 0 0; padding-left: 18px; max-height: 220px; overflow: auto; font-size: 12px; color: #3f5560; }
   #viewer img { display: block; max-width: 92vw; max-height: 80vh; }
   #toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: #fff;
@@ -106,16 +145,20 @@
   <h1>씨라이프 전체생물목록 DB</h1>
   <span class="meta" id="meta"></span>
   <span class="grow"></span>
-  <button type="button" class="who" id="who" title="이 브라우저에서 저장·렌더링 체크에 쓸 수정자 이름"></button>
+  <button type="button" class="last" id="lastEdit" title="누르면 수정이력" hidden></button>
+  <button type="button" class="who" id="who" title="이 브라우저에서 저장할 때 쓸 수정자 이름"></button>
 </header>
 <div class="bar">
   <input type="search" id="q" placeholder="전체 검색 (학명, 국명, 수조 …)" aria-label="전체 검색">
   <span class="count" id="count"></span>
   <button class="btn" id="clearFilters">필터 지우기</button>
   <span class="spacer"></span>
+  <button class="btn" id="addRowBtn" title="맨 위에 새 행을 만듭니다. 저장을 눌러야 반영됩니다">행 추가</button>
+  <button class="btn" id="syncBtn" title="목록(저장된 학명·국명·영명)과 라벨 데이터를 비교해 다른 곳을 목록 기준으로 바꿉니다">라벨 동기화</button>
   <button class="btn" id="colBtn" aria-haspopup="true">컬럼 숨기기 ▾</button>
   <button class="btn" id="histBtn">수정이력</button>
   <button class="btn" id="xlsxBtn">엑셀 다운로드</button>
+  <span class="legend" id="legend" hidden><i></i>수정한 칸 (저장 전)</span>
   <span class="dirty-count" id="dirtyCount"></span>
   <button class="btn" id="revertBtn" disabled>되돌리기</button>
   <button class="btn primary" id="saveBtn" disabled>저장</button>
@@ -137,6 +180,15 @@
       <button class="btn primary" value="ok" id="nameOk">저장</button>
     </div>
   </form>
+</dialog>
+
+<dialog id="syncDlg">
+  <div class="head"><h2 id="syncTitle"></h2></div>
+  <div class="body" id="syncBody"></div>
+  <div class="foot">
+    <button class="btn" id="syncCancel">취소</button>
+    <button class="btn primary" id="syncOk">동기화</button>
+  </div>
 </dialog>
 
 <dialog id="histDlg">
@@ -163,7 +215,8 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const LS_HIDDEN = "sealife.hiddenCols", LS_EDITOR = "sealife.editor";
 let columns = [], rows = [], holdingOptions = [];
 let hidden = new Set(JSON.parse(localStorage.getItem(LS_HIDDEN) || "[]"));
-const edits = new Map();          // "no|field" -> new value (text / select cells)
+const edits = new Map();          // "no|field" -> new value, not saved yet (text / select: string, checkbox: boolean)
+const added = new Set();          // NOs of rows added on this page and not saved yet (the real NO is given on save)
 const filters = {};               // column key -> filter value
 let sort = { key: "no", dir: 1 };
 const byNo = new Map();           // no -> row
@@ -189,9 +242,19 @@ async function load() {
   columns = d.columns; rows = d.rows; holdingOptions = d.holding;
   byNo.clear(); rows.forEach((r) => byNo.set(r.no, r));
   $("meta").textContent = `${rows.length}종 · 원본 ${d.meta.source || ""} · DB 수정 ${d.meta.edits}건`;
-  edits.clear();
+  const last = d.meta.last_edit;
+  $("lastEdit").hidden = false;
+  $("lastEdit").replaceChildren(...(last ? ["최근 수정 ", el("b", { textContent: last.at }), " · 수정자 ", el("b", { textContent: last.editor })] : ["최근 수정 없음"]));
+  const pending = d.meta.sync_pending;
+  $("syncBtn").textContent = pending ? `라벨 동기화 (${pending})` : "라벨 동기화";
+  $("syncBtn").classList.toggle("todo", !!pending);
+  edits.clear(); added.clear();
   build();
   refreshDirty();
+}
+async function redraw(done) {   // after a save or a sync the server took: failing to draw the list again is not a failed save
+  try { await load(); }
+  catch (e) { toast(`${done} 화면을 다시 그리지 못했습니다. 새로고침(F5)하면 저장된 내용이 보입니다. (${e.message})`, true); }
 }
 
 function build() {
@@ -224,22 +287,30 @@ function build() {
 function optionSelect(pairs) { const s = el("select"); for (const [v, t] of pairs) s.append(el("option", { value: v, textContent: t })); return s; }
 
 function rowEl(r) {
-  const tr = el("tr");
+  const tr = el("tr", { className: r._new ? "new" : "" });
   for (const c of columns) {
     const td = el("td", { className: "c-" + c.key });
     const v = r[c.key];
-    if (c.key === "no") {
+    if (c.key === "no" && r._new) {
+      const b = el("button", { className: "hist", type: "button", textContent: "취소", title: "이 새 행을 지웁니다" });
+      b.addEventListener("click", () => { removeNewRow(r.no); refreshDirty(); applyFilters(); });
+      td.title = "저장하면 NO가 정해집니다 (마지막 번호 다음)";
+      td.append(el("span", { className: "tag", textContent: "새 행" }), String(v), b);
+    } else if (c.key === "no") {
       const b = el("button", { className: "hist", type: "button", textContent: "이력", title: `NO ${r.no} 수정이력` });
       b.addEventListener("click", () => openHistory(r.no));
       td.append(String(v), b);
-    } else if (c.kind === "text") {
-      td.classList.add("text"); td.textContent = v; td.contentEditable = "true"; td.spellcheck = false;
-      td.setAttribute("aria-label", `NO ${r.no} ${c.label}`);
-      td.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); td.blur(); } if (e.key === "Escape") { td.textContent = valueOf(r, c.key); td.blur(); } });
-      td.addEventListener("paste", (e) => { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData.getData("text/plain") || "").replace(/\s+/g, " ")); });
-      td.addEventListener("blur", () => { const t = td.textContent.replace(/\s+/g, " ").trim(); td.textContent = t; setEdit(r, c.key, t, td); });
+    } else if (c.kind === "text" || c.kind === "longtext") {
+      // the editable box: the cell itself, or for a long text (해설) a clamped block inside it
+      const long = c.kind === "longtext", ed = long ? el("div", { className: "clamp" }) : td;
+      td.classList.add("text"); ed.textContent = v; ed.contentEditable = "true"; ed.spellcheck = false;
+      ed.setAttribute("aria-label", `NO ${r.no} ${c.label}`);
+      if (long) { td.classList.add("long"); td.append(ed); ed.title = v; td.addEventListener("click", (e) => { if (e.target === td) ed.focus(); }); }
+      ed.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); ed.blur(); } if (e.key === "Escape") { ed.textContent = valueOf(r, c.key); ed.blur(); } });
+      ed.addEventListener("paste", (e) => { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData.getData("text/plain") || "").replace(/\s+/g, " ")); });
+      ed.addEventListener("blur", () => { const t = ed.textContent.replace(/\s+/g, " ").trim(); ed.textContent = t; ed.scrollTop = 0; setEdit(r, c.key, t, td); });
     } else if (c.kind === "select") {
-      const s = optionSelect(holdingOptions.map((h) => [h, h])); s.value = v;
+      const s = optionSelect([...(r._new ? [["", "(선택)"]] : []), ...holdingOptions.map((h) => [h, h])]); s.value = v;
       s.setAttribute("aria-label", `NO ${r.no} ${c.label}`);
       s.addEventListener("change", () => setEdit(r, c.key, s.value, td));
       td.append(s);
@@ -248,13 +319,16 @@ function rowEl(r) {
     } else if (c.kind === "bool") {
       const cb = el("input", { type: "checkbox", checked: v });
       const lab = el("label", { className: "rendered" + (v ? " on" : "") }, cb, el("span", { textContent: v ? "렌더링 완료" : "미완료" }));
-      cb.addEventListener("change", () => setRendered(r, cb, lab));
+      cb.addEventListener("change", () => { showRendered(lab, cb.checked); setEdit(r, c.key, cb.checked, td); });
       td.append(lab);
     } else {
       td.classList.add("info");
       if (c.key === "internet_source" && r.internet_link) td.append(v + " ", el("a", { href: r.internet_link, target: "_blank", rel: "noopener", textContent: "원본" }));
       else td.textContent = v;
       if (c.key === "owned_source" && r.owned_original) td.title = r.owned_original;
+      if (c.key === "species_csv_name" && v && v !== r.scientific_name) {
+        td.classList.add("pending"); td.title = "라벨 데이터의 이름이 학명과 다릅니다. [라벨 동기화]로 맞출 수 있습니다.";
+      }
     }
     tr.append(td);
   }
@@ -272,23 +346,53 @@ function imageCell(td, r, c) {
 }
 const valueOf = (r, key) => edits.has(r.no + "|" + key) ? edits.get(r.no + "|" + key) : r[key];
 
+const shown = (v) => typeof v === "boolean" ? (v ? "완료" : "미완료") : v;   // a value as the save list / the log writes it
+function showRendered(lab, on) { lab.classList.toggle("on", on); lab.querySelector("span").textContent = on ? "렌더링 완료" : "미완료"; }
+function cellTitle(td, r, key) {  // hover text: the whole 해설, and for a changed cell what the DB still holds
+  const k = r.no + "|" + key, box = td.querySelector(".clamp");
+  const before = !edits.has(k) ? "" : r._new ? "새 행 · 저장을 눌러야 반영됩니다" : `수정 전: ${shown(r[key]) || "(비어 있음)"} · 저장을 눌러야 반영됩니다`;
+  if (box) { box.title = [box.textContent, before].filter(Boolean).join("\n\n"); td.removeAttribute("title"); }
+  else if (before) td.title = before; else td.removeAttribute("title");
+}
 function setEdit(r, key, value, td) {
   const k = r.no + "|" + key;
   if (value === r[key]) edits.delete(k); else edits.set(k, value);
   td.classList.toggle("dirty", edits.has(k));
+  cellTitle(td, r, key);
   refreshDirty();
 }
+const isNew = (k) => added.has(+k.split("|")[0]);   // an edits key of a row added on this page
 function refreshDirty() {
-  const n = edits.size;
-  $("dirtyCount").textContent = n ? `저장 안 된 수정 ${n}건` : "";
-  $("saveBtn").disabled = $("revertBtn").disabled = !n;
+  const n = [...edits.keys()].filter((k) => !isNew(k)).length, a = added.size;
+  $("dirtyCount").textContent = [a ? `새 행 ${a}개` : "", n ? `저장 안 된 수정 ${n}건` : ""].filter(Boolean).join(" · ");
+  $("legend").hidden = !edits.size;
+  $("saveBtn").disabled = $("revertBtn").disabled = !(edits.size || a);
+}
+
+/* ---------- new rows ---------- */
+function addRow() {
+  if (!document.querySelector("#wrap tbody")) return;
+  const no = Math.max(0, ...rows.map((r) => r.no)) + 1;
+  const r = { _new: true, owned_original: "", internet_link: "" };
+  for (const c of columns) r[c.key] = c.key === "no" ? no : c.kind === "image" ? { has: false, note: "" } : c.kind === "bool" ? false : "";
+  rows.push(r); byNo.set(no, r); added.add(no);
+  const tr = rowEl(r); trs.set(no, tr);
+  document.querySelector("#wrap tbody").prepend(tr);
+  applySort(); applyFilters(); refreshDirty();
+  $("wrap").scrollTop = 0; $("wrap").scrollLeft = 0;
+  tr.querySelector(".c-scientific_name").focus();
+}
+function removeNewRow(no) {
+  for (const k of [...edits.keys()]) if (+k.split("|")[0] === no) edits.delete(k);
+  trs.get(no).remove(); trs.delete(no); byNo.delete(no); added.delete(no);
+  rows.splice(rows.findIndex((r) => r.no === no), 1);
 }
 function label(key) { const c = columns.find((x) => x.key === key); return c ? c.label : key; }
 
 /* ---------- filter / sort / columns ---------- */
 function cellText(r, c) {
   if (c.kind === "image") return r[c.key].has ? "y" : "n";
-  if (c.kind === "bool") return r[c.key] ? "y" : "n";
+  if (c.kind === "bool") return valueOf(r, c.key) ? "y" : "n";
   return String(valueOf(r, c.key) ?? "");
 }
 function applyFilters() {
@@ -306,21 +410,22 @@ function applyFilters() {
       if (!ok) break;
     }
     if (ok && q) ok = columns.some((c) => c.kind !== "image" && c.kind !== "bool" && String(valueOf(r, c.key) ?? "").toLowerCase().includes(q));
+    if (r._new) ok = true;   // a row being typed in stays in sight whatever the filters say
     trs.get(r.no).classList.toggle("hide", !ok);
     if (ok) shown++;
   }
   $("count").textContent = shown === rows.length ? `${rows.length}행` : `${shown} / ${rows.length}행`;
 }
 function applySort() {
-  const c = columns.find((x) => x.key === sort.key), body = document.querySelector("tbody");
+  const c = columns.find((x) => x.key === sort.key), body = document.querySelector("#wrap tbody");
   const val = (r) => c.kind === "image" || c.kind === "bool" ? cellText(r, c) : valueOf(r, c.key);
   const order = [...rows].sort((a, b) => {
     const x = val(a), y = val(b);
     const d = typeof x === "number" ? x - y : String(x).localeCompare(String(y), "ko");
-    return (d || a.no - b.no) * sort.dir;
+    return (b._new ? 1 : 0) - (a._new ? 1 : 0) || (d || a.no - b.no) * sort.dir;   // new rows stay on top
   });
   body.append(...order.map((r) => trs.get(r.no)));
-  document.querySelectorAll("thead tr:first-child th").forEach((th) => th.querySelector(".arrow").textContent = th.dataset.key === sort.key ? (sort.dir > 0 ? "▲" : "▼") : "");
+  document.querySelectorAll("#wrap thead tr:first-child th").forEach((th) => th.querySelector(".arrow").textContent = th.dataset.key === sort.key ? (sort.dir > 0 ? "▲" : "▼") : "");
 }
 function applyHidden() {
   let css = $("hiddenCss");
@@ -368,46 +473,130 @@ function showWho() { const n = localStorage.getItem(LS_EDITOR); $("who").textCon
 async function changeWho() {
   const before = localStorage.getItem(LS_EDITOR);
   const name = await askName(before ? "수정자 이름 변경" : "수정자 이름 설정", before ? "변경" : "설정");
-  if (name && name !== before) toast(`수정자 이름을 “${name}”(으)로 바꿨습니다. 이후 저장·렌더링 체크에 이 이름이 남습니다.`);
+  if (name && name !== before) toast(`수정자 이름을 “${name}”(으)로 바꿨습니다. 이후 저장에 이 이름이 남습니다.`);
+}
+
+/* ---------- label sync: the label data follows the list ---------- */
+// items: where the label data differs from the saved list (label_sync.py). Resolves to the picked [{label, sig}] or null.
+function askSync(items) {
+  return new Promise((resolve) => {
+    const dlg = $("syncDlg"), li = (t, cls = "") => el("li", { textContent: t, className: cls }), boxes = [];
+    const count = () => {
+      const n = boxes.filter((b) => b.checked).length, can = boxes.filter((b) => !b.disabled).length;
+      $("syncOk").textContent = `선택한 ${n}개 동기화`; $("syncOk").disabled = !n;
+      all.checked = n > 0 && n === can; all.indeterminate = n > 0 && n < can;
+    };
+    const all = el("input", { type: "checkbox" });
+    all.addEventListener("change", () => { boxes.forEach((b) => { if (!b.disabled) b.checked = all.checked; }); count(); });
+    const cards = items.map((c) => {
+      const blocked = c.problems.length > 0;
+      const cb = el("input", { type: "checkbox", checked: !blocked, disabled: blocked });
+      cb.dataset.label = c.label; cb.dataset.sig = c.sig; cb.addEventListener("change", count); boxes.push(cb);
+      const card = el("div", { className: "item" + (blocked ? " blocked" : "") },
+        el("label", {}, el("h3", {}, cb, `NO ${c.nos.join(", ")} · AI 라벨 `, el("i", { textContent: c.label }))));
+      if (c.rename) {
+        const r = c.rename;
+        card.append(el("p", { className: "what" }, "학명: ", el("i", { className: "was", textContent: r.old }), " → ", el("i", { className: "now", textContent: r.new })));
+        if (r.dirs) {
+          card.append(el("ul", {},
+            li(`어종 폴더 ${r.dirs.length}개: ${r.folder_old} → ${r.folder_new} (안에 사진 ${r.photos}장)`),
+            li(`사진 파일 이름 ${r.files}개` + (r.file_examples.length ? ` (예: ${r.file_examples[0][0]} → ${r.file_examples[0][1]})` : "")),
+            li(`영상 파일 이름 ${(r.videos || []).length}개` + ((r.videos || []).length ? ` (예: ${r.videos[0][1]} → ${r.videos[0][2]})` : "")
+              + ((r.kept_videos || []).length ? ` · 이름에 옛 학명이 없어 그대로 두는 영상 ${r.kept_videos.length}개` : "")),
+            li(`라벨 표·관리 파일 ${r.texts.length}개`)),
+            el("details", {}, el("summary", { textContent: "바뀌는 폴더와 파일 목록" }),
+              ...r.dirs.map(([a]) => el("div", { textContent: a })),
+              ...(r.videos || []).map(([s, a, b]) => el("div", { textContent: `영상 ${s}/${a} → ${b}` })),
+              ...(r.kept_videos || []).map((v) => el("div", { textContent: `영상 ${v} (그대로)` })),
+              ...r.texts.map(([f, n]) => el("div", { textContent: `${f.split("/").slice(-2).join("/")} (${n}칸)` }))));
+        }
+      }
+      if (c.names.length) {
+        card.append(el("p", { className: "what", textContent: "국명·영명" }), el("ul", {}, ...c.names.map((n) =>
+          el("li", {}, `${n.label}: `, el("span", { className: "was", textContent: n.old || "(비어 있음)" }), " → ", el("span", { className: "now", textContent: n.new || "(비어 있음)" }))),
+          ...(c.tables.length ? [li("고치는 표: " + c.tables.map(([f, n]) => `${f.split("/").pop()} ${n}칸`).join(", "))] : [])));
+      }
+      if (c.notes.length || blocked) card.append(el("ul", {}, ...c.notes.map((n) => li(n)), ...c.problems.map((n) => li(n, "bad"))));
+      return card;
+    });
+    $("syncTitle").textContent = `목록과 라벨 데이터가 다른 곳 ${items.length}개`;
+    $("syncBody").replaceChildren(el("label", { className: "all" }, all, "전체 선택"), ...cards,
+      el("p", { className: "foot-note", textContent: "줄 그은 값이 지금 라벨 데이터, 초록색이 목록(DB에 저장된 값)입니다. 고른 항목만 목록 기준으로 바꿉니다. "
+        + "이 페이지 서버가 도는 PC의 데이터만 바뀝니다(영상 파일 이름 포함; NAS 등 다른 곳의 영상 사본은 그대로). 이미 학습된 모델·앱에 들어간 이름은 다음 학습·내보내기 때 반영됩니다. "
+        + "review 페이지는 새로고침해야 새 이름이 보입니다." }));
+    count();
+    dlg.returnValue = "cancel";
+    $("syncOk").onclick = () => dlg.close("ok"); $("syncCancel").onclick = () => dlg.close("cancel");
+    dlg.onclose = () => resolve(dlg.returnValue === "ok" ? boxes.filter((b) => b.checked).map((b) => ({ label: b.dataset.label, sig: b.dataset.sig })) : null);
+    dlg.showModal();
+  });
+}
+async function labelSync() {
+  if (edits.size || added.size) { toast("저장하지 않은 수정이 있습니다. 먼저 저장하거나 되돌린 뒤 동기화하세요.", true); return; }
+  $("syncBtn").disabled = true;
+  try {
+    toast("목록과 라벨 데이터를 비교하는 중입니다…");
+    const d = await api("/api/label_sync");
+    if (!d.items.length) { toast("목록과 라벨 데이터가 같습니다. 바꿀 것이 없습니다."); await load(); return; }
+    const picks = await askSync(d.items);
+    if (!picks || !picks.length) return;
+    const editor = await askName(`라벨 동기화 ${picks.length}개`, "동기화");
+    if (!editor) return;
+    toast("라벨 데이터를 바꾸는 중입니다…");
+    const r = await api("/api/label_sync", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ editor, items: picks }) });
+    toast(`라벨 ${r.synced}개를 목록에 맞췄습니다 (학명 ${r.renamed}개, 국명·영명 ${r.named}개 · ${r.editor}).`);
+    await redraw("동기화는 됐지만");
+  } catch (e) { toast("동기화하지 못했습니다: " + e.message, true); }
+  finally { $("syncBtn").disabled = false; }
 }
 
 /* ---------- save ---------- */
 async function save() {
-  if (!edits.size) return;
-  const list = [...edits].map(([k, v]) => { const [no, field] = k.split("|"); const r = byNo.get(+no); return { no: +no, field, old: r[field], new: v }; });
-  const items = list.map((c) => `NO ${c.no} ${label(c.field)}: “${c.old}” → “${c.new}”`);
-  const editor = await askName(`수정 ${list.length}건 저장`, "저장", items);
+  if (!edits.size && !added.size) return;
+  const list = [...edits].filter(([k]) => !isNew(k)).map(([k, v]) => { const [no, field] = k.split("|"); const r = byNo.get(+no); return { no: +no, field, old: shown(r[field]), new: shown(v) }; });
+  const fresh = [...added].sort((a, b) => a - b).map((no) => {
+    const fields = {};
+    for (const [k, v] of edits) { const [n, field] = k.split("|"); if (+n === no && shown(v) !== "") fields[field] = shown(v); }
+    return { no, fields };
+  });
+  for (const f of fresh) {   // a new row needs its 학명 and 보유 지점
+    const miss = !f.fields.scientific_name ? "scientific_name" : !f.fields.holding ? "holding" : null;
+    if (!miss) continue;
+    toast(`새 행: ${miss === "holding" ? `보유 지점을 고르세요 (${f.fields.scientific_name})` : "학명을 입력하세요"}. 쓰지 않을 행은 [취소]로 지우세요.`, true);
+    const td = trs.get(f.no).querySelector(".c-" + miss); (td.querySelector("select") || td).focus();
+    return;
+  }
+  const items = [...fresh.map((f) => `새 행: ${f.fields.scientific_name} (${Object.keys(f.fields).length}칸 입력)`),
+                 ...list.map((c) => `NO ${c.no} ${label(c.field)}: “${c.old}” → “${c.new}”`)];
+  const title = [list.length ? `수정 ${list.length}건` : "", fresh.length ? `새 행 ${fresh.length}개` : ""].filter(Boolean).join(", ") + " 저장";
+  const editor = await askName(title, "저장", items);
   if (!editor) return;
   try {
-    const d = await api("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ editor, changes: list }) });
-    toast(`${d.saved}건을 저장했습니다 (${d.editor}).`);
-    await load();
+    const d = await api("/api/save", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ editor, changes: list, new_rows: fresh.map((f) => ({ fields: f.fields })) }) });
+    const made = d.added.length ? `새 행 ${d.added.length}개를 추가했습니다 (NO ${d.added.map((a) => a.no).join(", ")}). ` : "";
+    toast(made + (d.saved ? `${d.saved}건을 저장했습니다 ` : "") + `(${d.editor}).`);
+    await redraw("저장은 됐지만");
   } catch (e) {
     if (e.status === 409 && e.data && e.data.conflicts) toast(e.message + " " + e.data.conflicts.map((c) => `NO ${c.no} ${c.label}`).join(", "), true);
     else toast("저장하지 못했습니다: " + e.message, true);
   }
 }
 function revert() {
-  if (!edits.size || !confirm(`저장하지 않은 수정 ${edits.size}건을 되돌릴까요?`)) return;
+  if (!edits.size && !added.size) return;
+  const n = [...edits.keys()].filter((k) => !isNew(k)).length;
+  if (!confirm("저장하지 않은 " + [n ? `수정 ${n}건` : "", added.size ? `새 행 ${added.size}개` : ""].filter(Boolean).join("과 ") + "을(를) 되돌릴까요?")) return;
+  for (const no of [...added]) removeNewRow(no);
   for (const k of [...edits.keys()]) {
     const [no, field] = k.split("|"), r = byNo.get(+no), td = trs.get(+no).querySelector(".c-" + field);
     edits.delete(k); td.classList.remove("dirty");
-    const s = td.querySelector("select"); if (s) s.value = r[field]; else td.textContent = r[field];
+    const s = td.querySelector("select"), cb = td.querySelector("input[type=checkbox]");
+    if (s) s.value = r[field];
+    else if (cb) { cb.checked = r[field]; showRendered(cb.parentElement, r[field]); }
+    else (td.querySelector(".clamp") || td).textContent = r[field];
+    cellTitle(td, r, field);
   }
   refreshDirty(); applyFilters();
-}
-async function setRendered(r, cb, lab) {
-  const value = cb.checked;
-  const editor = localStorage.getItem(LS_EDITOR) || await askName(`NO ${r.no} 렌더링 ${value ? "완료" : "미완료"}로 변경`, "확인");
-  if (!editor) { cb.checked = !value; return; }
-  cb.disabled = true;
-  try {
-    await api("/api/rendered", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ editor, no: r.no, value }) });
-    r.image_rendered = value; lab.classList.toggle("on", value); lab.querySelector("span").textContent = value ? "렌더링 완료" : "미완료";
-    toast(`NO ${r.no} ${r.scientific_name}: 렌더링 ${value ? "완료" : "미완료"}로 저장했습니다.`);
-    applyFilters();
-  } catch (e) { cb.checked = !value; toast("저장하지 못했습니다: " + e.message, true); }
-  cb.disabled = false;
 }
 
 /* ---------- history ---------- */
@@ -434,7 +623,7 @@ function openViewer(r, what, url) {
   $("viewer").showModal();
 }
 function exportXlsx() {
-  if (edits.size && !confirm("저장하지 않은 수정은 엑셀에 들어가지 않습니다. 계속할까요?")) return;
+  if ((edits.size || added.size) && !confirm("저장하지 않은 수정과 새 행은 엑셀에 들어가지 않습니다. 계속할까요?")) return;
   const cols = columns.filter((c) => !hidden.has(c.key)).map((c) => c.key);
   if (!cols.length) { toast("보이는 컬럼이 없습니다.", true); return; }
   toast("엑셀 파일을 만드는 중입니다…");
@@ -460,8 +649,11 @@ $("viewerClose").addEventListener("click", () => $("viewer").close());
 $("xlsxBtn").addEventListener("click", exportXlsx);
 $("saveBtn").addEventListener("click", save);
 $("revertBtn").addEventListener("click", revert);
-window.addEventListener("beforeunload", (e) => { if (edits.size) { e.preventDefault(); e.returnValue = ""; } });
+$("addRowBtn").addEventListener("click", addRow);
+$("syncBtn").addEventListener("click", labelSync);
+window.addEventListener("beforeunload", (e) => { if (edits.size || added.size) { e.preventDefault(); e.returnValue = ""; } });
 $("who").addEventListener("click", changeWho);
+$("lastEdit").addEventListener("click", () => openHistory(null));
 showWho();
 load();
 </script>

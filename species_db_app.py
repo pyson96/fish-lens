@@ -5,12 +5,21 @@
     - 목록 전체 컬럼 보기(검색·컬럼별 필터·정렬), 컬럼 숨기기
     - 행별 이미지(보유 이미지 / 인터넷 대표 이미지) 보기·다운로드
     - 엑셀 다운로드: 화면에 보이는 컬럼만, 머리글에 자동 필터
-    - 이미지 렌더링 여부(완료) 체크 -> DB 반영
-    - 내용 수정 -> [저장]에서 수정자 이름을 받아 DB 반영, 수정이력 보기 (이름은 브라우저마다 기억, 머리글에서 변경)
+    - 내용 수정(글자 칸, 보유 지점, 이미지 렌더링 여부 체크) -> 수정한 칸에 표시, [저장]을 눌러야 DB 반영
+      저장할 때 수정자 이름을 받고 수정이력에 남김 (이름은 브라우저마다 기억, 머리글에서 변경)
+    - 분포 / 크기(cm) / 보존 등급 / 해설: xlsx에 없는 컬럼, 이 페이지에서만 입력 (해설은 줄여서 보이고 누르면 전체)
+    - 머리글에 최근 수정 일시와 수정자, 수정이력 보기
+    - [행 추가]: 새 행을 맨 위에 만들고 칸을 채운 뒤 [저장] (학명·보유 지점 필수, NO는 저장할 때 마지막 번호 + 1)
+    - [라벨 동기화]: 목록(DB에 저장된 학명·국명·영명)과 라벨 데이터를 비교해 다른 곳을 보여 주고, 고른 것만 목록 기준으로
+      라벨 데이터를 바꿈(label_sync.py): 학명이 다르면 라벨 표·어종 폴더·사진 파일 이름·영상 파일 이름(rename_species.py), 국명·영명이
+      다르면 species.csv / video_labels.csv / species_info.csv 의 이름. 학명·국명·영명 수정 자체는 저장만 하고 라벨 데이터는
+      이 버튼을 눌러야 바뀜. 이 서버가 도는 PC의 데이터만 바뀜
 
 실행
     venv\\Scripts\\python.exe species_db_app.py                      # 이 PC와 내부망(예: http://172.30.1.66:8100)에서 접속, 로그인 없음
     venv\\Scripts\\python.exe species_db_app.py --host 127.0.0.1    # 이 PC에서만
+    --review-port N   이 PC의 review_frames.py 포트(기본 8765; 0 = 확인 안 함). 예전 버전이 떠 있으면 라벨 이름 변경을 막음
+    --data-root DIR   라벨 동기화가 고칠 프로젝트 폴더(기본: 이 폴더; 시험용)
 MySQL이 꺼져 있으면: powershell -ExecutionPolicy Bypass -File D:\\mysql\\start.ps1
 """
 
@@ -21,6 +30,8 @@ from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
+
+import threading
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Query
@@ -34,16 +45,20 @@ from openpyxl.utils.units import pixels_to_EMU
 from PIL import Image
 from pydantic import BaseModel
 
-from build_species_db import EDIT_LOG_DDL, HOLDING, SITES, connect, parse_tanks, species_csv_lookup
+import label_sync as LS
+import rename_species as RS
+from build_species_db import EDIT_LOG_DDL, HOLDING, SITES, WEB_COLS, add_web_columns, connect, parse_tanks
 
 ROOT = Path(__file__).resolve().parent
 PAGE = ROOT / "static" / "species_db.html"
 KIND_COL = {"owned": "owned_image", "internet": "internet_image"}
 KIND_KO = {"owned": "보유", "internet": "인터넷"}
-ENTRY_FIELDS = {"scientific_name": 100, "holding": 20}  # editable sealife_entry columns: max length
+# editable sealife_entry columns: max length (the WEB_COLS ones may be empty = NULL)
+ENTRY_FIELDS = {"scientific_name": 100, "holding": 20, **{c: n for c, (_, _, n) in WEB_COLS.items()}}
+RENDERED = {True: "완료", False: "미완료"}  # image_rendered as the page sends it and the log keeps it
 SITE_FIELDS = {"korean_name": 100, "english_name": 150, "tanks": 255, "status": 60}  # sealife_entry_site columns
 
-# key, label, kind (text | select | image | bool | info), Excel column width
+# key, label, kind (text | longtext | select | image | bool | info), Excel column width
 COLUMNS = [
     ("no", "NO", "info", 6.9),
     ("scientific_name", "학명", "text", 29.9),
@@ -56,7 +71,11 @@ COLUMNS = [
     ("english_name_busan", "영명(부산)", "text", 38.0),
     ("tanks_busan", "전시중인 수조(부산)", "text", 59.6),
     ("status_busan", "수집여부(부산)", "text", 29.9),
-    ("species_csv_name", "species.csv 학명", "info", 29.9),
+    ("distribution", "분포", "text", 36.0),
+    ("size_cm", "크기(cm)", "text", 12.0),
+    ("conservation_status", "보존 등급", "text", 16.0),
+    ("description", "해설", "longtext", 60.0),
+    ("species_csv_name", "AI 라벨", "info", 29.9),
     ("owned_image", "보유 이미지", "image", 23.0),
     ("owned_source", "보유 이미지 출처", "info", 16.0),
     ("internet_image", "인터넷 대표 이미지", "image", 23.0),
@@ -66,9 +85,14 @@ COLUMNS = [
 ]
 LABEL = {k: label for k, label, *_ in COLUMNS}
 LABEL["rebuild"] = "DB 재생성"
+LABEL["row_add"] = "행 추가"
+LABEL["label_sync"] = "라벨 동기화: 학명"  # sealife_edit_log.field of what [라벨 동기화] changed in the label data
+LABEL.update({f"label_sync_{k}": f"라벨 동기화: {name}" for k, (_, name) in LS.NAMES.items()})
+DATA_ROOT = ROOT             # project folder whose label data [라벨 동기화] changes (--data-root)
+REVIEW_PORT = RS.REVIEW_PORT  # review_frames.py on this PC (--review-port)
+RENAMING = threading.Lock()   # one label rename at a time
 
 app = FastAPI(title="씨라이프 전체생물목록 DB", docs_url=None, redoc_url=None)
-csv_name_of = species_csv_lookup()
 thumbs: dict = {}  # (no, kind, px, bytes of the stored image) -> JPEG thumbnail
 
 
@@ -90,6 +114,7 @@ def db():
 
 ROWS_SQL = """
     SELECT e.no, e.scientific_name, e.holding, e.species_csv_name, e.image_rendered,
+           e.distribution, e.size_cm, e.conservation_status, e.description,
            c.korean_name, c.english_name, c.tanks, c.status,
            b.korean_name, b.english_name, b.tanks, b.status,
            LENGTH(e.owned_image), o.width, o.height, o.mime, o.source, o.original, o.note,
@@ -107,13 +132,14 @@ def read_rows(con) -> list[dict]:
         cur.execute(ROWS_SQL)
         out = []
         for r in cur.fetchall():
-            (no, sci, holding, csvn, rendered, kc, ec, tc, sc, kb, eb, tb, sb,
+            (no, sci, holding, csvn, rendered, dist, size, cons, desc, kc, ec, tc, sc, kb, eb, tb, sb,
              ob, ow, oh, om, osrc, oorig, onote, ib, iw, ih, im, isrc, ilic, iattr, ilink, inote) = r
             s = lambda v: v or ""  # noqa: E731
             out.append({
                 "no": no, "scientific_name": sci, "holding": holding, "species_csv_name": s(csvn),
                 "korean_name_coex": s(kc), "english_name_coex": s(ec), "tanks_coex": s(tc), "status_coex": s(sc),
                 "korean_name_busan": s(kb), "english_name_busan": s(eb), "tanks_busan": s(tb), "status_busan": s(sb),
+                "distribution": s(dist), "size_cm": s(size), "conservation_status": s(cons), "description": s(desc),
                 "owned_image": {"has": bool(ob), "bytes": ob or 0, "width": ow, "height": oh, "mime": s(om), "note": s(onote)},
                 "owned_source": s(osrc) if ob else "",
                 "owned_original": s(oorig) if ob else "",
@@ -135,10 +161,13 @@ def ensure_tables():
         return
     with con.cursor() as cur:
         cur.execute(EDIT_LOG_DDL)
-        if not cur.execute("SHOW COLUMNS FROM sealife_entry LIKE 'image_rendered'"):
-            cur.execute("ALTER TABLE sealife_entry ADD image_rendered TINYINT(1) NOT NULL DEFAULT 0 "
-                        "COMMENT '이미지 렌더링 여부: 1 = 렌더링 완료'")
+        added = add_web_columns(cur)  # a database built before these columns existed
+        relabeled = RS.db_links(cur, DATA_ROOT)  # the label data may have changed while this page was off
     con.commit()
+    if added:
+        print("sealife_entry 에 컬럼을 추가했습니다: " + ", ".join(added), flush=True)
+    if relabeled:
+        print(f"AI 라벨을 라벨 데이터에 맞췄습니다: {relabeled}행", flush=True)
     con.close()
 
 
@@ -156,7 +185,14 @@ def api_rows():
             meta = dict(cur.fetchall())
             cur.execute("SELECT COUNT(*) FROM sealife_edit_log")
             meta["edits"] = cur.fetchone()[0]
-    return {"columns": [{"key": k, "label": label, "kind": kind, "editable": kind in ("text", "select")}
+            cur.execute("SELECT edited_at, editor FROM sealife_edit_log ORDER BY edited_at DESC, id DESC LIMIT 1")
+            last = cur.fetchone()
+            meta["last_edit"] = {"at": last[0].strftime("%Y-%m-%d %H:%M"), "editor": last[1]} if last else None
+            try:  # labels whose 학명 / 국명 / 영명 the label data spells differently: shown on the [라벨 동기화] button
+                meta["sync_pending"] = len(LS.diff(cur, DATA_ROOT, REVIEW_PORT, plans=False))
+            except Exception:  # noqa: BLE001 — label tables missing or unreadable: the button still works and says why
+                meta["sync_pending"] = None
+    return {"columns": [{"key": k, "label": label, "kind": kind, "editable": kind in ("text", "longtext", "select", "bool")}
                         for k, label, kind, _ in COLUMNS],
             "holding": list(HOLDING), "rows": rows, "meta": meta}
 
@@ -208,15 +244,24 @@ class Change(BaseModel):
     new: str
 
 
+class NewRow(BaseModel):
+    fields: dict[str, str]  # column key (as Change.field) -> text; 학명 and 보유 지점 are required
+
+
 class SaveBody(BaseModel):
     editor: str
-    changes: list[Change]
+    changes: list[Change] = []
+    new_rows: list[NewRow] = []
 
 
-class RenderedBody(BaseModel):
+class SyncPick(BaseModel):
+    label: str
+    sig: str  # of the item as /api/label_sync showed it
+
+
+class SyncBody(BaseModel):
     editor: str
-    no: int
-    value: bool
+    items: list[SyncPick]
 
 
 def editor_name(name: str) -> str:
@@ -229,9 +274,12 @@ def editor_name(name: str) -> str:
 
 
 def split_field(field: str):
-    """'scientific_name' -> ('entry', 'scientific_name', None); 'tanks_busan' -> ('site', 'tanks', 'busan')"""
+    """'scientific_name' -> ('entry', 'scientific_name', None); 'tanks_busan' -> ('site', 'tanks', 'busan');
+    'image_rendered' -> ('flag', 'image_rendered', None)"""
     if field in ENTRY_FIELDS:
         return "entry", field, None
+    if field == "image_rendered":
+        return "flag", field, None
     col, _, site = field.rpartition("_")
     if col in SITE_FIELDS and site in SITES:
         return "site", col, site
@@ -240,11 +288,13 @@ def split_field(field: str):
 
 def current(cur, no: int, field: str) -> str:
     where, col, site = split_field(field)
-    if where == "entry":
+    if where != "site":
         cur.execute(f"SELECT {col} FROM sealife_entry WHERE no = %s FOR UPDATE", (no,))
         r = cur.fetchone()
         if r is None:
             raise HTTPException(404, f"NO {no} 가 없습니다")
+        if where == "flag":
+            return RENDERED[bool(r[0])]
     else:
         cur.execute("SELECT 1 FROM sealife_entry WHERE no = %s FOR UPDATE", (no,))
         if cur.fetchone() is None:
@@ -268,48 +318,88 @@ def relink_tanks(cur, no: int, site: str, text: str):
         cur.execute("INSERT IGNORE INTO sealife_entry_tank (no, site, tank_id) VALUES (%s, %s, %s)", (no, site, tank_id))
 
 
+def checked(row: str, field: str, value: str):
+    """A value as it is stored (whitespace collapsed), checked against its column's rules.
+    -> (where, column, site, text); `row` names the row in the error message."""
+    where, col, site = split_field(field)
+    new = " ".join(value.split())
+    if where == "flag":
+        if new not in RENDERED.values():
+            raise HTTPException(400, f"{row} {LABEL[field]}: {' / '.join(RENDERED.values())} 중 하나여야 합니다")
+    elif len(new) > (limit := ENTRY_FIELDS.get(col) or SITE_FIELDS[col]):
+        raise HTTPException(400, f"{row} {LABEL[field]}: {limit}자 이내로 입력하세요 (지금 {len(new)}자)")
+    if field == "scientific_name" and not new:
+        raise HTTPException(400, f"{row}: 학명은 비울 수 없습니다")
+    if field == "holding" and new not in HOLDING:
+        raise HTTPException(400, f"{row}: 보유 지점은 {' / '.join(HOLDING)} 중 하나여야 합니다")
+    return where, col, site, new
+
+
+def store(cur, no: int, where: str, col: str, site, new: str):
+    if where == "flag":
+        cur.execute("UPDATE sealife_entry SET image_rendered = %s WHERE no = %s", (int(new == RENDERED[True]), no))
+    elif where == "entry":
+        value = "NULLIF(%s, '')" if col in WEB_COLS else "%s"  # an emptied web-only column is NULL again
+        cur.execute(f"UPDATE sealife_entry SET {col} = {value} WHERE no = %s", (new, no))
+    else:
+        cur.execute("INSERT IGNORE INTO sealife_entry_site (no, site) VALUES (%s, %s)", (no, site))
+        cur.execute(f"UPDATE sealife_entry_site SET {col} = NULLIF(%s, '') WHERE no = %s AND site = %s", (new, no, site))
+        if col == "tanks":
+            relink_tanks(cur, no, site, new)
+
+
 @app.post("/api/save")
 def api_save(body: SaveBody):
+    """Edited cells and new rows -> MySQL and the edit log. The label data is not touched: a 학명, 국명 or 영명 changed
+    here reaches it through [라벨 동기화] (/api/label_sync)."""
     editor = editor_name(body.editor)
-    if not body.changes:
+    if not body.changes and not body.new_rows:
         raise HTTPException(400, "수정한 내용이 없습니다")
     now = datetime.now().replace(microsecond=0)
-    with db() as con, con.cursor() as cur:
+    log = "INSERT INTO sealife_edit_log (edited_at, editor, no, field, old_value, new_value) VALUES (%s, %s, %s, %s, %s, %s)"
+    with RENAMING, db() as con, con.cursor() as cur:
         todo, conflicts = [], []
         for ch in body.changes:
-            where, col, site = split_field(ch.field)
-            new = " ".join(ch.new.split())
-            limit = ENTRY_FIELDS.get(col) or SITE_FIELDS[col]
-            if len(new) > limit:
-                raise HTTPException(400, f"NO {ch.no} {LABEL[ch.field]}: {limit}자 이내로 입력하세요")
-            if ch.field == "scientific_name" and not new:
-                raise HTTPException(400, f"NO {ch.no}: 학명은 비울 수 없습니다")
-            if ch.field == "holding" and new not in HOLDING:
-                raise HTTPException(400, f"NO {ch.no}: 보유 지점은 {' / '.join(HOLDING)} 중 하나여야 합니다")
+            where, col, site, new = checked(f"NO {ch.no}", ch.field, ch.new)
             now_value = current(cur, ch.no, ch.field)
             if now_value != ch.old:
                 conflicts.append({"no": ch.no, "field": ch.field, "label": LABEL[ch.field], "yours": new, "db": now_value})
             elif new != now_value:
                 todo.append((ch.no, ch.field, where, col, site, now_value, new))
+        fresh = []
+        for k, row in enumerate(body.new_rows, 1):
+            name = " ".join(row.fields.get("scientific_name", "").split())
+            who = f"새 행 {k}" + (f" ({name})" if name else "")
+            if not name:
+                raise HTTPException(400, f"{who}: 학명을 입력하세요")
+            if not row.fields.get("holding", "").strip():
+                raise HTTPException(400, f"{who}: 보유 지점을 고르세요 ({' / '.join(HOLDING)})")
+            fresh.append([(f, *checked(who, f, v)) for f, v in row.fields.items() if v.strip()])
         if conflicts:  # someone else saved these cells after this page loaded them
             con.rollback()
             return JSONResponse({"detail": "다른 사람이 먼저 수정한 항목이 있습니다. 새로고침 후 다시 수정하세요.",
                                  "conflicts": conflicts}, status_code=409)
-        touched = set()
+        touched, added = set(), []
         for no, field, where, col, site, old, new in todo:
-            if where == "entry":
-                cur.execute(f"UPDATE sealife_entry SET {col} = %s WHERE no = %s", (new, no))
-                if col == "scientific_name":
-                    cur.execute("UPDATE sealife_entry SET species_csv_name = %s WHERE no = %s", (csv_name_of(new), no))
-            else:
-                cur.execute("INSERT IGNORE INTO sealife_entry_site (no, site) VALUES (%s, %s)", (no, site))
-                cur.execute(f"UPDATE sealife_entry_site SET {col} = NULLIF(%s, '') WHERE no = %s AND site = %s",
-                            (new, no, site))
-                if col == "tanks":
-                    relink_tanks(cur, no, site, new)
+            store(cur, no, where, col, site, new)
+            if where == "site":
                 touched.add((no, site))
-            cur.execute("INSERT INTO sealife_edit_log (edited_at, editor, no, field, old_value, new_value) "
-                        "VALUES (%s, %s, %s, %s, %s, %s)", (now, editor, no, field, old, new))
+            cur.execute(log, (now, editor, no, field, old, new))
+        if fresh:
+            cur.execute("SELECT COALESCE(MAX(no), 0) FROM sealife_entry FOR UPDATE")
+            no = cur.fetchone()[0]
+        for values in fresh:  # a new row takes the next NO; its cells are logged as edits of empty cells
+            no += 1
+            given = {f: new for f, _, _, _, new in values}
+            cur.execute("INSERT INTO sealife_entry (no, scientific_name, holding) VALUES (%s, %s, %s)",
+                        (no, given["scientific_name"], given["holding"]))
+            cur.execute(log, (now, editor, no, "row_add", "", given["scientific_name"]))
+            for field, where, col, site, new in values:
+                if field == "scientific_name" or (where == "flag" and new == RENDERED[False]):
+                    continue
+                store(cur, no, where, col, site, new)
+                cur.execute(log, (now, editor, no, field, "", new))
+            added.append({"no": no, "scientific_name": given["scientific_name"]})
         for no, site in touched:  # a site whose four columns are all empty has no row, as after a build
             cur.execute("SELECT COALESCE(korean_name, english_name, tanks, status) FROM sealife_entry_site "
                         "WHERE no = %s AND site = %s", (no, site))
@@ -319,23 +409,56 @@ def api_save(body: SaveBody):
                 cur.execute("DELETE FROM sealife_entry_site WHERE no = %s AND site = %s", (no, site))
         cur.execute("DELETE t FROM sealife_tank t LEFT JOIN sealife_entry_tank et ON et.tank_id = t.tank_id "
                     "WHERE et.tank_id IS NULL")
-    return {"saved": len(todo), "editor": editor, "at": now.isoformat(sep=" ")}
+        if added or any(f == "scientific_name" for _, f, *_ in todo):
+            RS.db_links(cur, DATA_ROOT)  # which class each row's label data is filed under (the AI 라벨 column)
+    return {"saved": len(todo), "added": added, "editor": editor, "at": now.isoformat(sep=" ")}
 
 
-@app.post("/api/rendered")
-def api_rendered(body: RenderedBody):
+@app.get("/api/label_sync")
+def api_label_sync():
+    """Where the label data differs from the list as it is saved now (label_sync.diff). Changes no file."""
+    with RENAMING, db() as con, con.cursor() as cur:
+        RS.db_links(cur, DATA_ROOT)
+        try:
+            return {"items": LS.diff(cur, DATA_ROOT, REVIEW_PORT)}
+        except (OSError, KeyError, ValueError) as e:
+            raise HTTPException(500, f"라벨 데이터를 읽지 못했습니다: {e}") from e
+
+
+@app.post("/api/label_sync")
+def api_label_sync_apply(body: SyncBody):
+    """Change the label data of the picked items to what the list says. Files cannot be rolled back with the
+    transaction, so whatever was renamed or rewritten is taken back by hand when anything after it fails."""
     editor = editor_name(body.editor)
-    with db() as con, con.cursor() as cur:
-        cur.execute("SELECT image_rendered FROM sealife_entry WHERE no = %s FOR UPDATE", (body.no,))
-        r = cur.fetchone()
-        if r is None:
-            raise HTTPException(404, f"NO {body.no} 가 없습니다")
-        if bool(r[0]) != body.value:
-            cur.execute("UPDATE sealife_entry SET image_rendered = %s WHERE no = %s", (int(body.value), body.no))
-            cur.execute("INSERT INTO sealife_edit_log (edited_at, editor, no, field, old_value, new_value) "
-                        "VALUES (NOW(), %s, %s, 'image_rendered', %s, %s)",
-                        (editor, body.no, "완료" if r[0] else "미완료", "완료" if body.value else "미완료"))
-    return {"no": body.no, "image_rendered": body.value}
+    if not body.items:
+        raise HTTPException(400, "동기화할 항목을 고르세요")
+    now = datetime.now().replace(microsecond=0)
+    log = "INSERT INTO sealife_edit_log (edited_at, editor, no, field, old_value, new_value) VALUES (%s, %s, %s, %s, %s, %s)"
+    applied = []
+    with RENAMING, db() as con, con.cursor() as cur:
+        try:
+            RS.db_links(cur, DATA_ROOT)
+            done = LS.apply(cur, [(i.label, i.sig) for i in body.items], applied, DATA_ROOT, REVIEW_PORT)
+            for d in done:
+                no = d["nos"][0]
+                if d["renamed"]:
+                    r = d["renamed"]
+                    what = f"폴더 {len(r['dirs'])}개, 파일 이름 {r['files']}개, 영상 {len(r['videos'])}개, 표 {len(r['texts'])}개"
+                    cur.execute(log, (now, editor, no, "label_sync", r["old"], f"{r['new']} ({what})"))
+                for n in d["names"]:
+                    cur.execute(log, (now, editor, no, "label_sync_" + n["key"], n["old"], n["new"]))
+            con.commit()
+        except BaseException as e:
+            con.rollback()
+            for a in reversed(applied):
+                a.rollback()
+            if isinstance(e, LS.Stale):
+                raise HTTPException(409, f"{e}. 다시 [라벨 동기화]를 눌러 확인하세요.") from e
+            if isinstance(e, RS.RenameError):
+                raise HTTPException(409, str(e)) from e
+            raise
+    return {"synced": len(done), "renamed": sum(1 for d in done if d["renamed"]),
+            "named": sum(1 for d in done if d["names"]), "editor": editor, "at": now.isoformat(sep=" ")}
 
 
 @app.get("/api/history")
@@ -409,7 +532,8 @@ def api_export(cols: str = ""):
             cell = ws.cell(r, c, value if value != "" else None)
             cell.font, cell.border = body_font, BORDER
             cell.alignment = Alignment(vertical="center", wrap_text=True,
-                                       horizontal="center" if k in ("no", "holding", "image_rendered") else None)
+                                       horizontal="center" if k in ("no", "holding", "image_rendered", "size_cm",
+                                                                    "conservation_status") else None)
         if tall:
             ws.row_dimensions[r].height = (IMG_H + 8) * 0.75  # px -> pt
     ws.auto_filter.ref = f"A1:{get_column_letter(len(keys))}{len(rows) + 1}"
@@ -427,7 +551,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default="0.0.0.0", help="0.0.0.0 = 모든 네트워크(내부망 포함), 127.0.0.1 = 이 PC에서만")
     ap.add_argument("--port", type=int, default=8100)
+    ap.add_argument("--review-port", type=int, default=REVIEW_PORT,
+                    help="이 PC의 review_frames.py 포트 (0 = 확인 안 함): 예전 버전이 떠 있으면 라벨 이름 변경을 막음")
+    ap.add_argument("--data-root", type=Path, default=ROOT, help="라벨 동기화가 고칠 프로젝트 폴더 (기본: 이 폴더)")
     a = ap.parse_args()
+    DATA_ROOT, REVIEW_PORT = a.data_root.resolve(), a.review_port
     if a.host == "0.0.0.0":
         hosts = ["127.0.0.1"] + sorted({i[4][0] for i in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)}
                                        - {"127.0.0.1"})

@@ -96,17 +96,36 @@ def images(d: Path) -> list[Path]:
 
 
 class Manifests:
-    """dest path -> (session, row) over every session's manifest.csv."""
+    """dest path -> (session, row) over every session's manifest.csv. The tables are held in memory and written back
+    whole, so before every change `refresh` reads again what another program wrote meanwhile (rename_species.py,
+    extract_frames.py, ...): without it this page would put its old copy back over their work."""
 
     def __init__(self):
-        self.man, self.index = {}, {}
-        for f in sorted((ROOT / "output" / "coex_aquarium").glob("*/manifest.csv")):
-            s = f.parent.name
+        self.load()
+
+    @staticmethod
+    def files() -> dict:
+        return {f.parent.name: f for f in sorted((ROOT / "output" / "coex_aquarium").glob("*/manifest.csv"))}
+
+    def load(self):
+        self.man, self.index, self.stamp = {}, {}, {}
+        for s, f in self.files().items():
+            self.stamp[s] = f.stat().st_mtime_ns
             m = pd.read_csv(f, keep_default_na=False, low_memory=False)
             self.man[s] = m
             for i, d in zip(m.index, m["dest"]):
                 if d:
                     self.index[d.replace("\\", "/").lower()] = (s, i)
+
+    def refresh(self) -> bool:
+        """Read the manifests again when one was written, added or removed since this page read them."""
+        now = {s: f.stat().st_mtime_ns for s, f in self.files().items()}
+        if now == self.stamp:
+            return False
+        changed = sorted(s for s in set(now) | set(self.stamp) if now.get(s) != self.stamp.get(s))
+        self.load()
+        print(f"manifests read again (changed outside this page: {', '.join(changed)})", flush=True)
+        return True
 
     def move(self, src: Path, dst: Path, selected: bool, human: str):
         hit = self.index.pop(key(src).lower(), None)
@@ -144,7 +163,9 @@ class Manifests:
 
     def save(self, sessions):
         for s in sessions:
-            self.man[s].to_csv(ROOT / "output" / "coex_aquarium" / s / "manifest.csv", index=False, encoding="utf-8")
+            f = ROOT / "output" / "coex_aquarium" / s / "manifest.csv"
+            self.man[s].to_csv(f, index=False, encoding="utf-8")
+            self.stamp[s] = f.stat().st_mtime_ns  # this page's own write is not a change from outside
 
 
 def species_names() -> list[dict]:
@@ -831,6 +852,8 @@ def main():
                 except SystemExit as e:  # a label or species table that cannot be read (data_sites.py)
                     return self.send(500, str(e).encode("utf-8"), "text/plain; charset=utf-8")
                 self.send(200, PAGE.replace("__DATA__", data).encode("utf-8"), "text/html; charset=utf-8")
+            elif u.path == "/ping":  # rename_species.py asks whether this page reloads a manifest it rewrites
+                self.send_json(dict(app="review_frames", reloads_manifests=True))
             elif u.path == "/dates":
                 q = parse_qs(u.query)
                 with LOCK:
@@ -864,6 +887,7 @@ def main():
                 return self.send(404, b"", "text/plain")
             body = json.loads(self.rfile.read(n))
             with LOCK:
+                man.refresh()
                 if u.path == "/apply":
                     res = apply(man, body.get("delete", []), body.get("restore", []))
                     print(f"{len(res['moved'])} moved, {len(res['errors'])} errors", flush=True)

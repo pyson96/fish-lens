@@ -8,12 +8,17 @@ Output: MySQL database of .env (MYSQL_HOST, MYSQL_PORT, MYSQL_DATABASE, MYSQL_US
 
 Tables
     sealife_entry        one row per NO: scientific_name (학명), holding (보유 지점: 공통 | 코엑스 | 부산),
-                         species_csv_name = the species.csv 학명 it is (same spelling or through species_alias.csv;
-                         NULL = not in species.csv),
+                         species_csv_name (the page's AI 라벨) = the AI label, the class its photos are trained as:
+                         the name the label data files it under (species.csv, video_labels.csv, species_info.csv,
+                         the iNat classes), same spelling or through species_alias.csv; NULL = no such class
+                         (rename_species.label_lookup). After a 학명 edit on the page it keeps naming the class the
+                         row had until the page's [라벨 동기화] renames that class (rename_species.db_links),
                          owned_image (보유 이미지) = the clearest photo of it taken at COEX / 부산, internet_image
                          (인터넷 대표 이미지) = a photo of the species from the internet or the common folder
                          (자체수집). Both hold the image file itself (JPEG / PNG bytes); NULL = no suitable photo.
                          image_rendered (이미지 렌더링 여부) = 1 when the row is marked 렌더링 완료 on the web page
+                         distribution (분포), size_cm (크기(cm)), conservation_status (보존 등급), description (해설):
+                         not in the xlsx, typed on the web page (WEB_COLS); NULL = empty
     sealife_image_info   one row per NO and kind (owned | internet): size and type of the stored image, where it came
                          from (source, licence, author, link, original file) and, for an empty one, why (note)
     sealife_entry_site   one row per NO and site (coex | busan) whose columns are filled: korean_name (국명),
@@ -25,18 +30,21 @@ Tables
     sealife_meta         source file, its sha256, build time
     sealife_edit_log     every change made on the web page (species_db_app.py): when, who, NO, field, old and new value
 Views
-    sealife_list           one wide row per NO, like the first sheet, + species_csv_name
+    sealife_list           one wide row per NO, like the first sheet, + species_csv_name and the web-only columns
     sealife_tank_species   species per tank
 
-Names stay as the list writes them: species.csv remains the naming master (sealife_issue shows where they differ).
+Names stay as the list writes them. sealife_issue shows where species.csv differed at build time; the page's
+[라벨 동기화] (label_sync.py) changes the label data to what the list says.
 
 Images come from dataset/sealife_images/images.csv (no, scientific_name, kind, file, source, license, attribution, link,
 original, note; `file` relative to that folder, empty = no suitable photo). A row is loaded when its NO still carries
 that 학명. When the folder is not there, the images already in the database are kept (carried over the rebuild).
 
 The web page (species_db_app.py) edits these tables. A rebuild puts the xlsx values back, so once sealife_edit_log has
-rows this script stops unless --force is given; with --force the edited texts are lost (the log itself and
-image_rendered are kept, and the rebuild is written to the log).
+rows this script stops unless --force is given; with --force the edited texts of the xlsx columns are lost. What the
+xlsx does not hold is kept for every NO that still carries the same 학명: image_rendered and the web-only columns
+(분포, 크기, 보존 등급, 해설). Rows added on the page are not in the xlsx and are gone after a rebuild. The log itself
+is kept too, and the rebuild is written to it.
 
 Usage:
     python build_species_db.py
@@ -60,6 +68,7 @@ from dotenv import load_dotenv
 from PIL import Image
 
 from data_sites import ALIASES
+from rename_species import label_lookup
 from sync_species_names import MASTER, master_names
 
 ROOT = Path(__file__).resolve().parent
@@ -74,6 +83,29 @@ INFO_COLS = ["mime", "width", "height", "bytes", "source", "license", "attributi
 MASTER_NAME = {("coex", "korean_name"): "korean_name_coex", ("coex", "english_name"): "common_name_coex",
                ("busan", "korean_name"): "korean_name_busan", ("busan", "english_name"): "common_name_busan"}
 
+# sealife_entry columns the xlsx does not have: filled on the web page only (species_db_app.py), kept over a rebuild.
+# name -> (MySQL type, label on the page, longest text the page accepts)
+WEB_COLS = {
+    "distribution": ("VARCHAR(500)", "분포", 500),
+    "size_cm": ("VARCHAR(100)", "크기(cm)", 100),
+    "conservation_status": ("VARCHAR(100)", "보존 등급", 100),
+    "description": ("TEXT", "해설", 5000),
+}
+WEB_COLS_DDL = {c: f"{c} {t} NULL COMMENT '{label}: typed on the web page'" for c, (t, label, _) in WEB_COLS.items()}
+
+LIST_VIEW = """CREATE OR REPLACE VIEW sealife_list AS
+        SELECT e.no, e.scientific_name, e.holding, e.species_csv_name,
+               e.owned_image IS NOT NULL AS has_owned_image, e.internet_image IS NOT NULL AS has_internet_image,
+               e.image_rendered,
+               c.korean_name AS korean_name_coex, c.english_name AS english_name_coex,
+               c.tanks AS tanks_coex, c.status AS status_coex,
+               b.korean_name AS korean_name_busan, b.english_name AS english_name_busan,
+               b.tanks AS tanks_busan, b.status AS status_busan,
+               """ + ", ".join(f"e.{c}" for c in WEB_COLS) + """
+        FROM sealife_entry e
+        LEFT JOIN sealife_entry_site c ON c.no = e.no AND c.site = 'coex'
+        LEFT JOIN sealife_entry_site b ON b.no = e.no AND b.site = 'busan'"""
+
 TABLES = ["sealife_image_info", "sealife_entry_tank", "sealife_tank", "sealife_entry_site", "sealife_issue", "sealife_entry", "sealife_meta"]
 VIEWS = ["sealife_list", "sealife_tank_species"]
 DDL = [
@@ -85,11 +117,11 @@ DDL = [
         no SMALLINT UNSIGNED PRIMARY KEY COMMENT 'NO',
         scientific_name VARCHAR(100) NOT NULL COMMENT '학명, as in the list',
         holding VARCHAR(20) NOT NULL COMMENT '보유 지점: 공통 | 코엑스 | 부산',
-        species_csv_name VARCHAR(100) NULL COMMENT 'species.csv 학명 (via species_alias.csv); NULL = not there',
+        species_csv_name VARCHAR(100) NULL COMMENT 'AI 라벨: class in the label data (via species_alias.csv); NULL = none',
         owned_image MEDIUMBLOB NULL COMMENT '보유 이미지: clearest photo taken at COEX / 부산 (image file bytes)',
         internet_image MEDIUMBLOB NULL COMMENT '인터넷 대표 이미지: internet or 자체수집 photo (image file bytes)',
         image_rendered TINYINT(1) NOT NULL DEFAULT 0 COMMENT '이미지 렌더링 여부: 1 = 렌더링 완료',
-        INDEX (scientific_name),
+        """ + "".join(f"{d},\n        " for d in WEB_COLS_DDL.values()) + """INDEX (scientific_name),
         INDEX (species_csv_name)
     ) COMMENT='씨라이프 전체생물목록: one row per NO'""",
     """CREATE TABLE sealife_entry_site (
@@ -146,17 +178,7 @@ DDL = [
         PRIMARY KEY (no, kind),
         FOREIGN KEY (no) REFERENCES sealife_entry (no)
     ) COMMENT='where the images of sealife_entry came from; why one is empty'""",
-    """CREATE VIEW sealife_list AS
-        SELECT e.no, e.scientific_name, e.holding, e.species_csv_name,
-               e.owned_image IS NOT NULL AS has_owned_image, e.internet_image IS NOT NULL AS has_internet_image,
-               e.image_rendered,
-               c.korean_name AS korean_name_coex, c.english_name AS english_name_coex,
-               c.tanks AS tanks_coex, c.status AS status_coex,
-               b.korean_name AS korean_name_busan, b.english_name AS english_name_busan,
-               b.tanks AS tanks_busan, b.status AS status_busan
-        FROM sealife_entry e
-        LEFT JOIN sealife_entry_site c ON c.no = e.no AND c.site = 'coex'
-        LEFT JOIN sealife_entry_site b ON b.no = e.no AND b.site = 'busan'""",
+    LIST_VIEW,
     """CREATE VIEW sealife_tank_species AS
         SELECT t.site, t.tank_id, t.label AS tank, t.floor, t.number, t.name AS tank_name,
                e.no, e.scientific_name, e.species_csv_name, s.korean_name, s.english_name, s.status
@@ -177,6 +199,21 @@ EDIT_LOG_DDL = """CREATE TABLE IF NOT EXISTS sealife_edit_log (
         INDEX (no),
         INDEX (edited_at)
     ) COMMENT='changes made on the web page (kept across rebuilds)'"""
+
+
+def add_web_columns(cur) -> list[str]:
+    """Bring a database built before WEB_COLS (or before image_rendered) up to date without a rebuild: add the missing
+    sealife_entry columns and put them in the sealife_list view. Returns the columns it added."""
+    cur.execute("SHOW COLUMNS FROM sealife_entry")
+    have = {r[0] for r in cur.fetchall()}
+    todo = {"image_rendered": "image_rendered TINYINT(1) NOT NULL DEFAULT 0 COMMENT '이미지 렌더링 여부: 1 = 렌더링 완료'",
+            **WEB_COLS_DDL}
+    added = [c for c in todo if c not in have]
+    for c in added:
+        cur.execute(f"ALTER TABLE sealife_entry ADD {todo[c]}")
+    if added:
+        cur.execute(LIST_VIEW)
+    return added
 
 
 def species_csv_lookup():
@@ -220,7 +257,7 @@ def build_rows(sheets: dict[str, pd.DataFrame]):
     """-> entries, entry_sites, tanks {(site, label): tank}, entry_tanks [(no, site, label)], issues"""
     main = sheets[MAIN_SHEET]
     master = master_names()
-    csv_name_of = species_csv_lookup()
+    csv_name_of, label_of = species_csv_lookup(), label_lookup()
     entries, entry_sites, tanks, entry_tanks, issues = [], [], {}, [], []
 
     def issue(no, site, kind, detail):
@@ -230,7 +267,7 @@ def build_rows(sheets: dict[str, pd.DataFrame]):
     for no, r in main.iterrows():
         no, sci, holding = int(no), r["학명"], r["보유 지점"]
         csv_name = csv_name_of(sci)
-        entries.append((no, sci, holding, csv_name))
+        entries.append((no, sci, holding, label_of(sci)))  # the AI label: also a class species.csv does not list
         if csv_name is None:
             issue(no, None, "not_in_species_csv", f"{sci} is not in {MASTER.name}")
         elif csv_name != sci:
@@ -366,11 +403,13 @@ def main():
             if edits and not a.force:
                 raise SystemExit(f"The web page has edited the data ({edits} rows in sealife_edit_log); a rebuild puts "
                                  "the xlsx values back. Run with --force to rebuild anyway.")
-            rendered = []
-            if _has_table(cur, "sealife_entry") and cur.execute("SHOW COLUMNS FROM sealife_entry LIKE 'image_rendered'"):
-                cur.execute("SELECT no, scientific_name FROM sealife_entry WHERE image_rendered = 1")
+            keep_cols, kept = ["image_rendered", *WEB_COLS], []  # what the xlsx does not hold, by NO with the same 학명
+            if _has_table(cur, "sealife_entry"):
+                add_web_columns(cur)
+                cur.execute(f"SELECT no, scientific_name, {', '.join(keep_cols)} FROM sealife_entry "
+                            f"WHERE image_rendered = 1 OR COALESCE({', '.join(WEB_COLS)}) IS NOT NULL")
                 now = {no: s for no, s, *_ in entries}
-                rendered = [no for no, name in cur.fetchall() if now.get(no) == name]
+                kept = [(*vals, no) for no, name, *vals in cur.fetchall() if now.get(no) == name]
         from_folder = (IMAGES / "images.csv").is_file()
         images = read_images(entries, issues) if from_folder else kept_images(con, entries)
         meta.append(("images", f"{IMAGES.relative_to(ROOT).as_posix()}/images.csv" if from_folder
@@ -398,8 +437,8 @@ def main():
                     cur.execute(f"UPDATE sealife_entry SET {KINDS[kind]} = %s WHERE no = %s", (data, no))
                 cur.execute("INSERT INTO sealife_image_info (no, kind, " + ", ".join(INFO_COLS) + ") VALUES (%s, %s"
                             + ", %s" * len(INFO_COLS) + ")", (no, kind, *(info[c] for c in INFO_COLS)))
-            if rendered:
-                cur.executemany("UPDATE sealife_entry SET image_rendered = 1 WHERE no = %s", rendered)
+            if kept:
+                cur.executemany(f"UPDATE sealife_entry SET {', '.join(c + ' = %s' for c in keep_cols)} WHERE no = %s", kept)
             if edits:
                 cur.execute("INSERT INTO sealife_edit_log (edited_at, editor, no, field, old_value, new_value) "
                             "VALUES (NOW(), 'build_species_db.py', NULL, 'rebuild', %s, %s)",
